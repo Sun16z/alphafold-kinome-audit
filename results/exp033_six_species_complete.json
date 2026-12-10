@@ -1,0 +1,582 @@
+{
+  "elapsed_sec": 33.26,
+  "six_species_executive_table": [
+    {
+      "species": "H. sapiens (human)",
+      "training_status": "Supervised training",
+      "n_kinases": 372,
+      "total_sites": 211888,
+      "hvh_gini": 0.8571,
+      "hvh_top10_share_pct": 45.29,
+      "hvh_zero_top1": 20,
+      "hvh_self_pct": 63.85,
+      "hvh_human_size_expected_pct": 63.85,
+      "hvh_size_residual_pp": 0.0,
+      "all_self_pct": 59.39,
+      "all_human_size_expected_pct": 59.39,
+      "all_size_residual_pp": 0.0,
+      "hvh_null3_ratio": 4.594,
+      "hvh_paralog_gap_median": 0.1696,
+      "hvh_drop_below_high_pct": 49.84
+    },
+    {
+      "species": "M. musculus (mouse)",
+      "training_status": "Supervised training",
+      "n_kinases": 338,
+      "total_sites": 146251,
+      "hvh_gini": 0.8483,
+      "hvh_top10_share_pct": 53.37,
+      "hvh_zero_top1": 20,
+      "hvh_self_pct": 69.28,
+      "hvh_human_size_expected_pct": 64.41,
+      "hvh_size_residual_pp": 4.87,
+      "all_self_pct": 61.07,
+      "all_human_size_expected_pct": 59.75,
+      "all_size_residual_pp": 1.32,
+      "hvh_null3_ratio": 4.738,
+      "hvh_paralog_gap_median": 0.163,
+      "hvh_drop_below_high_pct": 47.37
+    },
+    {
+      "species": "C. elegans (worm)",
+      "training_status": "Zero-shot (invertebrate)",
+      "n_kinases": 191,
+      "total_sites": 23369,
+      "hvh_gini": 0.8177,
+      "hvh_top10_share_pct": 60.69,
+      "hvh_zero_top1": 26,
+      "hvh_self_pct": 58.21,
+      "hvh_human_size_expected_pct": 68.0,
+      "hvh_size_residual_pp": -9.79,
+      "all_self_pct": 56.36,
+      "all_human_size_expected_pct": 61.94,
+      "all_size_residual_pp": -5.58,
+      "hvh_null3_ratio": 2.261,
+      "hvh_paralog_gap_median": 0.1908,
+      "hvh_drop_below_high_pct": 69.6
+    },
+    {
+      "species": "D. melanogaster (fruit_fly)",
+      "training_status": "Zero-shot (invertebrate)",
+      "n_kinases": 166,
+      "total_sites": 36587,
+      "hvh_gini": 0.8184,
+      "hvh_top10_share_pct": 62.18,
+      "hvh_zero_top1": 11,
+      "hvh_self_pct": 66.43,
+      "hvh_human_size_expected_pct": 68.91,
+      "hvh_size_residual_pp": -2.48,
+      "all_self_pct": 51.66,
+      "all_human_size_expected_pct": 62.48,
+      "all_size_residual_pp": -10.82,
+      "hvh_null3_ratio": 2.372,
+      "hvh_paralog_gap_median": 0.4191,
+      "hvh_drop_below_high_pct": 64.36
+    },
+    {
+      "species": "S. cerevisiae (byeast)",
+      "training_status": "Zero-shot (fungus)",
+      "n_kinases": 127,
+      "total_sites": 95917,
+      "hvh_gini": 0.746,
+      "hvh_top10_share_pct": 57.62,
+      "hvh_zero_top1": 2,
+      "hvh_self_pct": 77.89,
+      "hvh_human_size_expected_pct": 70.63,
+      "hvh_size_residual_pp": 7.26,
+      "all_self_pct": 64.14,
+      "all_human_size_expected_pct": 63.5,
+      "all_size_residual_pp": 0.64,
+      "hvh_null3_ratio": 3.155,
+      "hvh_paralog_gap_median": 0.3115,
+      "hvh_drop_below_high_pct": 67.68
+    },
+    {
+      "species": "S. pombe (fyeast)",
+      "training_status": "Zero-shot (fungus)",
+      "n_kinases": 109,
+      "total_sites": 34033,
+      "hvh_gini": 0.7176,
+      "hvh_top10_share_pct": 57.39,
+      "hvh_zero_top1": 4,
+      "hvh_self_pct": 87.3,
+      "hvh_human_size_expected_pct": 71.57,
+      "hvh_size_residual_pp": 15.73,
+      "all_self_pct": 73.99,
+      "all_human_size_expected_pct": 64.06,
+      "all_size_residual_pp": 9.93,
+      "hvh_null3_ratio": 2.316,
+      "hvh_paralog_gap_median": 0.4766,
+      "hvh_drop_below_high_pct": 78.45
+    }
+  ],
+  "new_species_full_details": {
+    "fruit_fly": {
+      "org_key": "fruit_fly",
+      "latin_name": "D. melanogaster",
+      "sha256": "33e200ad99a1ca11a800caf97eb61ebbf17aff35600d782aaae0359e47d746d1",
+      "n_kinases": 166,
+      "total_sites": 36587,
+      "hvh_sites": 9344,
+      "hvh_gini": 0.8184,
+      "hvh_top10_kinase_share_pct": 62.18,
+      "hvh_zero_top1_kinases": 11,
+      "all_tiers_3nulls": {
+        "n_kinase_proteins": 141,
+        "n_sites": 1382,
+        "obs_self_top1_pct": 51.66,
+        "obs_ci95_pct": [
+          42.86,
+          61.9
+        ],
+        "family_hit_rate_pct": 54.85,
+        "null1_uniform_pct": 41.41,
+        "null1_ratio": 1.248,
+        "null1_ratio_ci95": [
+          1.044,
+          1.518
+        ],
+        "null2_famhit_uniform_pct": 24.78,
+        "null2_ratio": 2.085,
+        "null2_ratio_ci95": [
+          1.788,
+          2.457
+        ],
+        "null3_bg_weighted_pct": 23.96,
+        "null3_ratio": 2.156,
+        "null3_ratio_ci95": [
+          1.77,
+          2.718
+        ],
+        "median_A_on_self": 0.5522,
+        "median_U_on_self": 0.2055,
+        "median_D_on_self": 0.3151,
+        "pct_ext_U_ge_025_on_self": 37.96,
+        "paralog_gap_fsize_ge2": {
+          "n_sites": 1154,
+          "median": 0.1144,
+          "iqr": [
+            -0.0017,
+            0.5105
+          ],
+          "pct_gt_0": 67.59,
+          "pct_gt_005": 52.08,
+          "pct_gt_015": 48.53
+        },
+        "paralog_gap_fsize_ge10": {
+          "n_sites": 347,
+          "median": -0.0021,
+          "iqr": [
+            -0.0328,
+            0.4513
+          ],
+          "pct_gt_0": 48.7,
+          "pct_gt_005": 47.55,
+          "pct_gt_015": 43.52
+        }
+      },
+      "hvh_3nulls": {
+        "n_kinase_proteins": 121,
+        "n_sites": 566,
+        "obs_self_top1_pct": 66.43,
+        "obs_ci95_pct": [
+          58.61,
+          74.39
+        ],
+        "family_hit_rate_pct": 69.96,
+        "null1_uniform_pct": 42.25,
+        "null1_ratio": 1.573,
+        "null1_ratio_ci95": [
+          1.346,
+          1.843
+        ],
+        "null2_famhit_uniform_pct": 31.24,
+        "null2_ratio": 2.126,
+        "null2_ratio_ci95": [
+          1.848,
+          2.466
+        ],
+        "null3_bg_weighted_pct": 28.0,
+        "null3_ratio": 2.372,
+        "null3_ratio_ci95": [
+          1.868,
+          3.087
+        ],
+        "median_A_on_self": 0.5668,
+        "median_U_on_self": 0.3035,
+        "median_D_on_self": 0.242,
+        "pct_ext_U_ge_025_on_self": 67.02,
+        "paralog_gap_fsize_ge2": {
+          "n_sites": 474,
+          "median": 0.4191,
+          "iqr": [
+            0.004,
+            0.5492
+          ],
+          "pct_gt_0": 80.59,
+          "pct_gt_005": 71.52,
+          "pct_gt_015": 65.61
+        },
+        "paralog_gap_fsize_ge10": {
+          "n_sites": 131,
+          "median": 0.2795,
+          "iqr": [
+            -0.0155,
+            0.514
+          ],
+          "pct_gt_0": 67.18,
+          "pct_gt_005": 64.12,
+          "pct_gt_015": 54.96
+        }
+      },
+      "hvh_self_top1_drop_below_high": {
+        "high_etd_cutoff": 1.25,
+        "n_hvh_self_top1": 376,
+        "n_drop_below_high": 242,
+        "pct_drop_below_high": 64.36
+      },
+      "matched_absolute_etd_cutoffs": {
+        "etd_ge_0.95": {
+          "n_sites": 912,
+          "self_top1_pct": 67.0
+        },
+        "etd_ge_1.05": {
+          "n_sites": 791,
+          "self_top1_pct": 67.26
+        },
+        "etd_ge_1.25": {
+          "n_sites": 566,
+          "self_top1_pct": 66.43
+        },
+        "etd_ge_1.50": {
+          "n_sites": 330,
+          "self_top1_pct": 65.45
+        },
+        "etd_ge_1.95": {
+          "n_sites": 134,
+          "self_top1_pct": 69.4
+        },
+        "etd_ge_2.25": {
+          "n_sites": 55,
+          "self_top1_pct": 67.27
+        }
+      }
+    },
+    "worm": {
+      "org_key": "worm",
+      "latin_name": "C. elegans",
+      "sha256": "37710fe8e27c0ca9340c329e0f2a3251a408a8d95f16fa3853759c476ae9f6df",
+      "n_kinases": 191,
+      "total_sites": 23369,
+      "hvh_sites": 5757,
+      "hvh_gini": 0.8177,
+      "hvh_top10_kinase_share_pct": 60.69,
+      "hvh_zero_top1_kinases": 26,
+      "all_tiers_3nulls": {
+        "n_kinase_proteins": 138,
+        "n_sites": 1125,
+        "obs_self_top1_pct": 56.36,
+        "obs_ci95_pct": [
+          41.01,
+          77.21
+        ],
+        "family_hit_rate_pct": 57.42,
+        "null1_uniform_pct": 43.85,
+        "null1_ratio": 1.285,
+        "null1_ratio_ci95": [
+          0.873,
+          1.911
+        ],
+        "null2_famhit_uniform_pct": 23.88,
+        "null2_ratio": 2.36,
+        "null2_ratio_ci95": [
+          1.963,
+          2.924
+        ],
+        "null3_bg_weighted_pct": 23.56,
+        "null3_ratio": 2.392,
+        "null3_ratio_ci95": [
+          1.929,
+          3.113
+        ],
+        "median_A_on_self": 0.5286,
+        "median_U_on_self": 0.1974,
+        "median_D_on_self": 0.2944,
+        "pct_ext_U_ge_025_on_self": 36.28,
+        "paralog_gap_fsize_ge2": {
+          "n_sites": 914,
+          "median": 0.2079,
+          "iqr": [
+            0.0011,
+            0.4821
+          ],
+          "pct_gt_0": 84.35,
+          "pct_gt_005": 56.78,
+          "pct_gt_015": 52.3
+        },
+        "paralog_gap_fsize_ge10": {
+          "n_sites": 269,
+          "median": 0.3565,
+          "iqr": [
+            0.0253,
+            0.4959
+          ],
+          "pct_gt_0": 79.18,
+          "pct_gt_005": 72.49,
+          "pct_gt_015": 62.83
+        }
+      },
+      "hvh_3nulls": {
+        "n_kinase_proteins": 120,
+        "n_sites": 469,
+        "obs_self_top1_pct": 58.21,
+        "obs_ci95_pct": [
+          40.35,
+          79.16
+        ],
+        "family_hit_rate_pct": 60.13,
+        "null1_uniform_pct": 43.22,
+        "null1_ratio": 1.347,
+        "null1_ratio_ci95": [
+          0.87,
+          2.065
+        ],
+        "null2_famhit_uniform_pct": 24.85,
+        "null2_ratio": 2.342,
+        "null2_ratio_ci95": [
+          1.911,
+          2.996
+        ],
+        "null3_bg_weighted_pct": 25.74,
+        "null3_ratio": 2.261,
+        "null3_ratio_ci95": [
+          1.85,
+          2.911
+        ],
+        "median_A_on_self": 0.5483,
+        "median_U_on_self": 0.3281,
+        "median_D_on_self": 0.1888,
+        "pct_ext_U_ge_025_on_self": 74.36,
+        "paralog_gap_fsize_ge2": {
+          "n_sites": 385,
+          "median": 0.1908,
+          "iqr": [
+            0.0008,
+            0.4882
+          ],
+          "pct_gt_0": 85.97,
+          "pct_gt_005": 59.48,
+          "pct_gt_015": 52.47
+        },
+        "paralog_gap_fsize_ge10": {
+          "n_sites": 121,
+          "median": 0.33,
+          "iqr": [
+            0.0589,
+            0.4959
+          ],
+          "pct_gt_0": 85.95,
+          "pct_gt_005": 76.86,
+          "pct_gt_015": 62.81
+        }
+      },
+      "hvh_self_top1_drop_below_high": {
+        "high_etd_cutoff": 1.3,
+        "n_hvh_self_top1": 273,
+        "n_drop_below_high": 190,
+        "pct_drop_below_high": 69.6
+      },
+      "matched_absolute_etd_cutoffs": {
+        "etd_ge_0.95": {
+          "n_sites": 808,
+          "self_top1_pct": 63.37
+        },
+        "etd_ge_1.05": {
+          "n_sites": 705,
+          "self_top1_pct": 62.98
+        },
+        "etd_ge_1.25": {
+          "n_sites": 506,
+          "self_top1_pct": 60.08
+        },
+        "etd_ge_1.50": {
+          "n_sites": 346,
+          "self_top1_pct": 53.76
+        },
+        "etd_ge_1.95": {
+          "n_sites": 160,
+          "self_top1_pct": 40.0
+        },
+        "etd_ge_2.25": {
+          "n_sites": 89,
+          "self_top1_pct": 40.45
+        }
+      }
+    },
+    "mouse": {
+      "org_key": "mouse",
+      "latin_name": "M. musculus",
+      "sha256": "e85f285cd1f1b5a90a6877151d3a9346ddc027f73a4e43ecbf3b24056c97f4c0",
+      "n_kinases": 338,
+      "total_sites": 146251,
+      "hvh_sites": 31655,
+      "hvh_gini": 0.8483,
+      "hvh_top10_kinase_share_pct": 53.37,
+      "hvh_zero_top1_kinases": 20,
+      "all_tiers_3nulls": {
+        "n_kinase_proteins": 304,
+        "n_sites": 5764,
+        "obs_self_top1_pct": 61.07,
+        "obs_ci95_pct": [
+          55.12,
+          67.13
+        ],
+        "family_hit_rate_pct": 63.78,
+        "null1_uniform_pct": 21.53,
+        "null1_ratio": 2.836,
+        "null1_ratio_ci95": [
+          2.391,
+          3.381
+        ],
+        "null2_famhit_uniform_pct": 13.27,
+        "null2_ratio": 4.603,
+        "null2_ratio_ci95": [
+          4.105,
+          5.213
+        ],
+        "null3_bg_weighted_pct": 13.98,
+        "null3_ratio": 4.368,
+        "null3_ratio_ci95": [
+          3.687,
+          5.331
+        ],
+        "median_A_on_self": 0.5276,
+        "median_U_on_self": 0.3083,
+        "median_D_on_self": 0.1945,
+        "pct_ext_U_ge_025_on_self": 67.16,
+        "paralog_gap_fsize_ge2": {
+          "n_sites": 5599,
+          "median": 0.1547,
+          "iqr": [
+            -0.0001,
+            0.3136
+          ],
+          "pct_gt_0": 74.35,
+          "pct_gt_005": 64.99,
+          "pct_gt_015": 50.88
+        },
+        "paralog_gap_fsize_ge10": {
+          "n_sites": 1815,
+          "median": 0.1622,
+          "iqr": [
+            -0.0052,
+            0.3115
+          ],
+          "pct_gt_0": 70.3,
+          "pct_gt_005": 67.44,
+          "pct_gt_015": 52.51
+        }
+      },
+      "hvh_3nulls": {
+        "n_kinase_proteins": 266,
+        "n_sites": 2139,
+        "obs_self_top1_pct": 69.28,
+        "obs_ci95_pct": [
+          64.53,
+          74.19
+        ],
+        "family_hit_rate_pct": 72.56,
+        "null1_uniform_pct": 19.0,
+        "null1_ratio": 3.647,
+        "null1_ratio_ci95": [
+          3.191,
+          4.179
+        ],
+        "null2_famhit_uniform_pct": 13.58,
+        "null2_ratio": 5.103,
+        "null2_ratio_ci95": [
+          4.556,
+          5.765
+        ],
+        "null3_bg_weighted_pct": 14.62,
+        "null3_ratio": 4.738,
+        "null3_ratio_ci95": [
+          3.784,
+          6.117
+        ],
+        "median_A_on_self": 0.5479,
+        "median_U_on_self": 0.3895,
+        "median_D_on_self": 0.1371,
+        "pct_ext_U_ge_025_on_self": 96.96,
+        "paralog_gap_fsize_ge2": {
+          "n_sites": 2110,
+          "median": 0.163,
+          "iqr": [
+            0.055,
+            0.2878
+          ],
+          "pct_gt_0": 84.93,
+          "pct_gt_005": 75.97,
+          "pct_gt_015": 53.27
+        },
+        "paralog_gap_fsize_ge10": {
+          "n_sites": 739,
+          "median": 0.1578,
+          "iqr": [
+            0.0574,
+            0.2635
+          ],
+          "pct_gt_0": 80.92,
+          "pct_gt_005": 76.05,
+          "pct_gt_015": 52.91
+        }
+      },
+      "hvh_self_top1_drop_below_high": {
+        "high_etd_cutoff": 1.95,
+        "n_hvh_self_top1": 1482,
+        "n_drop_below_high": 702,
+        "pct_drop_below_high": 47.37
+      },
+      "matched_absolute_etd_cutoffs": {
+        "etd_ge_0.95": {
+          "n_sites": 5293,
+          "self_top1_pct": 65.26
+        },
+        "etd_ge_1.05": {
+          "n_sites": 5082,
+          "self_top1_pct": 66.33
+        },
+        "etd_ge_1.25": {
+          "n_sites": 4561,
+          "self_top1_pct": 67.95
+        },
+        "etd_ge_1.50": {
+          "n_sites": 3692,
+          "self_top1_pct": 69.26
+        },
+        "etd_ge_1.95": {
+          "n_sites": 2139,
+          "self_top1_pct": 69.28
+        },
+        "etd_ge_2.25": {
+          "n_sites": 1422,
+          "self_top1_pct": 67.16
+        }
+      }
+    }
+  },
+  "yeast_gini_supplement": {
+    "byeast": {
+      "hvh_sites": 24186,
+      "hvh_gini": 0.746,
+      "hvh_top10_kinase_share_pct": 57.62,
+      "hvh_zero_top1_kinases": 2
+    },
+    "fyeast": {
+      "hvh_sites": 8793,
+      "hvh_gini": 0.7176,
+      "hvh_top10_kinase_share_pct": 57.39,
+      "hvh_zero_top1_kinases": 4
+    }
+  }
+}

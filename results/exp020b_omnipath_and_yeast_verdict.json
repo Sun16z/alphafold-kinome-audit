@@ -1,0 +1,1269 @@
+{
+  "elapsed_sec": 47.19,
+  "omnipath_overview": {
+    "total_omnipath_rows": 41506,
+    "st_phospho_rows": 33263,
+    "matched_afk_kinase_rows": 27694,
+    "unique_st_sites_with_afk_kinase": 13207
+  },
+  "omnipath_matched_rows_in_human_afk": 10460,
+  "omnipath_curated_ge1": {
+    "label": "omnipath_curated_ge1",
+    "min_curation_effort": 1,
+    "n_sites_evaluated": 6139,
+    "n_unique_substrate_proteins": 2250,
+    "n_unique_kinases_represented": 292,
+    "micro_metrics": {
+      "raw": {
+        "n": 6139,
+        "mtkr": 3.0,
+        "mean_rank": 15.52,
+        "top1_pct": 31.47,
+        "top5_pct": 64.26,
+        "top10_pct": 75.97,
+        "aucdf25": 0.7586
+      },
+      "column_z_score": {
+        "n": 6139,
+        "mtkr": 7.0,
+        "mean_rank": 38.19,
+        "top1_pct": 7.49,
+        "top5_pct": 41.13,
+        "top10_pct": 61.51,
+        "aucdf25": 0.6101
+      },
+      "lift": {
+        "n": 6139,
+        "mtkr": 8.0,
+        "mean_rank": 37.5,
+        "top1_pct": 8.08,
+        "top5_pct": 38.02,
+        "top10_pct": 58.38,
+        "aucdf25": 0.5933
+      },
+      "percentile": {
+        "n": 6139,
+        "mtkr": 11.0,
+        "mean_rank": 45.12,
+        "top1_pct": 12.07,
+        "top5_pct": 36.05,
+        "top10_pct": 49.55,
+        "aucdf25": 0.514
+      }
+    },
+    "macro_metrics": {
+      "raw": {
+        "n_kinases_ge5_sites": 195,
+        "macro_top10_pct": 44.15,
+        "macro_median_mtkr": 12.0
+      },
+      "column_z_score": {
+        "n_kinases_ge5_sites": 195,
+        "macro_top10_pct": 41.96,
+        "macro_median_mtkr": 16.0
+      },
+      "lift": {
+        "n_kinases_ge5_sites": 195,
+        "macro_top10_pct": 42.85,
+        "macro_median_mtkr": 15.0
+      },
+      "percentile": {
+        "n_kinases_ge5_sites": 195,
+        "macro_top10_pct": 38.44,
+        "macro_median_mtkr": 21.0
+      }
+    },
+    "paired_cluster_bootstrap_vs_raw": {
+      "z_score_minus_raw": {
+        "n_proteins": 2250,
+        "delta_top10_pct": -14.46,
+        "delta_top10_ci95": [
+          -15.74,
+          -13.26
+        ],
+        "delta_aucdf25": -0.1485,
+        "delta_aucdf25_ci95": [
+          -0.1555,
+          -0.1414
+        ]
+      },
+      "lift_minus_raw": {
+        "n_proteins": 2250,
+        "delta_top10_pct": -17.59,
+        "delta_top10_ci95": [
+          -18.96,
+          -16.23
+        ],
+        "delta_aucdf25": -0.1653,
+        "delta_aucdf25_ci95": [
+          -0.1734,
+          -0.1572
+        ]
+      },
+      "percentile_minus_raw": {
+        "n_proteins": 2250,
+        "delta_top10_pct": -26.42,
+        "delta_top10_ci95": [
+          -27.96,
+          -24.88
+        ],
+        "delta_aucdf25": -0.2446,
+        "delta_aucdf25_ci95": [
+          -0.2556,
+          -0.2331
+        ]
+      }
+    },
+    "kinase_on_kinase_ground_truth": {
+      "bucket_A_pure_autophospho_all_tiers": {},
+      "bucket_A_pure_autophospho_hvh": {},
+      "bucket_B_pure_external_trans_all_tiers": {
+        "n_sites": 628,
+        "n_self_predicted_top1": 436,
+        "pct_self_predicted_top1": 69.43,
+        "raw_ext_top1_hits": 90,
+        "dual_ext_top1_hits": 201,
+        "new_top1_hits_rescued": 111,
+        "raw_ext_top1_pct": 14.33,
+        "dual_ext_top1_pct": 32.01,
+        "raw_ext_top5_pct": 58.44,
+        "dual_ext_top5_pct": 61.62,
+        "raw_ext_top10_pct": 70.54,
+        "dual_ext_top10_pct": 71.34,
+        "raw_ext_mtkr": 4.0,
+        "dual_ext_mtkr": 3.0,
+        "median_margin_D_when_self_top1": 0.1612
+      },
+      "bucket_B_pure_external_trans_hvh": {
+        "n_sites": 367,
+        "n_self_predicted_top1": 237,
+        "pct_self_predicted_top1": 64.58,
+        "raw_ext_top1_hits": 69,
+        "dual_ext_top1_hits": 150,
+        "new_top1_hits_rescued": 81,
+        "raw_ext_top1_pct": 18.8,
+        "dual_ext_top1_pct": 40.87,
+        "raw_ext_top5_pct": 64.03,
+        "dual_ext_top5_pct": 67.85,
+        "raw_ext_top10_pct": 77.38,
+        "dual_ext_top10_pct": 77.93,
+        "raw_ext_mtkr": 3.0,
+        "dual_ext_mtkr": 2.0,
+        "median_margin_D_when_self_top1": 0.1284
+      },
+      "bucket_C_both_all_tiers": {},
+      "margin_D_auroc_A_vs_B_among_self_top1": null,
+      "top15_hijacked_pure_external_sites": [
+        {
+          "sub_acc": "O96017",
+          "sub_name": "CHEK2",
+          "site": "T68",
+          "tier": "very high",
+          "p_self": 0.6396,
+          "u_ext_max": 0.5508,
+          "margin_D": 0.0888,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 119,
+          "true_ext_kinases": [
+            "ATM",
+            "TTK",
+            "PLK1",
+            "PLK3",
+            "MAP3K20",
+            "ATR",
+            "PRKDC",
+            "CHEK1",
+            "EEF2K"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P28482",
+          "sub_name": "MAPK1",
+          "site": "T185",
+          "tier": "high",
+          "p_self": 0.4094,
+          "u_ext_max": 0.3878,
+          "margin_D": 0.0216,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 68,
+          "true_ext_kinases": [
+            "MAP2K1",
+            "MAP2K2",
+            "RAF1",
+            "PRKCQ",
+            "PRKCB",
+            "PRKCA",
+            "MAP3K14",
+            "BRAF",
+            "MAP3K8"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P31749",
+          "sub_name": "AKT1",
+          "site": "T308",
+          "tier": "high",
+          "p_self": 0.5103,
+          "u_ext_max": 0.2672,
+          "margin_D": 0.2431,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 62,
+          "true_ext_kinases": [
+            "PDPK1",
+            "MTOR",
+            "PDK2",
+            "CAMKK1",
+            "PDK1",
+            "AURKA",
+            "CSNK1D"
+          ],
+          "ext_raw_rank": 8,
+          "ext_dual_rank": 7
+        },
+        {
+          "sub_acc": "P23443",
+          "sub_name": "RPS6KB1",
+          "site": "T412",
+          "tier": "very high",
+          "p_self": 0.5454,
+          "u_ext_max": 0.4284,
+          "margin_D": 0.1171,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 58,
+          "true_ext_kinases": [
+            "MTOR",
+            "PDPK1",
+            "NEK6",
+            "PDK1",
+            "NEK7",
+            "AKT1",
+            "PRKCD"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "Q02750",
+          "sub_name": "MAP2K1",
+          "site": "S218",
+          "tier": "very high",
+          "p_self": 0.5444,
+          "u_ext_max": 0.4832,
+          "margin_D": 0.0612,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 54,
+          "true_ext_kinases": [
+            "MAPK1",
+            "RAF1",
+            "MAP3K8",
+            "BRAF",
+            "MAP3K21",
+            "ARAF",
+            "MAP3K1",
+            "MAPK3",
+            "PRKCD"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P04049",
+          "sub_name": "RAF1",
+          "site": "S338",
+          "tier": "very high",
+          "p_self": 0.5336,
+          "u_ext_max": 0.5267,
+          "margin_D": 0.007,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 47,
+          "true_ext_kinases": [
+            "PAK3",
+            "PAK1",
+            "PRKCB",
+            "PKN1",
+            "MAP2K1",
+            "PLK1",
+            "PAK2",
+            "CAMK2G",
+            "PAK6",
+            "PAK7",
+            "PRKACB"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P50613",
+          "sub_name": "CDK7",
+          "site": "T170",
+          "tier": "very high",
+          "p_self": 0.6081,
+          "u_ext_max": 0.4791,
+          "margin_D": 0.129,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 27,
+          "true_ext_kinases": [
+            "CDK2",
+            "CDK1"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "Q02750",
+          "sub_name": "MAP2K1",
+          "site": "S298",
+          "tier": "high",
+          "p_self": 0.4656,
+          "u_ext_max": 0.3866,
+          "margin_D": 0.079,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 27,
+          "true_ext_kinases": [
+            "PAK1",
+            "RAF1"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P53350",
+          "sub_name": "PLK1",
+          "site": "T210",
+          "tier": "high",
+          "p_self": 0.4705,
+          "u_ext_max": 0.4546,
+          "margin_D": 0.0158,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 25,
+          "true_ext_kinases": [
+            "STK10",
+            "AURKA",
+            "MAP3K8",
+            "CHEK1",
+            "AURKB",
+            "PIM1",
+            "PRKG1"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P23443",
+          "sub_name": "RPS6KB1",
+          "site": "T252",
+          "tier": "medium",
+          "p_self": 0.5004,
+          "u_ext_max": 0.397,
+          "margin_D": 0.1034,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 23,
+          "true_ext_kinases": [
+            "MTOR",
+            "PDPK1",
+            "PDK1"
+          ],
+          "ext_raw_rank": 5,
+          "ext_dual_rank": 4
+        },
+        {
+          "sub_acc": "P36507",
+          "sub_name": "MAP2K2",
+          "site": "S222",
+          "tier": "very high",
+          "p_self": 0.5167,
+          "u_ext_max": 0.5009,
+          "margin_D": 0.0157,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 22,
+          "true_ext_kinases": [
+            "MAP3K8",
+            "PDPK1",
+            "RAF1",
+            "BRAF",
+            "MAPK1",
+            "MAPK3"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P04049",
+          "sub_name": "RAF1",
+          "site": "S259",
+          "tier": "very high",
+          "p_self": 0.5932,
+          "u_ext_max": 0.3963,
+          "margin_D": 0.1969,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 21,
+          "true_ext_kinases": [
+            "PAK1",
+            "PRKAA1",
+            "PRKACA",
+            "PRKAA2",
+            "AKT1",
+            "LATS1",
+            "STK3",
+            "RPS6KA3"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P31751",
+          "sub_name": "AKT2",
+          "site": "T309",
+          "tier": "medium",
+          "p_self": 0.5031,
+          "u_ext_max": 0.2143,
+          "margin_D": 0.2888,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 21,
+          "true_ext_kinases": [
+            "PDPK1",
+            "PRKCZ",
+            "PDK1",
+            "CSNK1A1"
+          ],
+          "ext_raw_rank": 5,
+          "ext_dual_rank": 4
+        },
+        {
+          "sub_acc": "O00141",
+          "sub_name": "SGK1",
+          "site": "T256",
+          "tier": "low",
+          "p_self": 0.4181,
+          "u_ext_max": 0.1766,
+          "margin_D": 0.2415,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 20,
+          "true_ext_kinases": [
+            "PDPK1",
+            "PDK1",
+            "PDK2",
+            "PRKCA"
+          ],
+          "ext_raw_rank": 4,
+          "ext_dual_rank": 3
+        },
+        {
+          "sub_acc": "P31749",
+          "sub_name": "AKT1",
+          "site": "S473",
+          "tier": "very high",
+          "p_self": 0.4698,
+          "u_ext_max": 0.4515,
+          "margin_D": 0.0183,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 19,
+          "true_ext_kinases": [
+            "PDPK1",
+            "MTOR",
+            "LRRK2",
+            "PDK2",
+            "PRKDC",
+            "TBK1",
+            "PDK1",
+            "MAPKAPK2",
+            "PRKCA",
+            "AURKA",
+            "PRKCZ",
+            "MAPK9",
+            "ATM",
+            "PKN2"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        }
+      ]
+    }
+  },
+  "omnipath_high_curation_ge3": {
+    "label": "omnipath_high_curation_ge3",
+    "min_curation_effort": 3,
+    "n_sites_evaluated": 2620,
+    "n_unique_substrate_proteins": 1063,
+    "n_unique_kinases_represented": 236,
+    "micro_metrics": {
+      "raw": {
+        "n": 2620,
+        "mtkr": 2.0,
+        "mean_rank": 12.87,
+        "top1_pct": 35.34,
+        "top5_pct": 70.15,
+        "top10_pct": 80.23,
+        "aucdf25": 0.8004
+      },
+      "column_z_score": {
+        "n": 2620,
+        "mtkr": 6.0,
+        "mean_rank": 29.77,
+        "top1_pct": 8.7,
+        "top5_pct": 45.95,
+        "top10_pct": 67.1,
+        "aucdf25": 0.6657
+      },
+      "lift": {
+        "n": 2620,
+        "mtkr": 7.0,
+        "mean_rank": 28.98,
+        "top1_pct": 8.17,
+        "top5_pct": 42.4,
+        "top10_pct": 64.01,
+        "aucdf25": 0.647
+      },
+      "percentile": {
+        "n": 2620,
+        "mtkr": 8.0,
+        "mean_rank": 35.74,
+        "top1_pct": 15.19,
+        "top5_pct": 42.56,
+        "top10_pct": 57.4,
+        "aucdf25": 0.5869
+      }
+    },
+    "macro_metrics": {
+      "raw": {
+        "n_kinases_ge5_sites": 132,
+        "macro_top10_pct": 57.51,
+        "macro_median_mtkr": 7.0
+      },
+      "column_z_score": {
+        "n_kinases_ge5_sites": 132,
+        "macro_top10_pct": 52.0,
+        "macro_median_mtkr": 10.0
+      },
+      "lift": {
+        "n_kinases_ge5_sites": 132,
+        "macro_top10_pct": 51.76,
+        "macro_median_mtkr": 10.0
+      },
+      "percentile": {
+        "n_kinases_ge5_sites": 132,
+        "macro_top10_pct": 46.99,
+        "macro_median_mtkr": 14.0
+      }
+    },
+    "paired_cluster_bootstrap_vs_raw": {
+      "z_score_minus_raw": {
+        "n_proteins": 1063,
+        "delta_top10_pct": -13.13,
+        "delta_top10_ci95": [
+          -14.78,
+          -11.6
+        ],
+        "delta_aucdf25": -0.1347,
+        "delta_aucdf25_ci95": [
+          -0.1443,
+          -0.1253
+        ]
+      },
+      "lift_minus_raw": {
+        "n_proteins": 1063,
+        "delta_top10_pct": -16.22,
+        "delta_top10_ci95": [
+          -18.0,
+          -14.55
+        ],
+        "delta_aucdf25": -0.1534,
+        "delta_aucdf25_ci95": [
+          -0.1638,
+          -0.1434
+        ]
+      },
+      "percentile_minus_raw": {
+        "n_proteins": 1063,
+        "delta_top10_pct": -22.82,
+        "delta_top10_ci95": [
+          -25.0,
+          -20.82
+        ],
+        "delta_aucdf25": -0.2135,
+        "delta_aucdf25_ci95": [
+          -0.229,
+          -0.1986
+        ]
+      }
+    },
+    "kinase_on_kinase_ground_truth": {
+      "bucket_A_pure_autophospho_all_tiers": {},
+      "bucket_A_pure_autophospho_hvh": {},
+      "bucket_B_pure_external_trans_all_tiers": {
+        "n_sites": 312,
+        "n_self_predicted_top1": 211,
+        "pct_self_predicted_top1": 67.63,
+        "raw_ext_top1_hits": 59,
+        "dual_ext_top1_hits": 131,
+        "new_top1_hits_rescued": 72,
+        "raw_ext_top1_pct": 18.91,
+        "dual_ext_top1_pct": 41.99,
+        "raw_ext_top5_pct": 67.95,
+        "dual_ext_top5_pct": 70.51,
+        "raw_ext_top10_pct": 78.21,
+        "dual_ext_top10_pct": 79.81,
+        "raw_ext_mtkr": 3.0,
+        "dual_ext_mtkr": 2.0,
+        "median_margin_D_when_self_top1": 0.156
+      },
+      "bucket_B_pure_external_trans_hvh": {
+        "n_sites": 211,
+        "n_self_predicted_top1": 133,
+        "pct_self_predicted_top1": 63.03,
+        "raw_ext_top1_hits": 50,
+        "dual_ext_top1_hits": 108,
+        "new_top1_hits_rescued": 58,
+        "raw_ext_top1_pct": 23.7,
+        "dual_ext_top1_pct": 51.18,
+        "raw_ext_top5_pct": 74.41,
+        "dual_ext_top5_pct": 76.78,
+        "raw_ext_top10_pct": 84.83,
+        "dual_ext_top10_pct": 85.78,
+        "raw_ext_mtkr": 2.0,
+        "dual_ext_mtkr": 1.0,
+        "median_margin_D_when_self_top1": 0.1216
+      },
+      "bucket_C_both_all_tiers": {},
+      "margin_D_auroc_A_vs_B_among_self_top1": null,
+      "top15_hijacked_pure_external_sites": [
+        {
+          "sub_acc": "O96017",
+          "sub_name": "CHEK2",
+          "site": "T68",
+          "tier": "very high",
+          "p_self": 0.6396,
+          "u_ext_max": 0.5508,
+          "margin_D": 0.0888,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 119,
+          "true_ext_kinases": [
+            "ATM",
+            "TTK",
+            "PLK1",
+            "PLK3",
+            "MAP3K20",
+            "ATR",
+            "PRKDC"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P28482",
+          "sub_name": "MAPK1",
+          "site": "T185",
+          "tier": "high",
+          "p_self": 0.4094,
+          "u_ext_max": 0.3878,
+          "margin_D": 0.0216,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 68,
+          "true_ext_kinases": [
+            "MAP2K1",
+            "MAP2K2",
+            "PRKCA",
+            "MAP3K8"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P31749",
+          "sub_name": "AKT1",
+          "site": "T308",
+          "tier": "high",
+          "p_self": 0.5103,
+          "u_ext_max": 0.2672,
+          "margin_D": 0.2431,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 62,
+          "true_ext_kinases": [
+            "PDPK1",
+            "CAMKK1",
+            "PDK1"
+          ],
+          "ext_raw_rank": 8,
+          "ext_dual_rank": 7
+        },
+        {
+          "sub_acc": "P23443",
+          "sub_name": "RPS6KB1",
+          "site": "T412",
+          "tier": "very high",
+          "p_self": 0.5454,
+          "u_ext_max": 0.4284,
+          "margin_D": 0.1171,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 58,
+          "true_ext_kinases": [
+            "MTOR",
+            "PDPK1",
+            "NEK6",
+            "PDK1"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "Q02750",
+          "sub_name": "MAP2K1",
+          "site": "S218",
+          "tier": "very high",
+          "p_self": 0.5444,
+          "u_ext_max": 0.4832,
+          "margin_D": 0.0612,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 54,
+          "true_ext_kinases": [
+            "RAF1",
+            "MAP3K8",
+            "BRAF",
+            "ARAF",
+            "MAP3K1"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P04049",
+          "sub_name": "RAF1",
+          "site": "S338",
+          "tier": "very high",
+          "p_self": 0.5336,
+          "u_ext_max": 0.5267,
+          "margin_D": 0.007,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 47,
+          "true_ext_kinases": [
+            "PAK3",
+            "PAK1",
+            "PAK6"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P50613",
+          "sub_name": "CDK7",
+          "site": "T170",
+          "tier": "very high",
+          "p_self": 0.6081,
+          "u_ext_max": 0.4791,
+          "margin_D": 0.129,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 27,
+          "true_ext_kinases": [
+            "CDK2",
+            "CDK1"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "Q02750",
+          "sub_name": "MAP2K1",
+          "site": "S298",
+          "tier": "high",
+          "p_self": 0.4656,
+          "u_ext_max": 0.3866,
+          "margin_D": 0.079,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 27,
+          "true_ext_kinases": [
+            "PAK1"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P53350",
+          "sub_name": "PLK1",
+          "site": "T210",
+          "tier": "high",
+          "p_self": 0.4705,
+          "u_ext_max": 0.4546,
+          "margin_D": 0.0158,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 25,
+          "true_ext_kinases": [
+            "STK10",
+            "AURKA"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P23443",
+          "sub_name": "RPS6KB1",
+          "site": "T252",
+          "tier": "medium",
+          "p_self": 0.5004,
+          "u_ext_max": 0.397,
+          "margin_D": 0.1034,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 23,
+          "true_ext_kinases": [
+            "PDPK1"
+          ],
+          "ext_raw_rank": 9,
+          "ext_dual_rank": 8
+        },
+        {
+          "sub_acc": "P36507",
+          "sub_name": "MAP2K2",
+          "site": "S222",
+          "tier": "very high",
+          "p_self": 0.5167,
+          "u_ext_max": 0.5009,
+          "margin_D": 0.0157,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 22,
+          "true_ext_kinases": [
+            "MAP3K8",
+            "RAF1",
+            "BRAF"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P04049",
+          "sub_name": "RAF1",
+          "site": "S259",
+          "tier": "very high",
+          "p_self": 0.5932,
+          "u_ext_max": 0.3963,
+          "margin_D": 0.1969,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 21,
+          "true_ext_kinases": [
+            "PRKAA1",
+            "PRKACA",
+            "PRKAA2",
+            "AKT1",
+            "LATS1"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        },
+        {
+          "sub_acc": "P31751",
+          "sub_name": "AKT2",
+          "site": "T309",
+          "tier": "medium",
+          "p_self": 0.5031,
+          "u_ext_max": 0.2143,
+          "margin_D": 0.2888,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 21,
+          "true_ext_kinases": [
+            "PDPK1"
+          ],
+          "ext_raw_rank": 30,
+          "ext_dual_rank": 29
+        },
+        {
+          "sub_acc": "O00141",
+          "sub_name": "SGK1",
+          "site": "T256",
+          "tier": "low",
+          "p_self": 0.4181,
+          "u_ext_max": 0.1766,
+          "margin_D": 0.2415,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 20,
+          "true_ext_kinases": [
+            "PDPK1",
+            "PDK2"
+          ],
+          "ext_raw_rank": 6,
+          "ext_dual_rank": 5
+        },
+        {
+          "sub_acc": "P31749",
+          "sub_name": "AKT1",
+          "site": "S473",
+          "tier": "very high",
+          "p_self": 0.4698,
+          "u_ext_max": 0.4515,
+          "margin_D": 0.0183,
+          "is_self_top1": true,
+          "self_rank": 1,
+          "max_ce": 19,
+          "true_ext_kinases": [
+            "PDPK1",
+            "MTOR",
+            "LRRK2",
+            "PDK2",
+            "PRKDC",
+            "PDK1"
+          ],
+          "ext_raw_rank": 2,
+          "ext_dual_rank": 1
+        }
+      ]
+    }
+  },
+  "cross_species_zero_shot_yeast": {
+    "fyeast_spombe": {
+      "species": "S. pombe (fyeast)",
+      "n_kinases_in_panel": 109,
+      "total_proteome_sites": 34033,
+      "all_tiers": {
+        "n_kinase_proteins": 103,
+        "n_sites": 1988,
+        "obs_self_top1_rate": 0.7399,
+        "obs_ci95": [
+          0.6736,
+          0.8092
+        ],
+        "within_family_null_rate": 0.4267,
+        "enrichment_ratio": 1.734,
+        "enrichment_ci95": [
+          1.418,
+          2.118
+        ],
+        "median_margin_D_on_self": 0.3668,
+        "pct_ext_U_ge_025_on_self": 19.85
+      },
+      "high_plus_vh": {
+        "n_kinase_proteins": 101,
+        "n_sites": 1063,
+        "obs_self_top1_rate": 0.873,
+        "obs_ci95": [
+          0.8393,
+          0.9037
+        ],
+        "within_family_null_rate": 0.4218,
+        "enrichment_ratio": 2.07,
+        "enrichment_ci95": [
+          1.747,
+          2.447
+        ],
+        "median_margin_D_on_self": 0.3379,
+        "pct_ext_U_ge_025_on_self": 30.93
+      },
+      "by_family_size_all": {
+        "singleton_1": {
+          "n_kinase_proteins": 23,
+          "n_sites": 385,
+          "obs_self_top1_rate": 0.7039,
+          "obs_ci95": [
+            0.5901,
+            0.8684
+          ],
+          "within_family_null_rate": 1.0,
+          "enrichment_ratio": 0.704,
+          "enrichment_ci95": [
+            0.59,
+            0.868
+          ],
+          "median_margin_D_on_self": 0.3887,
+          "pct_ext_U_ge_025_on_self": 18.08
+        },
+        "small_2_3": {
+          "n_kinase_proteins": 41,
+          "n_sites": 671,
+          "obs_self_top1_rate": 0.7869,
+          "obs_ci95": [
+            0.6802,
+            0.8806
+          ],
+          "within_family_null_rate": 0.3912,
+          "enrichment_ratio": 2.011,
+          "enrichment_ci95": [
+            1.797,
+            2.246
+          ],
+          "median_margin_D_on_self": 0.3565,
+          "pct_ext_U_ge_025_on_self": 23.3
+        },
+        "medium_4_9": {
+          "n_kinase_proteins": 39,
+          "n_sites": 932,
+          "obs_self_top1_rate": 0.721,
+          "obs_ci95": [
+            0.6216,
+            0.8478
+          ],
+          "within_family_null_rate": 0.2155,
+          "enrichment_ratio": 3.346,
+          "enrichment_ci95": [
+            2.749,
+            4.211
+          ],
+          "median_margin_D_on_self": 0.3669,
+          "pct_ext_U_ge_025_on_self": 17.86
+        },
+        "large_ge10": {}
+      },
+      "by_family_size_hvh": {
+        "singleton_1": {
+          "n_kinase_proteins": 21,
+          "n_sites": 191,
+          "obs_self_top1_rate": 0.8691,
+          "obs_ci95": [
+            0.8005,
+            0.9252
+          ],
+          "within_family_null_rate": 1.0,
+          "enrichment_ratio": 0.869,
+          "enrichment_ci95": [
+            0.801,
+            0.925
+          ],
+          "median_margin_D_on_self": 0.352,
+          "pct_ext_U_ge_025_on_self": 29.52
+        },
+        "small_2_3": {
+          "n_kinase_proteins": 41,
+          "n_sites": 384,
+          "obs_self_top1_rate": 0.875,
+          "obs_ci95": [
+            0.815,
+            0.9194
+          ],
+          "within_family_null_rate": 0.4062,
+          "enrichment_ratio": 2.154,
+          "enrichment_ci95": [
+            1.999,
+            2.367
+          ],
+          "median_margin_D_on_self": 0.3194,
+          "pct_ext_U_ge_025_on_self": 36.31
+        },
+        "medium_4_9": {
+          "n_kinase_proteins": 39,
+          "n_sites": 488,
+          "obs_self_top1_rate": 0.873,
+          "obs_ci95": [
+            0.8248,
+            0.9241
+          ],
+          "within_family_null_rate": 0.2076,
+          "enrichment_ratio": 4.204,
+          "enrichment_ci95": [
+            3.747,
+            4.796
+          ],
+          "median_margin_D_on_self": 0.3464,
+          "pct_ext_U_ge_025_on_self": 27.23
+        },
+        "large_ge10": {}
+      }
+    },
+    "byeast_scerevisiae": {
+      "species": "S. cerevisiae (byeast)",
+      "n_kinases_in_panel": 127,
+      "total_proteome_sites": 95917,
+      "all_tiers": {
+        "n_kinase_proteins": 126,
+        "n_sites": 5173,
+        "obs_self_top1_rate": 0.6414,
+        "obs_ci95": [
+          0.5884,
+          0.6971
+        ],
+        "within_family_null_rate": 0.2849,
+        "enrichment_ratio": 2.251,
+        "enrichment_ci95": [
+          1.874,
+          2.767
+        ],
+        "median_margin_D_on_self": 0.3093,
+        "pct_ext_U_ge_025_on_self": 38.43
+      },
+      "high_plus_vh": {
+        "n_kinase_proteins": 122,
+        "n_sites": 2705,
+        "obs_self_top1_rate": 0.7789,
+        "obs_ci95": [
+          0.7407,
+          0.8194
+        ],
+        "within_family_null_rate": 0.2937,
+        "enrichment_ratio": 2.652,
+        "enrichment_ci95": [
+          2.116,
+          3.266
+        ],
+        "median_margin_D_on_self": 0.247,
+        "pct_ext_U_ge_025_on_self": 58.95
+      },
+      "by_family_size_all": {
+        "singleton_1": {
+          "n_kinase_proteins": 17,
+          "n_sites": 515,
+          "obs_self_top1_rate": 0.7359,
+          "obs_ci95": [
+            0.6238,
+            0.8418
+          ],
+          "within_family_null_rate": 1.0,
+          "enrichment_ratio": 0.736,
+          "enrichment_ci95": [
+            0.624,
+            0.842
+          ],
+          "median_margin_D_on_self": 0.3553,
+          "pct_ext_U_ge_025_on_self": 27.18
+        },
+        "small_2_3": {
+          "n_kinase_proteins": 30,
+          "n_sites": 1151,
+          "obs_self_top1_rate": 0.7324,
+          "obs_ci95": [
+            0.64,
+            0.8427
+          ],
+          "within_family_null_rate": 0.4211,
+          "enrichment_ratio": 1.739,
+          "enrichment_ci95": [
+            1.57,
+            1.983
+          ],
+          "median_margin_D_on_self": 0.2938,
+          "pct_ext_U_ge_025_on_self": 38.67
+        },
+        "medium_4_9": {
+          "n_kinase_proteins": 56,
+          "n_sites": 1937,
+          "obs_self_top1_rate": 0.6329,
+          "obs_ci95": [
+            0.5502,
+            0.7505
+          ],
+          "within_family_null_rate": 0.2096,
+          "enrichment_ratio": 3.02,
+          "enrichment_ci95": [
+            2.521,
+            3.737
+          ],
+          "median_margin_D_on_self": 0.3168,
+          "pct_ext_U_ge_025_on_self": 37.52
+        },
+        "large_ge10": {
+          "n_kinase_proteins": 23,
+          "n_sites": 1570,
+          "obs_self_top1_rate": 0.5541,
+          "obs_ci95": [
+            0.4847,
+            0.6567
+          ],
+          "within_family_null_rate": 0.0435,
+          "enrichment_ratio": 12.745,
+          "enrichment_ci95": [
+            11.148,
+            15.104
+          ],
+          "median_margin_D_on_self": 0.2826,
+          "pct_ext_U_ge_025_on_self": 44.37
+        }
+      },
+      "by_family_size_hvh": {
+        "singleton_1": {
+          "n_kinase_proteins": 17,
+          "n_sites": 278,
+          "obs_self_top1_rate": 0.7374,
+          "obs_ci95": [
+            0.6083,
+            0.8854
+          ],
+          "within_family_null_rate": 1.0,
+          "enrichment_ratio": 0.737,
+          "enrichment_ci95": [
+            0.608,
+            0.885
+          ],
+          "median_margin_D_on_self": 0.2924,
+          "pct_ext_U_ge_025_on_self": 47.8
+        },
+        "small_2_3": {
+          "n_kinase_proteins": 28,
+          "n_sites": 637,
+          "obs_self_top1_rate": 0.8462,
+          "obs_ci95": [
+            0.7838,
+            0.9128
+          ],
+          "within_family_null_rate": 0.4273,
+          "enrichment_ratio": 1.98,
+          "enrichment_ci95": [
+            1.829,
+            2.199
+          ],
+          "median_margin_D_on_self": 0.2328,
+          "pct_ext_U_ge_025_on_self": 59.74
+        },
+        "medium_4_9": {
+          "n_kinase_proteins": 54,
+          "n_sites": 998,
+          "obs_self_top1_rate": 0.7715,
+          "obs_ci95": [
+            0.7091,
+            0.8444
+          ],
+          "within_family_null_rate": 0.2102,
+          "enrichment_ratio": 3.67,
+          "enrichment_ci95": [
+            3.297,
+            4.15
+          ],
+          "median_margin_D_on_self": 0.2628,
+          "pct_ext_U_ge_025_on_self": 58.05
+        },
+        "large_ge10": {
+          "n_kinase_proteins": 23,
+          "n_sites": 792,
+          "obs_self_top1_rate": 0.7487,
+          "obs_ci95": [
+            0.6873,
+            0.8114
+          ],
+          "within_family_null_rate": 0.0435,
+          "enrichment_ratio": 17.221,
+          "enrichment_ci95": [
+            15.808,
+            18.662
+          ],
+          "median_margin_D_on_self": 0.226,
+          "pct_ext_U_ge_025_on_self": 63.24
+        }
+      }
+    }
+  }
+}

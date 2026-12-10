@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="560" viewBox="0 0 1360 560">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111827; }</style>
+<rect width="1360" height="560" fill="#FFFFFF"/>
+<text x="80" y="42" font-size="16" font-weight="700">A. Concentration-Recovery Trade-Off (6,139 OmniPath Sites)</text>
+<line x1="80" y1="75" x2="80" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="80" y1="455" x2="740" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<text x="410.0" y="505" font-size="12.5" font-weight="700" text-anchor="middle">Proteome High/VH Concentration (Gini; lower = more balanced)</text>
+<text x="26" y="265.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 26 265.0)">Reference Top-10 Recall (%)</text>
+<line x1="100.6" y1="75" x2="100.6" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="100.6" y="475" font-size="11" text-anchor="middle">0.3</text>
+<line x1="203.8" y1="75" x2="203.8" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="203.8" y="475" font-size="11" text-anchor="middle">0.4</text>
+<line x1="306.9" y1="75" x2="306.9" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="306.9" y="475" font-size="11" text-anchor="middle">0.5</text>
+<line x1="410.0" y1="75" x2="410.0" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="410.0" y="475" font-size="11" text-anchor="middle">0.6</text>
+<line x1="513.1" y1="75" x2="513.1" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="513.1" y="475" font-size="11" text-anchor="middle">0.7</text>
+<line x1="616.2" y1="75" x2="616.2" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="616.2" y="475" font-size="11" text-anchor="middle">0.8</text>
+<line x1="719.4" y1="75" x2="719.4" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="719.4" y="475" font-size="11" text-anchor="middle">0.9</text>
+<line x1="80" y1="433.1" x2="740" y2="433.1" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="437.1" font-size="11" text-anchor="end">35%</text>
+<line x1="80" y1="360.0" x2="740" y2="360.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="364.0" font-size="11" text-anchor="end">45%</text>
+<line x1="80" y1="286.9" x2="740" y2="286.9" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="290.9" font-size="11" text-anchor="end">55%</text>
+<line x1="80" y1="213.8" x2="740" y2="213.8" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="217.8" font-size="11" text-anchor="end">65%</text>
+<line x1="80" y1="140.8" x2="740" y2="140.8" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="144.8" font-size="11" text-anchor="end">75%</text>
+<line x1="80" y1="104.2" x2="740" y2="104.2" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="108.2" font-size="11" text-anchor="end">80%</text>
+<polyline points="675.1,133.7 612.8,142.2 574.1,156.0 559.1,175.0 556.0,198.6 553.3,232.7" fill="none" stroke="#1D4ED8" stroke-width="2.5"/>
+<polyline points="675.1,366.2 612.8,360.2 574.1,357.4 559.1,359.7 556.0,366.6 553.3,372.2" fill="none" stroke="#059669" stroke-width="2.5"/>
+<circle cx="675.1" cy="133.7" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="612.8" cy="142.2" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="574.1" cy="156.0" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="559.1" cy="175.0" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="556.0" cy="198.6" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="553.3" cy="232.7" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="670.6" y="361.7" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="608.3" y="355.7" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="569.6" y="352.9" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="554.6" y="355.2" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="551.5" y="362.1" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="548.8" y="367.7" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="670.1" y="121.7" font-size="11" font-weight="700" fill="#1E3A8A" text-anchor="middle">Raw (λ=0)</text>
+<text x="612.8" y="130.2" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">λ=0.25</text>
+<text x="562.1" y="144.0" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">λ=0.50</text>
+<text x="543.3" y="250.7" font-size="10" fill="#1E3A8A" text-anchor="middle">λ=1.25</text>
+<text x="554.1" y="339.4" font-size="11" font-weight="700" fill="#065F46" text-anchor="middle">Macro +1.21 pp (λ=0.50)</text>
+<polygon points="264.6,233.3 258.6,244.3 270.6,244.3" fill="#DC2626" stroke="#111827" stroke-width="0.8"/>
+<polygon points="264.6,377.2 259.6,387.2 269.6,387.2" fill="#F59E0B" stroke="#111827" stroke-width="0.8"/>
+<text x="264.6" y="227.3" font-size="10.5" font-weight="700" fill="#991B1B" text-anchor="middle">Z-score (61.5%)</text>
+<polygon points="432.4,256.2 426.4,267.2 438.4,267.2" fill="#DC2626" stroke="#111827" stroke-width="0.8"/>
+<polygon points="432.4,370.7 427.4,380.7 437.4,380.7" fill="#F59E0B" stroke="#111827" stroke-width="0.8"/>
+<text x="432.4" y="250.2" font-size="10.5" font-weight="700" fill="#991B1B" text-anchor="middle">Lift (58.4%)</text>
+<polygon points="134.2,320.8 128.2,331.8 140.2,331.8" fill="#DC2626" stroke="#111827" stroke-width="0.8"/>
+<polygon points="134.2,402.9 129.2,412.9 139.2,412.9" fill="#F59E0B" stroke="#111827" stroke-width="0.8"/>
+<text x="134.2" y="314.8" font-size="10.5" font-weight="700" fill="#991B1B" text-anchor="middle">Percentile (49.5%)</text>
+<rect x="92" y="88" width="235" height="86" rx="6" fill="#FFFFFF" fill-opacity="0.93" stroke="#CBD5E1"/>
+<line x1="104" y1="106" x2="128" y2="106" stroke="#1D4ED8" stroke-width="2.5"/><text x="136" y="110" font-size="10.5">Logit λ grid: Micro Top-10</text>
+<line x1="104" y1="126" x2="128" y2="126" stroke="#059669" stroke-width="2.5"/><text x="136" y="130" font-size="10.5">Logit λ grid: Macro Top-10</text>
+<polygon points="116,141 110,151 122,151" fill="#DC2626"/><text x="136" y="150" font-size="10.5">Global Norm (Z/Lift/Pct): Micro</text>
+<polygon points="116,159 111,168 121,168" fill="#F59E0B"/><text x="136" y="167" font-size="10.5">Global Norm (Z/Lift/Pct): Macro</text>
+<text x="845" y="42" font-size="16" font-weight="700">B. Top-1 Removal ETD Control (Human, ETD ≥ 2.25)</text>
+<line x1="845" y1="75" x2="845" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="845" y1="455" x2="1325" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<text x="798" y="265.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 798 265.0)">Sites Crossing Below ETD = 2.25 (%)</text>
+<text x="835" y="459.0" font-size="11" text-anchor="end">0%</text>
+<line x1="845" y1="400.7" x2="1325" y2="400.7" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="404.7" font-size="11" text-anchor="end">10%</text>
+<line x1="845" y1="346.4" x2="1325" y2="346.4" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="350.4" font-size="11" text-anchor="end">20%</text>
+<line x1="845" y1="292.1" x2="1325" y2="292.1" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="296.1" font-size="11" text-anchor="end">30%</text>
+<line x1="845" y1="237.9" x2="1325" y2="237.9" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="241.9" font-size="11" text-anchor="end">40%</text>
+<line x1="845" y1="183.6" x2="1325" y2="183.6" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="187.6" font-size="11" text-anchor="end">50%</text>
+<line x1="845" y1="129.3" x2="1325" y2="129.3" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="133.3" font-size="11" text-anchor="end">60%</text>
+<line x1="845" y1="75.0" x2="1325" y2="75.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="79.0" font-size="11" text-anchor="end">70%</text>
+<rect x="873.0" y="184.4" width="64" height="270.6" fill="#B91C1C" stroke="#1F2937" stroke-width="1"/>
+<text x="905.0" y="176.4" font-size="12" font-weight="700" text-anchor="middle">49.8%</text>
+<text x="905.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">Kinase</text>
+<text x="905.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Self-Top-1</text>
+<text x="905.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=2,167)</text>
+<rect x="993.0" y="229.6" width="64" height="225.4" fill="#4B5563" stroke="#1F2937" stroke-width="1"/>
+<text x="1025.0" y="221.6" font-size="12" font-weight="700" text-anchor="middle">41.5%</text>
+<text x="1025.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">ETD-Matched</text>
+<text x="1025.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Non-Kinase</text>
+<text x="1025.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=2,167)</text>
+<rect x="1113.0" y="220.1" width="64" height="234.9" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/>
+<text x="1145.0" y="212.1" font-size="12" font-weight="700" text-anchor="middle">43.3%</text>
+<text x="1145.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">All Non-Kinase</text>
+<text x="1145.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">High/VH</text>
+<text x="1145.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=50,577)</text>
+<rect x="1233.0" y="247.1" width="64" height="207.9" fill="#2563EB" stroke="#1F2937" stroke-width="1"/>
+<text x="1265.0" y="239.1" font-size="12" font-weight="700" text-anchor="middle">38.3%</text>
+<text x="1265.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">Kinase</text>
+<text x="1265.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Ext-Top-1</text>
+<text x="1265.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=1,227)</text>
+<rect x="1030" y="92" width="285" height="54" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>
+<text x="1044" y="114" font-size="11.5" font-weight="700" fill="#991B1B">+8.31 pp excess drop vs. matched</text>
+<text x="1044" y="133" font-size="10.5" fill="#7F1D1D">non-kinase control (same 0.05 ETD bins)</text>
+</svg>

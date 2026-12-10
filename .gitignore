@@ -1,0 +1,14 @@
+# Raw upstream data (CC BY-NC 4.0 / multi-GB; download from official EMBL-EBI FTP)
+data/
+*.csv
+*.tsv
+*.pdf
+*.pkl
+*.gz
+
+# Python & OS
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

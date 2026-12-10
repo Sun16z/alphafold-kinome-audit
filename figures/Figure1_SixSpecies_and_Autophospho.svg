@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="560" viewBox="0 0 1360 560">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111827; }</style>
+<rect width="1360" height="560" fill="#FFFFFF"/>
+<text x="75" y="42" font-size="16" font-weight="700">A. Six-Eukaryote Self-Assignment vs. Kinome Size Control (High/VH)</text>
+<line x1="75" y1="75" x2="75" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="75" y1="455" x2="750" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<text x="24" y="265.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 24 265.0)">Kinase Self-Top-1 Rate (%)</text>
+<text x="65" y="459.0" font-size="11" text-anchor="end">0%</text>
+<line x1="75" y1="379.0" x2="750" y2="379.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="383.0" font-size="11" text-anchor="end">20%</text>
+<line x1="75" y1="303.0" x2="750" y2="303.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="307.0" font-size="11" text-anchor="end">40%</text>
+<line x1="75" y1="227.0" x2="750" y2="227.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="231.0" font-size="11" text-anchor="end">60%</text>
+<line x1="75" y1="151.0" x2="750" y2="151.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="155.0" font-size="11" text-anchor="end">80%</text>
+<line x1="75" y1="75.0" x2="750" y2="75.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="79.0" font-size="11" text-anchor="end">100%</text>
+<rect x="99.2" y="212.4" width="64" height="242.6" fill="#2B5B84" stroke="#1F2937" stroke-width="1"/>
+<text x="131.2" y="190.4" font-size="11.5" font-weight="700" text-anchor="middle">63.9%</text>
+<text x="131.2" y="204.4" font-size="10" fill="#374151" text-anchor="middle">(4.59x Null 3)</text>
+<text x="131.2" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">H. sapiens</text>
+<text x="131.2" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(372, train)</text>
+<rect x="211.8" y="191.7" width="64" height="263.3" fill="#4A7FA7" stroke="#1F2937" stroke-width="1"/>
+<text x="243.8" y="169.7" font-size="11.5" font-weight="700" text-anchor="middle">69.3%</text>
+<text x="243.8" y="183.7" font-size="10" fill="#374151" text-anchor="middle">(4.74x Null 3)</text>
+<text x="243.8" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">M. musculus</text>
+<text x="243.8" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(338, train)</text>
+<rect x="324.2" y="233.8" width="64" height="221.2" fill="#7AA6A1" stroke="#1F2937" stroke-width="1"/>
+<text x="356.2" y="211.8" font-size="11.5" font-weight="700" text-anchor="middle">58.2%</text>
+<text x="356.2" y="225.8" font-size="10" fill="#374151" text-anchor="middle">(2.26x Null 3)</text>
+<text x="356.2" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">C. elegans</text>
+<text x="356.2" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(191, 0-shot)</text>
+<rect x="436.8" y="202.6" width="64" height="252.4" fill="#5E918B" stroke="#1F2937" stroke-width="1"/>
+<text x="468.8" y="180.6" font-size="11.5" font-weight="700" text-anchor="middle">66.4%</text>
+<text x="468.8" y="194.6" font-size="10" fill="#374151" text-anchor="middle">(2.37x Null 3)</text>
+<text x="468.8" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">D. melano.</text>
+<text x="468.8" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(166, 0-shot)</text>
+<rect x="549.2" y="159.0" width="64" height="296.0" fill="#D97736" stroke="#1F2937" stroke-width="1"/>
+<text x="581.2" y="137.0" font-size="11.5" font-weight="700" text-anchor="middle">77.9%</text>
+<text x="581.2" y="151.0" font-size="10" fill="#374151" text-anchor="middle">(3.15x Null 3)</text>
+<text x="581.2" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">S. cerevis.</text>
+<text x="581.2" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(127, 0-shot)</text>
+<rect x="661.8" y="123.3" width="64" height="331.7" fill="#B84A27" stroke="#1F2937" stroke-width="1"/>
+<text x="693.8" y="101.3" font-size="11.5" font-weight="700" text-anchor="middle">87.3%</text>
+<text x="693.8" y="115.3" font-size="10" fill="#374151" text-anchor="middle">(2.32x Null 3)</text>
+<text x="693.8" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">S. pombe</text>
+<text x="693.8" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(109, 0-shot)</text>
+<polyline points="131.2,212.4 243.8,210.2 356.2,196.6 468.8,193.1 581.2,186.6 693.8,183.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-dasharray="6,4"/>
+<circle cx="131.2" cy="212.4" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="243.8" cy="210.2" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="356.2" cy="196.6" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="468.8" cy="193.1" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="581.2" cy="186.6" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="693.8" cy="183.0" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="445" y="405" width="295" height="42" rx="6" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1"/>
+<line x1="458" y1="426" x2="492" y2="426" stroke="#111827" stroke-width="2.2" stroke-dasharray="6,4"/>
+<circle cx="475" cy="426" r="4" fill="#111827"/>
+<text x="502" y="430" font-size="11" font-weight="600">Human size-matched curve (analytic)</text>
+<text x="845" y="42" font-size="16" font-weight="700">B. UniProt Autocatalysis vs. OmniPath External</text>
+<line x1="845" y1="75" x2="845" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="845" y1="455" x2="1325" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<text x="798" y="265.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 798 265.0)">Self-Top-1 Rate, All Tiers (%)</text>
+<text x="835" y="459.0" font-size="11" text-anchor="end">0%</text>
+<line x1="845" y1="379.0" x2="1325" y2="379.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="383.0" font-size="11" text-anchor="end">20%</text>
+<line x1="845" y1="303.0" x2="1325" y2="303.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="307.0" font-size="11" text-anchor="end">40%</text>
+<line x1="845" y1="227.0" x2="1325" y2="227.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="231.0" font-size="11" text-anchor="end">60%</text>
+<line x1="845" y1="151.0" x2="1325" y2="151.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="155.0" font-size="11" text-anchor="end">80%</text>
+<line x1="845" y1="75.0" x2="1325" y2="75.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="79.0" font-size="11" text-anchor="end">100%</text>
+<rect x="874.0" y="131.8" width="62" height="323.2" fill="#1D4ED8" stroke="#1F2937" stroke-width="1"/>
+<text x="905.0" y="123.8" font-size="12" font-weight="700" text-anchor="middle">85.0%</text>
+<text x="905.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">A-only</text>
+<text x="905.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Autophospho</text>
+<text x="905.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=194)</text>
+<rect x="994.0" y="143.2" width="62" height="311.8" fill="#6D28D9" stroke="#1F2937" stroke-width="1"/>
+<text x="1025.0" y="135.2" font-size="12" font-weight="700" text-anchor="middle">82.0%</text>
+<text x="1025.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">A∩B</text>
+<text x="1025.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Dual Evid.</text>
+<text x="1025.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=78)</text>
+<rect x="1114.0" y="198.0" width="62" height="257.0" fill="#DC2626" stroke="#1F2937" stroke-width="1"/>
+<text x="1145.0" y="190.0" font-size="12" font-weight="700" text-anchor="middle">67.6%</text>
+<text x="1145.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">B-only</text>
+<text x="1145.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">External</text>
+<text x="1145.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=550)</text>
+<rect x="1234.0" y="234.0" width="62" height="221.0" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/>
+<text x="1265.0" y="226.0" font-size="12" font-weight="700" text-anchor="middle">58.2%</text>
+<text x="1265.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">Unlabeled</text>
+<text x="1265.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Other Kinase</text>
+<text x="1265.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=9,207)</text>
+<rect x="975" y="84" width="342" height="92" rx="7" fill="#F8FAFC" stroke="#64748B" stroke-width="1.1"/>
+<text x="988" y="103" font-size="11" font-weight="700">A-only vs. B-only AUROC (Clustered 95% CI)</text>
+<text x="988" y="122" font-size="10.5">All tiers D(s): <tspan font-weight="700">0.633</tspan> [0.570, 0.697]</text>
+<text x="988" y="140" font-size="10.5">High/VH Self-Top-1 p_self: <tspan font-weight="700">0.564</tspan> [0.395, 0.694]</text>
+<text x="988" y="158" font-size="10.5" fill="#B91C1C">High/VH Self-Top-1 D(s): <tspan font-weight="700">0.469</tspan> [0.342, 0.565]</text>
+</svg>
