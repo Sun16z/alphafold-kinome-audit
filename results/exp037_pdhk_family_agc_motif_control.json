@@ -1,0 +1,2758 @@
+{
+  "experiment": "EXP-037",
+  "question": "Is Q15118's Top-10 enrichment on AGC activation-loop / hydrophobic-motif sites shared by its clean GHKL/PDHK-fold siblings (PDK3, PDK4, BCKDK)?",
+  "focal_kinases": {
+    "Q15118": {
+      "label": "PDK1 / PDHK1 (focal; alias-exposed, 43 ambiguous rows)",
+      "afk_name": "PDK1",
+      "afk_group": "Atypical"
+    },
+    "Q15119": {
+      "label": "PDK2 / PDHK2 (same fold; alias-exposed, 5 ambiguous rows)",
+      "afk_name": "PDK2",
+      "afk_group": "Atypical"
+    },
+    "Q15120": {
+      "label": "PDK3 / PDHK3 (clean fold sibling, negative control)",
+      "afk_name": "PDK3",
+      "afk_group": "Atypical"
+    },
+    "Q16654": {
+      "label": "PDK4 / PDHK4 (clean fold sibling, negative control)",
+      "afk_name": "PDK4",
+      "afk_group": "Atypical"
+    },
+    "O14874": {
+      "label": "BCKDK (clean fold sibling, negative control)",
+      "afk_name": "BCKDK",
+      "afk_group": "Atypical"
+    },
+    "O15530": {
+      "label": "PDPK1 (AGC fold, positive control)",
+      "afk_name": "PDPK1",
+      "afk_group": "AGC"
+    }
+  },
+  "provenance": {
+    "afk_human_csv": {
+      "bytes": 1587501608,
+      "sha256": "f7b338ef597e6fc941f8d48bb7584e94ca78eefe64c779556b62c9ceaa708d3f",
+      "rows_scanned": 211888
+    },
+    "afk_metadata_sha256": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
+    "uniprot_domains_and_seq_sha256": "a55252e76531e087837a2dd7147d442f4deadfa6ce0bd43bb6da8232b309d55d",
+    "numpy": "2.5.5",
+    "seed": 42,
+    "n_boot": 2000,
+    "top_k": 10,
+    "n_human_kinases": 372
+  },
+  "site_class_parser_audit": {
+    "kinases_with_pk_domain": 355,
+    "al_resolved": 294,
+    "al_unresolved": [
+      "O95835",
+      "O60229",
+      "O00311",
+      "O14730",
+      "O14976",
+      "O94921",
+      "O43683",
+      "P10398",
+      "P31152",
+      "P0C1S8",
+      "P19784",
+      "P30291",
+      "P48729",
+      "P48730",
+      "P51617",
+      "Q00537",
+      "Q00535",
+      "Q00536",
+      "P78368",
+      "P49674",
+      "P78362",
+      "Q07002",
+      "P68400",
+      "Q16659",
+      "Q15208",
+      "Q14164",
+      "Q5TCY1",
+      "Q8IW41",
+      "Q504Y2",
+      "Q6IQ55",
+      "Q86UX6",
+      "Q8IWQ3",
+      "Q86Y07",
+      "Q6ZWH5",
+      "Q6SA08",
+      "Q86TW2",
+      "Q7Z695",
+      "Q3MIX3",
+      "Q96S44",
+      "Q8NEV1",
+      "Q96D53",
+      "Q8N752",
+      "Q8WU08",
+      "Q96Q40",
+      "Q99986",
+      "Q8TF76",
+      "Q96KB5",
+      "Q96SB4",
+      "Q8TDC3",
+      "Q8NI60",
+      "Q96GX5",
+      "Q9BVS4",
+      "Q9HCP0",
+      "Q9NRM7",
+      "Q9BRS2",
+      "Q9UHD2",
+      "Q9BXA7",
+      "Q9NY57",
+      "Q9Y6M4",
+      "Q9Y2H1",
+      "Q9UPE1"
+    ],
+    "agc_kinases": 60,
+    "agc_hm_resolved": 32,
+    "agc_hm_unresolved": [
+      "O60307",
+      "O15530",
+      "O15021",
+      "P25098",
+      "P34947",
+      "P41743",
+      "P43250",
+      "P17612",
+      "P22612",
+      "P35626",
+      "P32298",
+      "P22694",
+      "P51817",
+      "Q05513",
+      "Q13976",
+      "Q15835",
+      "Q16512",
+      "Q13237",
+      "Q16513",
+      "Q6P0Q8",
+      "Q6P5Z2",
+      "Q86UX6",
+      "Q8WTQ7",
+      "Q8WU08",
+      "Q96GX5",
+      "Q96LW2",
+      "Q9NY57",
+      "Q9Y2H9"
+    ],
+    "sanity_check": {
+      "P31749:308": {
+        "expected": "AGC_AL",
+        "assigned": [
+          "AGC_AL",
+          "AGC_AL_or_HM"
+        ],
+        "ok": true
+      },
+      "P31749:473": {
+        "expected": "AGC_HM",
+        "assigned": [
+          "AGC_AL_or_HM",
+          "AGC_HM"
+        ],
+        "ok": true
+      },
+      "O00141:256": {
+        "expected": "AGC_AL",
+        "assigned": [
+          "AGC_AL",
+          "AGC_AL_or_HM"
+        ],
+        "ok": true
+      },
+      "O00141:422": {
+        "expected": "AGC_HM",
+        "assigned": [
+          "AGC_AL_or_HM",
+          "AGC_HM"
+        ],
+        "ok": true
+      },
+      "P41743:412": {
+        "expected": "AGC_AL",
+        "assigned": [
+          "AGC_AL",
+          "AGC_AL_or_HM"
+        ],
+        "ok": true
+      },
+      "P05771:500": {
+        "expected": "AGC_AL",
+        "assigned": [
+          "AGC_AL",
+          "AGC_AL_or_HM"
+        ],
+        "ok": true
+      }
+    },
+    "n_al_unresolved": 61,
+    "n_agc_hm_unresolved": 28
+  },
+  "background_top10_pct_all_sites": {
+    "Q15118": 1.424,
+    "Q15119": 0.15,
+    "Q15120": 0.46,
+    "Q16654": 0.559,
+    "O14874": 0.232,
+    "O15530": 1.716
+  },
+  "classes": {
+    "AGC_AL": {
+      "n_sites": 130,
+      "n_substrate_proteins": 42,
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 57.69,
+          "cluster_boot_ci95": [
+            48.44,
+            65.87
+          ],
+          "background_top10_pct": 1.424,
+          "fold_enrichment_vs_background": 40.52
+        },
+        "Q15119": {
+          "top10_pct": 27.69,
+          "cluster_boot_ci95": [
+            21.48,
+            33.78
+          ],
+          "background_top10_pct": 0.15,
+          "fold_enrichment_vs_background": 184.52
+        },
+        "Q15120": {
+          "top10_pct": 45.38,
+          "cluster_boot_ci95": [
+            35.92,
+            53.96
+          ],
+          "background_top10_pct": 0.46,
+          "fold_enrichment_vs_background": 98.63
+        },
+        "Q16654": {
+          "top10_pct": 46.92,
+          "cluster_boot_ci95": [
+            38.57,
+            54.31
+          ],
+          "background_top10_pct": 0.559,
+          "fold_enrichment_vs_background": 83.97
+        },
+        "O14874": {
+          "top10_pct": 28.46,
+          "cluster_boot_ci95": [
+            21.9,
+            35.61
+          ],
+          "background_top10_pct": 0.232,
+          "fold_enrichment_vs_background": 122.57
+        },
+        "O15530": {
+          "top10_pct": 24.62,
+          "cluster_boot_ci95": [
+            15.22,
+            35.82
+          ],
+          "background_top10_pct": 1.716,
+          "fold_enrichment_vs_background": 14.35
+        }
+      },
+      "paired_contrasts": {
+        "Q15118_minus_Q15120": {
+          "diff_pp": 12.31,
+          "paired_cluster_boot_ci95": [
+            4.76,
+            20.34
+          ]
+        },
+        "Q15118_minus_Q16654": {
+          "diff_pp": 10.77,
+          "paired_cluster_boot_ci95": [
+            4.62,
+            17.5
+          ]
+        },
+        "Q15118_minus_O14874": {
+          "diff_pp": 29.23,
+          "paired_cluster_boot_ci95": [
+            21.55,
+            37.04
+          ]
+        },
+        "Q15118_minus_Q15119": {
+          "diff_pp": 30.0,
+          "paired_cluster_boot_ci95": [
+            22.66,
+            38.33
+          ]
+        },
+        "Q15118_minus_mean_clean_siblings": {
+          "diff_pp": 17.44,
+          "paired_cluster_boot_ci95": [
+            11.76,
+            23.64
+          ]
+        }
+      }
+    },
+    "AGC_HM": {
+      "n_sites": 24,
+      "n_substrate_proteins": 24,
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 83.33,
+          "cluster_boot_ci95": [
+            66.67,
+            95.83
+          ],
+          "background_top10_pct": 1.424,
+          "fold_enrichment_vs_background": 58.53
+        },
+        "Q15119": {
+          "top10_pct": 29.17,
+          "cluster_boot_ci95": [
+            12.5,
+            50.0
+          ],
+          "background_top10_pct": 0.15,
+          "fold_enrichment_vs_background": 194.34
+        },
+        "Q15120": {
+          "top10_pct": 62.5,
+          "cluster_boot_ci95": [
+            41.67,
+            79.27
+          ],
+          "background_top10_pct": 0.46,
+          "fold_enrichment_vs_background": 135.83
+        },
+        "Q16654": {
+          "top10_pct": 66.67,
+          "cluster_boot_ci95": [
+            49.9,
+            83.33
+          ],
+          "background_top10_pct": 0.559,
+          "fold_enrichment_vs_background": 119.31
+        },
+        "O14874": {
+          "top10_pct": 4.17,
+          "cluster_boot_ci95": [
+            0.0,
+            12.5
+          ],
+          "background_top10_pct": 0.232,
+          "fold_enrichment_vs_background": 17.94
+        },
+        "O15530": {
+          "top10_pct": 75.0,
+          "cluster_boot_ci95": [
+            58.33,
+            91.67
+          ],
+          "background_top10_pct": 1.716,
+          "fold_enrichment_vs_background": 43.72
+        }
+      },
+      "paired_contrasts": {
+        "Q15118_minus_Q15120": {
+          "diff_pp": 20.83,
+          "paired_cluster_boot_ci95": [
+            8.33,
+            37.5
+          ]
+        },
+        "Q15118_minus_Q16654": {
+          "diff_pp": 16.67,
+          "paired_cluster_boot_ci95": [
+            4.17,
+            33.33
+          ]
+        },
+        "Q15118_minus_O14874": {
+          "diff_pp": 79.17,
+          "paired_cluster_boot_ci95": [
+            62.5,
+            91.67
+          ]
+        },
+        "Q15118_minus_Q15119": {
+          "diff_pp": 54.17,
+          "paired_cluster_boot_ci95": [
+            33.33,
+            75.0
+          ]
+        },
+        "Q15118_minus_mean_clean_siblings": {
+          "diff_pp": 38.89,
+          "paired_cluster_boot_ci95": [
+            26.39,
+            52.78
+          ]
+        }
+      }
+    },
+    "AGC_AL_or_HM": {
+      "n_sites": 154,
+      "n_substrate_proteins": 47,
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 61.69,
+          "cluster_boot_ci95": [
+            54.11,
+            68.83
+          ],
+          "background_top10_pct": 1.424,
+          "fold_enrichment_vs_background": 43.32
+        },
+        "Q15119": {
+          "top10_pct": 27.92,
+          "cluster_boot_ci95": [
+            21.52,
+            34.46
+          ],
+          "background_top10_pct": 0.15,
+          "fold_enrichment_vs_background": 186.05
+        },
+        "Q15120": {
+          "top10_pct": 48.05,
+          "cluster_boot_ci95": [
+            39.76,
+            56.21
+          ],
+          "background_top10_pct": 0.46,
+          "fold_enrichment_vs_background": 104.43
+        },
+        "Q16654": {
+          "top10_pct": 50.0,
+          "cluster_boot_ci95": [
+            42.64,
+            56.96
+          ],
+          "background_top10_pct": 0.559,
+          "fold_enrichment_vs_background": 89.48
+        },
+        "O14874": {
+          "top10_pct": 24.68,
+          "cluster_boot_ci95": [
+            18.71,
+            31.16
+          ],
+          "background_top10_pct": 0.232,
+          "fold_enrichment_vs_background": 106.27
+        },
+        "O15530": {
+          "top10_pct": 32.47,
+          "cluster_boot_ci95": [
+            24.53,
+            40.91
+          ],
+          "background_top10_pct": 1.716,
+          "fold_enrichment_vs_background": 18.93
+        }
+      },
+      "paired_contrasts": {
+        "Q15118_minus_Q15120": {
+          "diff_pp": 13.64,
+          "paired_cluster_boot_ci95": [
+            6.49,
+            20.67
+          ]
+        },
+        "Q15118_minus_Q16654": {
+          "diff_pp": 11.69,
+          "paired_cluster_boot_ci95": [
+            6.0,
+            17.11
+          ]
+        },
+        "Q15118_minus_O14874": {
+          "diff_pp": 37.01,
+          "paired_cluster_boot_ci95": [
+            30.19,
+            43.56
+          ]
+        },
+        "Q15118_minus_Q15119": {
+          "diff_pp": 33.77,
+          "paired_cluster_boot_ci95": [
+            26.49,
+            40.83
+          ]
+        },
+        "Q15118_minus_mean_clean_siblings": {
+          "diff_pp": 20.78,
+          "paired_cluster_boot_ci95": [
+            15.38,
+            25.9
+          ]
+        }
+      }
+    },
+    "nonAGC_AL": {
+      "n_sites": 497,
+      "n_substrate_proteins": 177,
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 36.42,
+          "cluster_boot_ci95": [
+            31.64,
+            41.67
+          ],
+          "background_top10_pct": 1.424,
+          "fold_enrichment_vs_background": 25.58
+        },
+        "Q15119": {
+          "top10_pct": 10.06,
+          "cluster_boot_ci95": [
+            6.92,
+            13.39
+          ],
+          "background_top10_pct": 0.15,
+          "fold_enrichment_vs_background": 67.03
+        },
+        "Q15120": {
+          "top10_pct": 17.71,
+          "cluster_boot_ci95": [
+            13.64,
+            21.83
+          ],
+          "background_top10_pct": 0.46,
+          "fold_enrichment_vs_background": 38.48
+        },
+        "Q16654": {
+          "top10_pct": 24.75,
+          "cluster_boot_ci95": [
+            20.47,
+            29.23
+          ],
+          "background_top10_pct": 0.559,
+          "fold_enrichment_vs_background": 44.29
+        },
+        "O14874": {
+          "top10_pct": 7.85,
+          "cluster_boot_ci95": [
+            5.58,
+            10.39
+          ],
+          "background_top10_pct": 0.232,
+          "fold_enrichment_vs_background": 33.79
+        },
+        "O15530": {
+          "top10_pct": 9.86,
+          "cluster_boot_ci95": [
+            6.47,
+            13.37
+          ],
+          "background_top10_pct": 1.716,
+          "fold_enrichment_vs_background": 5.75
+        }
+      },
+      "paired_contrasts": {
+        "Q15118_minus_Q15120": {
+          "diff_pp": 18.71,
+          "paired_cluster_boot_ci95": [
+            14.56,
+            22.93
+          ]
+        },
+        "Q15118_minus_Q16654": {
+          "diff_pp": 11.67,
+          "paired_cluster_boot_ci95": [
+            7.62,
+            15.58
+          ]
+        },
+        "Q15118_minus_O14874": {
+          "diff_pp": 28.57,
+          "paired_cluster_boot_ci95": [
+            23.92,
+            33.19
+          ]
+        },
+        "Q15118_minus_Q15119": {
+          "diff_pp": 26.36,
+          "paired_cluster_boot_ci95": [
+            22.33,
+            30.95
+          ]
+        },
+        "Q15118_minus_mean_clean_siblings": {
+          "diff_pp": 19.65,
+          "paired_cluster_boot_ci95": [
+            15.97,
+            23.2
+          ]
+        }
+      }
+    }
+  },
+  "agc_site_ranks": [
+    {
+      "substrate": "O00141",
+      "substrate_name": "SGK1",
+      "site": "S252",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 24,
+      "rank_Q15119": 56,
+      "rank_Q15120": 54,
+      "rank_Q16654": 34,
+      "rank_O14874": 7,
+      "rank_O15530": 81
+    },
+    {
+      "substrate": "O00141",
+      "substrate_name": "SGK1",
+      "site": "S255",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 5,
+      "rank_Q15120": 3,
+      "rank_Q16654": 2,
+      "rank_O14874": 7,
+      "rank_O15530": 27
+    },
+    {
+      "substrate": "O00141",
+      "substrate_name": "SGK1",
+      "site": "T256",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 6,
+      "rank_Q15120": 5,
+      "rank_Q16654": 2,
+      "rank_O14874": 7,
+      "rank_O15530": 17
+    },
+    {
+      "substrate": "O00141",
+      "substrate_name": "SGK1",
+      "site": "T260",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 11,
+      "rank_Q15120": 10,
+      "rank_Q16654": 4,
+      "rank_O14874": 12,
+      "rank_O15530": 31
+    },
+    {
+      "substrate": "O00141",
+      "substrate_name": "SGK1",
+      "site": "S422",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 6,
+      "rank_Q15119": 10,
+      "rank_Q15120": 8,
+      "rank_Q16654": 9,
+      "rank_O14874": 15,
+      "rank_O15530": 3
+    },
+    {
+      "substrate": "O14578",
+      "substrate_name": "CIT",
+      "site": "T260",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 14,
+      "rank_Q15119": 32,
+      "rank_Q15120": 21,
+      "rank_Q16654": 19,
+      "rank_O14874": 37,
+      "rank_O15530": 36
+    },
+    {
+      "substrate": "O15530",
+      "substrate_name": "PDPK1",
+      "site": "S241",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 25,
+      "rank_Q15119": 40,
+      "rank_Q15120": 36,
+      "rank_Q16654": 16,
+      "rank_O14874": 15,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "O15530",
+      "substrate_name": "PDPK1",
+      "site": "T245",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 36,
+      "rank_Q15119": 39,
+      "rank_Q15120": 33,
+      "rank_Q16654": 23,
+      "rank_O14874": 38,
+      "rank_O15530": 1
+    },
+    {
+      "substrate": "O60307",
+      "substrate_name": "MAST3",
+      "site": "T543",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 13,
+      "rank_Q15119": 40,
+      "rank_Q15120": 24,
+      "rank_Q16654": 25,
+      "rank_O14874": 31,
+      "rank_O15530": 63
+    },
+    {
+      "substrate": "O75116",
+      "substrate_name": "ROCK2",
+      "site": "T235",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 19,
+      "rank_Q15119": 36,
+      "rank_Q15120": 27,
+      "rank_Q16654": 26,
+      "rank_O14874": 40,
+      "rank_O15530": 30
+    },
+    {
+      "substrate": "O75116",
+      "substrate_name": "ROCK2",
+      "site": "T253",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 24,
+      "rank_Q15119": 38,
+      "rank_Q15120": 29,
+      "rank_Q16654": 21,
+      "rank_O14874": 45,
+      "rank_O15530": 8
+    },
+    {
+      "substrate": "O75582",
+      "substrate_name": "RPS6KA5",
+      "site": "S376",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 10,
+      "rank_Q15120": 5,
+      "rank_Q16654": 6,
+      "rank_O14874": 44,
+      "rank_O15530": 12
+    },
+    {
+      "substrate": "O75582",
+      "substrate_name": "RPS6KA5",
+      "site": "T581",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 12,
+      "rank_Q15119": 25,
+      "rank_Q15120": 16,
+      "rank_Q16654": 21,
+      "rank_O14874": 18,
+      "rank_O15530": 33
+    },
+    {
+      "substrate": "O75676",
+      "substrate_name": "RPS6KA4",
+      "site": "S183",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 10,
+      "rank_Q15119": 40,
+      "rank_Q15120": 15,
+      "rank_Q16654": 18,
+      "rank_O14874": 49,
+      "rank_O15530": 35
+    },
+    {
+      "substrate": "O75676",
+      "substrate_name": "RPS6KA4",
+      "site": "T194",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 12,
+      "rank_Q15120": 5,
+      "rank_Q16654": 7,
+      "rank_O14874": 10,
+      "rank_O15530": 20
+    },
+    {
+      "substrate": "O75676",
+      "substrate_name": "RPS6KA4",
+      "site": "S196",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 2,
+      "rank_Q15119": 9,
+      "rank_Q15120": 5,
+      "rank_Q16654": 4,
+      "rank_O14874": 7,
+      "rank_O15530": 3
+    },
+    {
+      "substrate": "O75676",
+      "substrate_name": "RPS6KA4",
+      "site": "T200",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 12,
+      "rank_Q15120": 9,
+      "rank_Q16654": 6,
+      "rank_O14874": 14,
+      "rank_O15530": 65
+    },
+    {
+      "substrate": "O75676",
+      "substrate_name": "RPS6KA4",
+      "site": "S360",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 6,
+      "rank_Q15119": 8,
+      "rank_Q15120": 7,
+      "rank_Q16654": 5,
+      "rank_O14874": 20,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "O75676",
+      "substrate_name": "RPS6KA4",
+      "site": "T568",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 14,
+      "rank_Q15119": 21,
+      "rank_Q15120": 17,
+      "rank_Q16654": 16,
+      "rank_O14874": 18,
+      "rank_O15530": 23
+    },
+    {
+      "substrate": "O95835",
+      "substrate_name": "LATS1",
+      "site": "T1079",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 26,
+      "rank_Q15119": 42,
+      "rank_Q15120": 41,
+      "rank_Q16654": 31,
+      "rank_O14874": 51,
+      "rank_O15530": 106
+    },
+    {
+      "substrate": "P05129",
+      "substrate_name": "PRKCG",
+      "site": "T510",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 14,
+      "rank_Q15119": 27,
+      "rank_Q15120": 17,
+      "rank_Q16654": 29,
+      "rank_O14874": 25,
+      "rank_O15530": 66
+    },
+    {
+      "substrate": "P05129",
+      "substrate_name": "PRKCG",
+      "site": "T514",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 4,
+      "rank_Q15120": 2,
+      "rank_Q16654": 6,
+      "rank_O14874": 9,
+      "rank_O15530": 22
+    },
+    {
+      "substrate": "P05129",
+      "substrate_name": "PRKCG",
+      "site": "T518",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 24,
+      "rank_Q15119": 21,
+      "rank_Q15120": 14,
+      "rank_Q16654": 18,
+      "rank_O14874": 41,
+      "rank_O15530": 103
+    },
+    {
+      "substrate": "P05129",
+      "substrate_name": "PRKCG",
+      "site": "T674",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 7,
+      "rank_Q15120": 5,
+      "rank_Q16654": 4,
+      "rank_O14874": 15,
+      "rank_O15530": 8
+    },
+    {
+      "substrate": "P05771",
+      "substrate_name": "PRKCB",
+      "site": "T497",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 19,
+      "rank_Q15119": 29,
+      "rank_Q15120": 26,
+      "rank_Q16654": 31,
+      "rank_O14874": 36,
+      "rank_O15530": 137
+    },
+    {
+      "substrate": "P05771",
+      "substrate_name": "PRKCB",
+      "site": "T498",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 16,
+      "rank_Q15119": 12,
+      "rank_Q15120": 6,
+      "rank_Q16654": 7,
+      "rank_O14874": 13,
+      "rank_O15530": 79
+    },
+    {
+      "substrate": "P05771",
+      "substrate_name": "PRKCB",
+      "site": "T500",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 6,
+      "rank_Q15120": 2,
+      "rank_Q16654": 7,
+      "rank_O14874": 8,
+      "rank_O15530": 16
+    },
+    {
+      "substrate": "P05771",
+      "substrate_name": "PRKCB",
+      "site": "T504",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 23,
+      "rank_Q15119": 20,
+      "rank_Q15120": 17,
+      "rank_Q16654": 21,
+      "rank_O14874": 36,
+      "rank_O15530": 103
+    },
+    {
+      "substrate": "P17252",
+      "substrate_name": "PRKCA",
+      "site": "T494",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 27,
+      "rank_Q15119": 36,
+      "rank_Q15120": 32,
+      "rank_Q16654": 46,
+      "rank_O14874": 40,
+      "rank_O15530": 152
+    },
+    {
+      "substrate": "P17252",
+      "substrate_name": "PRKCA",
+      "site": "T495",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 14,
+      "rank_Q15119": 15,
+      "rank_Q15120": 9,
+      "rank_Q16654": 17,
+      "rank_O14874": 13,
+      "rank_O15530": 80
+    },
+    {
+      "substrate": "P17252",
+      "substrate_name": "PRKCA",
+      "site": "T497",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 6,
+      "rank_Q15120": 2,
+      "rank_Q16654": 7,
+      "rank_O14874": 8,
+      "rank_O15530": 18
+    },
+    {
+      "substrate": "P17252",
+      "substrate_name": "PRKCA",
+      "site": "T501",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 22,
+      "rank_Q15119": 19,
+      "rank_Q15120": 14,
+      "rank_Q16654": 20,
+      "rank_O14874": 42,
+      "rank_O15530": 103
+    },
+    {
+      "substrate": "P17252",
+      "substrate_name": "PRKCA",
+      "site": "S657",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 12,
+      "rank_Q15120": 11,
+      "rank_Q16654": 10,
+      "rank_O14874": 15,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "P17612",
+      "substrate_name": "PRKACA",
+      "site": "T196",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 9,
+      "rank_Q15119": 14,
+      "rank_Q15120": 13,
+      "rank_Q16654": 8,
+      "rank_O14874": 10,
+      "rank_O15530": 4
+    },
+    {
+      "substrate": "P17612",
+      "substrate_name": "PRKACA",
+      "site": "T198",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 8,
+      "rank_Q15120": 10,
+      "rank_Q16654": 6,
+      "rank_O14874": 7,
+      "rank_O15530": 4
+    },
+    {
+      "substrate": "P17612",
+      "substrate_name": "PRKACA",
+      "site": "T202",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 15,
+      "rank_Q15119": 36,
+      "rank_Q15120": 45,
+      "rank_Q16654": 12,
+      "rank_O14874": 47,
+      "rank_O15530": 3
+    },
+    {
+      "substrate": "P22612",
+      "substrate_name": "PRKACG",
+      "site": "T196",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 11,
+      "rank_Q15120": 8,
+      "rank_Q16654": 9,
+      "rank_O14874": 12,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "P22612",
+      "substrate_name": "PRKACG",
+      "site": "T198",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 8,
+      "rank_Q15120": 6,
+      "rank_Q16654": 7,
+      "rank_O14874": 12,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "P22612",
+      "substrate_name": "PRKACG",
+      "site": "T202",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 12,
+      "rank_Q15119": 24,
+      "rank_Q15120": 19,
+      "rank_Q16654": 11,
+      "rank_O14874": 40,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "P22694",
+      "substrate_name": "PRKACB",
+      "site": "T196",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 12,
+      "rank_Q15120": 10,
+      "rank_Q16654": 9,
+      "rank_O14874": 14,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "P22694",
+      "substrate_name": "PRKACB",
+      "site": "T198",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 8,
+      "rank_Q15120": 6,
+      "rank_Q16654": 7,
+      "rank_O14874": 11,
+      "rank_O15530": 3
+    },
+    {
+      "substrate": "P22694",
+      "substrate_name": "PRKACB",
+      "site": "T202",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 13,
+      "rank_Q15119": 22,
+      "rank_Q15120": 18,
+      "rank_Q16654": 11,
+      "rank_O14874": 50,
+      "rank_O15530": 3
+    },
+    {
+      "substrate": "P23443",
+      "substrate_name": "RPS6KB1",
+      "site": "S243",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 12,
+      "rank_Q15119": 32,
+      "rank_Q15120": 26,
+      "rank_Q16654": 20,
+      "rank_O14874": 31,
+      "rank_O15530": 97
+    },
+    {
+      "substrate": "P23443",
+      "substrate_name": "RPS6KB1",
+      "site": "T248",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 10,
+      "rank_Q15119": 36,
+      "rank_Q15120": 23,
+      "rank_Q16654": 21,
+      "rank_O14874": 16,
+      "rank_O15530": 71
+    },
+    {
+      "substrate": "P23443",
+      "substrate_name": "RPS6KB1",
+      "site": "T250",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 8,
+      "rank_Q15120": 7,
+      "rank_Q16654": 4,
+      "rank_O14874": 10,
+      "rank_O15530": 28
+    },
+    {
+      "substrate": "P23443",
+      "substrate_name": "RPS6KB1",
+      "site": "T252",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 6,
+      "rank_Q15120": 4,
+      "rank_Q16654": 3,
+      "rank_O14874": 8,
+      "rank_O15530": 9
+    },
+    {
+      "substrate": "P23443",
+      "substrate_name": "RPS6KB1",
+      "site": "T256",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 10,
+      "rank_Q15119": 9,
+      "rank_Q15120": 7,
+      "rank_Q16654": 5,
+      "rank_O14874": 13,
+      "rank_O15530": 38
+    },
+    {
+      "substrate": "P23443",
+      "substrate_name": "RPS6KB1",
+      "site": "T412",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 15,
+      "rank_Q15120": 9,
+      "rank_Q16654": 10,
+      "rank_O14874": 31,
+      "rank_O15530": 4
+    },
+    {
+      "substrate": "P24723",
+      "substrate_name": "PRKCH",
+      "site": "S675",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 9,
+      "rank_Q15120": 3,
+      "rank_Q16654": 4,
+      "rank_O14874": 13,
+      "rank_O15530": 14
+    },
+    {
+      "substrate": "P25098",
+      "substrate_name": "ADRBK1",
+      "site": "S343",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 25,
+      "rank_Q15119": 46,
+      "rank_Q15120": 32,
+      "rank_Q16654": 26,
+      "rank_O14874": 23,
+      "rank_O15530": 84
+    },
+    {
+      "substrate": "P25098",
+      "substrate_name": "ADRBK1",
+      "site": "T353",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 12,
+      "rank_Q15120": 7,
+      "rank_Q16654": 9,
+      "rank_O14874": 10,
+      "rank_O15530": 49
+    },
+    {
+      "substrate": "P31749",
+      "substrate_name": "AKT1",
+      "site": "T308",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 14,
+      "rank_Q15120": 12,
+      "rank_Q16654": 11,
+      "rank_O14874": 3,
+      "rank_O15530": 28
+    },
+    {
+      "substrate": "P31749",
+      "substrate_name": "AKT1",
+      "site": "T312",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 19,
+      "rank_Q15120": 13,
+      "rank_Q16654": 10,
+      "rank_O14874": 17,
+      "rank_O15530": 39
+    },
+    {
+      "substrate": "P31749",
+      "substrate_name": "AKT1",
+      "site": "S473",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 12,
+      "rank_Q15120": 7,
+      "rank_Q16654": 6,
+      "rank_O14874": 27,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "P31751",
+      "substrate_name": "AKT2",
+      "site": "S302",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 23,
+      "rank_Q15119": 75,
+      "rank_Q15120": 56,
+      "rank_Q16654": 41,
+      "rank_O14874": 21,
+      "rank_O15530": 92
+    },
+    {
+      "substrate": "P31751",
+      "substrate_name": "AKT2",
+      "site": "T306",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 13,
+      "rank_Q15119": 40,
+      "rank_Q15120": 20,
+      "rank_Q16654": 17,
+      "rank_O14874": 24,
+      "rank_O15530": 52
+    },
+    {
+      "substrate": "P31751",
+      "substrate_name": "AKT2",
+      "site": "T309",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 17,
+      "rank_Q15120": 10,
+      "rank_Q16654": 13,
+      "rank_O14874": 7,
+      "rank_O15530": 30
+    },
+    {
+      "substrate": "P31751",
+      "substrate_name": "AKT2",
+      "site": "T313",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 22,
+      "rank_Q15120": 15,
+      "rank_Q16654": 9,
+      "rank_O14874": 23,
+      "rank_O15530": 35
+    },
+    {
+      "substrate": "P31751",
+      "substrate_name": "AKT2",
+      "site": "S474",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 12,
+      "rank_Q15120": 5,
+      "rank_Q16654": 7,
+      "rank_O14874": 20,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "P41743",
+      "substrate_name": "PRKCI",
+      "site": "T409",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 32,
+      "rank_Q15119": 90,
+      "rank_Q15120": 47,
+      "rank_Q16654": 41,
+      "rank_O14874": 73,
+      "rank_O15530": 45
+    },
+    {
+      "substrate": "P41743",
+      "substrate_name": "PRKCI",
+      "site": "T410",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 12,
+      "rank_Q15119": 16,
+      "rank_Q15120": 8,
+      "rank_Q16654": 14,
+      "rank_O14874": 17,
+      "rank_O15530": 22
+    },
+    {
+      "substrate": "P41743",
+      "substrate_name": "PRKCI",
+      "site": "S411",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 2,
+      "rank_Q15119": 7,
+      "rank_Q15120": 3,
+      "rank_Q16654": 4,
+      "rank_O14874": 15,
+      "rank_O15530": 21
+    },
+    {
+      "substrate": "P41743",
+      "substrate_name": "PRKCI",
+      "site": "T412",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 7,
+      "rank_Q15120": 6,
+      "rank_Q16654": 5,
+      "rank_O14874": 8,
+      "rank_O15530": 9
+    },
+    {
+      "substrate": "P41743",
+      "substrate_name": "PRKCI",
+      "site": "T416",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 13,
+      "rank_Q15120": 10,
+      "rank_Q16654": 8,
+      "rank_O14874": 41,
+      "rank_O15530": 55
+    },
+    {
+      "substrate": "P43250",
+      "substrate_name": "GRK6",
+      "site": "T341",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 40,
+      "rank_Q15119": 51,
+      "rank_Q15120": 43,
+      "rank_Q16654": 45,
+      "rank_O14874": 47,
+      "rank_O15530": 101
+    },
+    {
+      "substrate": "P51812",
+      "substrate_name": "RPS6KA3",
+      "site": "S215",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 36,
+      "rank_Q15119": 60,
+      "rank_Q15120": 31,
+      "rank_Q16654": 50,
+      "rank_O14874": 87,
+      "rank_O15530": 107
+    },
+    {
+      "substrate": "P51812",
+      "substrate_name": "RPS6KA3",
+      "site": "S227",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 5,
+      "rank_Q15120": 2,
+      "rank_Q16654": 3,
+      "rank_O14874": 6,
+      "rank_O15530": 8
+    },
+    {
+      "substrate": "P51812",
+      "substrate_name": "RPS6KA3",
+      "site": "T231",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 15,
+      "rank_Q15120": 13,
+      "rank_Q16654": 11,
+      "rank_O14874": 23,
+      "rank_O15530": 56
+    },
+    {
+      "substrate": "P51812",
+      "substrate_name": "RPS6KA3",
+      "site": "S386",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 10,
+      "rank_Q15119": 16,
+      "rank_Q15120": 15,
+      "rank_Q16654": 12,
+      "rank_O14874": 37,
+      "rank_O15530": 4
+    },
+    {
+      "substrate": "P51812",
+      "substrate_name": "RPS6KA3",
+      "site": "T577",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 11,
+      "rank_Q15119": 27,
+      "rank_Q15120": 19,
+      "rank_Q16654": 20,
+      "rank_O14874": 18,
+      "rank_O15530": 96
+    },
+    {
+      "substrate": "P51812",
+      "substrate_name": "RPS6KA3",
+      "site": "T581",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 19,
+      "rank_Q15119": 53,
+      "rank_Q15120": 40,
+      "rank_Q16654": 39,
+      "rank_O14874": 70,
+      "rank_O15530": 109
+    },
+    {
+      "substrate": "P51817",
+      "substrate_name": "PRKX",
+      "site": "T201",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 9,
+      "rank_Q15120": 7,
+      "rank_Q16654": 5,
+      "rank_O14874": 2,
+      "rank_O15530": 41
+    },
+    {
+      "substrate": "P51817",
+      "substrate_name": "PRKX",
+      "site": "T203",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 7,
+      "rank_Q15120": 8,
+      "rank_Q16654": 5,
+      "rank_O14874": 2,
+      "rank_O15530": 4
+    },
+    {
+      "substrate": "P51817",
+      "substrate_name": "PRKX",
+      "site": "T207",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 30,
+      "rank_Q15120": 25,
+      "rank_Q16654": 9,
+      "rank_O14874": 4,
+      "rank_O15530": 13
+    },
+    {
+      "substrate": "Q02156",
+      "substrate_name": "PRKCE",
+      "site": "T566",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 2,
+      "rank_Q15119": 6,
+      "rank_Q15120": 3,
+      "rank_Q16654": 5,
+      "rank_O14874": 10,
+      "rank_O15530": 23
+    },
+    {
+      "substrate": "Q02156",
+      "substrate_name": "PRKCE",
+      "site": "S729",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 5,
+      "rank_Q15120": 2,
+      "rank_Q16654": 4,
+      "rank_O14874": 8,
+      "rank_O15530": 9
+    },
+    {
+      "substrate": "Q04759",
+      "substrate_name": "PRKCQ",
+      "site": "T536",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 17,
+      "rank_Q15119": 13,
+      "rank_Q15120": 9,
+      "rank_Q16654": 20,
+      "rank_O14874": 18,
+      "rank_O15530": 10
+    },
+    {
+      "substrate": "Q04759",
+      "substrate_name": "PRKCQ",
+      "site": "T538",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 6,
+      "rank_Q15120": 2,
+      "rank_Q16654": 8,
+      "rank_O14874": 9,
+      "rank_O15530": 4
+    },
+    {
+      "substrate": "Q04759",
+      "substrate_name": "PRKCQ",
+      "site": "T542",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 6,
+      "rank_Q15119": 12,
+      "rank_Q15120": 10,
+      "rank_Q16654": 8,
+      "rank_O14874": 31,
+      "rank_O15530": 17
+    },
+    {
+      "substrate": "Q04759",
+      "substrate_name": "PRKCQ",
+      "site": "S695",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 11,
+      "rank_Q15120": 7,
+      "rank_Q16654": 9,
+      "rank_O14874": 19,
+      "rank_O15530": 5
+    },
+    {
+      "substrate": "Q05513",
+      "substrate_name": "PRKCZ",
+      "site": "T407",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 62,
+      "rank_Q15119": 86,
+      "rank_Q15120": 53,
+      "rank_Q16654": 55,
+      "rank_O14874": 66,
+      "rank_O15530": 32
+    },
+    {
+      "substrate": "Q05513",
+      "substrate_name": "PRKCZ",
+      "site": "T408",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 9,
+      "rank_Q15119": 12,
+      "rank_Q15120": 10,
+      "rank_Q16654": 11,
+      "rank_O14874": 14,
+      "rank_O15530": 29
+    },
+    {
+      "substrate": "Q05513",
+      "substrate_name": "PRKCZ",
+      "site": "S409",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 8,
+      "rank_Q15120": 2,
+      "rank_Q16654": 3,
+      "rank_O14874": 12,
+      "rank_O15530": 32
+    },
+    {
+      "substrate": "Q05513",
+      "substrate_name": "PRKCZ",
+      "site": "T410",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 7,
+      "rank_Q15120": 4,
+      "rank_Q16654": 6,
+      "rank_O14874": 8,
+      "rank_O15530": 11
+    },
+    {
+      "substrate": "Q05513",
+      "substrate_name": "PRKCZ",
+      "site": "T414",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 12,
+      "rank_Q15120": 8,
+      "rank_Q16654": 7,
+      "rank_O14874": 24,
+      "rank_O15530": 51
+    },
+    {
+      "substrate": "Q05655",
+      "substrate_name": "PRKCD",
+      "site": "S503",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 30,
+      "rank_Q15119": 40,
+      "rank_Q15120": 33,
+      "rank_Q16654": 45,
+      "rank_O14874": 44,
+      "rank_O15530": 54
+    },
+    {
+      "substrate": "Q05655",
+      "substrate_name": "PRKCD",
+      "site": "S506",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 10,
+      "rank_Q15119": 15,
+      "rank_Q15120": 9,
+      "rank_Q16654": 17,
+      "rank_O14874": 23,
+      "rank_O15530": 3
+    },
+    {
+      "substrate": "Q05655",
+      "substrate_name": "PRKCD",
+      "site": "T507",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 5,
+      "rank_Q15120": 3,
+      "rank_Q16654": 6,
+      "rank_O14874": 7,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "Q05655",
+      "substrate_name": "PRKCD",
+      "site": "T511",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 11,
+      "rank_Q15119": 14,
+      "rank_Q15120": 10,
+      "rank_Q16654": 12,
+      "rank_O14874": 31,
+      "rank_O15530": 13
+    },
+    {
+      "substrate": "Q05655",
+      "substrate_name": "PRKCD",
+      "site": "S664",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 6,
+      "rank_Q15120": 3,
+      "rank_Q16654": 5,
+      "rank_O14874": 14,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "Q09013",
+      "substrate_name": "DMPK",
+      "site": "T225",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 43,
+      "rank_Q15119": 73,
+      "rank_Q15120": 53,
+      "rank_Q16654": 63,
+      "rank_O14874": 71,
+      "rank_O15530": 70
+    },
+    {
+      "substrate": "Q13237",
+      "substrate_name": "PRKG2",
+      "site": "T607",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 7,
+      "rank_Q15120": 5,
+      "rank_Q16654": 6,
+      "rank_O14874": 8,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "Q13237",
+      "substrate_name": "PRKG2",
+      "site": "T609",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 10,
+      "rank_Q15120": 9,
+      "rank_Q16654": 5,
+      "rank_O14874": 6,
+      "rank_O15530": 3
+    },
+    {
+      "substrate": "Q13237",
+      "substrate_name": "PRKG2",
+      "site": "T613",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 10,
+      "rank_Q15119": 21,
+      "rank_Q15120": 19,
+      "rank_Q16654": 7,
+      "rank_O14874": 29,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "Q13464",
+      "substrate_name": "ROCK1",
+      "site": "T219",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 21,
+      "rank_Q15119": 33,
+      "rank_Q15120": 27,
+      "rank_Q16654": 23,
+      "rank_O14874": 49,
+      "rank_O15530": 44
+    },
+    {
+      "substrate": "Q13464",
+      "substrate_name": "ROCK1",
+      "site": "T233",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 41,
+      "rank_Q15119": 66,
+      "rank_Q15120": 72,
+      "rank_Q16654": 65,
+      "rank_O14874": 59,
+      "rank_O15530": 32
+    },
+    {
+      "substrate": "Q13464",
+      "substrate_name": "ROCK1",
+      "site": "T237",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 21,
+      "rank_Q15119": 40,
+      "rank_Q15120": 28,
+      "rank_Q16654": 25,
+      "rank_O14874": 44,
+      "rank_O15530": 9
+    },
+    {
+      "substrate": "Q13464",
+      "substrate_name": "ROCK1",
+      "site": "S242",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 28,
+      "rank_Q15119": 41,
+      "rank_Q15120": 42,
+      "rank_Q16654": 33,
+      "rank_O14874": 94,
+      "rank_O15530": 37
+    },
+    {
+      "substrate": "Q13464",
+      "substrate_name": "ROCK1",
+      "site": "T398",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 14,
+      "rank_Q15120": 5,
+      "rank_Q16654": 9,
+      "rank_O14874": 16,
+      "rank_O15530": 3
+    },
+    {
+      "substrate": "Q13976",
+      "substrate_name": "PRKG1",
+      "site": "T515",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 2,
+      "rank_Q15119": 3,
+      "rank_Q15120": 4,
+      "rank_Q16654": 5,
+      "rank_O14874": 11,
+      "rank_O15530": 9
+    },
+    {
+      "substrate": "Q13976",
+      "substrate_name": "PRKG1",
+      "site": "T517",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 10,
+      "rank_Q15120": 9,
+      "rank_Q16654": 6,
+      "rank_O14874": 8,
+      "rank_O15530": 4
+    },
+    {
+      "substrate": "Q13976",
+      "substrate_name": "PRKG1",
+      "site": "T521",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 11,
+      "rank_Q15119": 20,
+      "rank_Q15120": 15,
+      "rank_Q16654": 13,
+      "rank_O14874": 30,
+      "rank_O15530": 4
+    },
+    {
+      "substrate": "Q15208",
+      "substrate_name": "STK38",
+      "site": "T444",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 32,
+      "rank_Q15119": 38,
+      "rank_Q15120": 29,
+      "rank_Q16654": 30,
+      "rank_O14874": 50,
+      "rank_O15530": 150
+    },
+    {
+      "substrate": "Q15349",
+      "substrate_name": "RPS6KA2",
+      "site": "S206",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 28,
+      "rank_Q15119": 53,
+      "rank_Q15120": 32,
+      "rank_Q16654": 38,
+      "rank_O14874": 79,
+      "rank_O15530": 83
+    },
+    {
+      "substrate": "Q15349",
+      "substrate_name": "RPS6KA2",
+      "site": "S218",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 2,
+      "rank_Q15119": 6,
+      "rank_Q15120": 3,
+      "rank_Q16654": 4,
+      "rank_O14874": 7,
+      "rank_O15530": 5
+    },
+    {
+      "substrate": "Q15349",
+      "substrate_name": "RPS6KA2",
+      "site": "T222",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 6,
+      "rank_Q15119": 11,
+      "rank_Q15120": 12,
+      "rank_Q16654": 7,
+      "rank_O14874": 15,
+      "rank_O15530": 54
+    },
+    {
+      "substrate": "Q15349",
+      "substrate_name": "RPS6KA2",
+      "site": "S377",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 9,
+      "rank_Q15119": 14,
+      "rank_Q15120": 15,
+      "rank_Q16654": 13,
+      "rank_O14874": 40,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "Q15349",
+      "substrate_name": "RPS6KA2",
+      "site": "T570",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 18,
+      "rank_Q15119": 23,
+      "rank_Q15120": 25,
+      "rank_Q16654": 12,
+      "rank_O14874": 21,
+      "rank_O15530": 90
+    },
+    {
+      "substrate": "Q15349",
+      "substrate_name": "RPS6KA2",
+      "site": "T574",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 19,
+      "rank_Q15119": 43,
+      "rank_Q15120": 44,
+      "rank_Q16654": 41,
+      "rank_O14874": 76,
+      "rank_O15530": 106
+    },
+    {
+      "substrate": "Q15418",
+      "substrate_name": "RPS6KA1",
+      "site": "S221",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 6,
+      "rank_Q15120": 2,
+      "rank_Q16654": 3,
+      "rank_O14874": 10,
+      "rank_O15530": 5
+    },
+    {
+      "substrate": "Q15418",
+      "substrate_name": "RPS6KA1",
+      "site": "T225",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 6,
+      "rank_Q15119": 13,
+      "rank_Q15120": 11,
+      "rank_Q16654": 8,
+      "rank_O14874": 30,
+      "rank_O15530": 55
+    },
+    {
+      "substrate": "Q15418",
+      "substrate_name": "RPS6KA1",
+      "site": "S380",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 14,
+      "rank_Q15120": 15,
+      "rank_Q16654": 16,
+      "rank_O14874": 41,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "Q15418",
+      "substrate_name": "RPS6KA1",
+      "site": "T573",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 11,
+      "rank_Q15119": 28,
+      "rank_Q15120": 27,
+      "rank_Q16654": 26,
+      "rank_O14874": 14,
+      "rank_O15530": 102
+    },
+    {
+      "substrate": "Q15418",
+      "substrate_name": "RPS6KA1",
+      "site": "T577",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 19,
+      "rank_Q15119": 48,
+      "rank_Q15120": 40,
+      "rank_Q16654": 37,
+      "rank_O14874": 72,
+      "rank_O15530": 146
+    },
+    {
+      "substrate": "Q16512",
+      "substrate_name": "PKN1",
+      "site": "T772",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 6,
+      "rank_Q15119": 12,
+      "rank_Q15120": 8,
+      "rank_Q16654": 7,
+      "rank_O14874": 13,
+      "rank_O15530": 82
+    },
+    {
+      "substrate": "Q16512",
+      "substrate_name": "PKN1",
+      "site": "S773",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 13,
+      "rank_Q15120": 10,
+      "rank_Q16654": 12,
+      "rank_O14874": 15,
+      "rank_O15530": 154
+    },
+    {
+      "substrate": "Q16512",
+      "substrate_name": "PKN1",
+      "site": "T774",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 7,
+      "rank_Q15120": 6,
+      "rank_Q16654": 5,
+      "rank_O14874": 9,
+      "rank_O15530": 29
+    },
+    {
+      "substrate": "Q16512",
+      "substrate_name": "PKN1",
+      "site": "T778",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 14,
+      "rank_Q15120": 20,
+      "rank_Q16654": 11,
+      "rank_O14874": 16,
+      "rank_O15530": 51
+    },
+    {
+      "substrate": "Q16513",
+      "substrate_name": "PKN2",
+      "site": "T814",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 12,
+      "rank_Q15120": 9,
+      "rank_Q16654": 8,
+      "rank_O14874": 18,
+      "rank_O15530": 90
+    },
+    {
+      "substrate": "Q16513",
+      "substrate_name": "PKN2",
+      "site": "S815",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 13,
+      "rank_Q15120": 11,
+      "rank_Q16654": 12,
+      "rank_O14874": 17,
+      "rank_O15530": 168
+    },
+    {
+      "substrate": "Q16513",
+      "substrate_name": "PKN2",
+      "site": "T816",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 5,
+      "rank_Q15120": 6,
+      "rank_Q16654": 7,
+      "rank_O14874": 10,
+      "rank_O15530": 22
+    },
+    {
+      "substrate": "Q16513",
+      "substrate_name": "PKN2",
+      "site": "T820",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 10,
+      "rank_Q15119": 16,
+      "rank_Q15120": 21,
+      "rank_Q16654": 14,
+      "rank_O14874": 26,
+      "rank_O15530": 67
+    },
+    {
+      "substrate": "Q5VT25",
+      "substrate_name": "CDC42BPA",
+      "site": "S222",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 13,
+      "rank_Q15120": 12,
+      "rank_Q16654": 11,
+      "rank_O14874": 19,
+      "rank_O15530": 59
+    },
+    {
+      "substrate": "Q5VT25",
+      "substrate_name": "CDC42BPA",
+      "site": "S234",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 10,
+      "rank_Q15119": 28,
+      "rank_Q15120": 25,
+      "rank_Q16654": 15,
+      "rank_O14874": 11,
+      "rank_O15530": 30
+    },
+    {
+      "substrate": "Q5VT25",
+      "substrate_name": "CDC42BPA",
+      "site": "T240",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 19,
+      "rank_Q15119": 36,
+      "rank_Q15120": 35,
+      "rank_Q16654": 23,
+      "rank_O14874": 46,
+      "rank_O15530": 12
+    },
+    {
+      "substrate": "Q5VT25",
+      "substrate_name": "CDC42BPA",
+      "site": "T403",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 11,
+      "rank_Q15120": 9,
+      "rank_Q16654": 10,
+      "rank_O14874": 33,
+      "rank_O15530": 3
+    },
+    {
+      "substrate": "Q6P0Q8",
+      "substrate_name": "MAST2",
+      "site": "T688",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 18,
+      "rank_Q15119": 27,
+      "rank_Q15120": 21,
+      "rank_Q16654": 20,
+      "rank_O14874": 36,
+      "rank_O15530": 51
+    },
+    {
+      "substrate": "Q6P5Z2",
+      "substrate_name": "PKN3",
+      "site": "T716",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 13,
+      "rank_Q15120": 8,
+      "rank_Q16654": 16,
+      "rank_O14874": 15,
+      "rank_O15530": 53
+    },
+    {
+      "substrate": "Q6P5Z2",
+      "substrate_name": "PKN3",
+      "site": "S717",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 10,
+      "rank_Q15119": 13,
+      "rank_Q15120": 11,
+      "rank_Q16654": 12,
+      "rank_O14874": 14,
+      "rank_O15530": 110
+    },
+    {
+      "substrate": "Q6P5Z2",
+      "substrate_name": "PKN3",
+      "site": "T718",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 4,
+      "rank_Q15119": 5,
+      "rank_Q15120": 6,
+      "rank_Q16654": 7,
+      "rank_O14874": 8,
+      "rank_O15530": 31
+    },
+    {
+      "substrate": "Q6P5Z2",
+      "substrate_name": "PKN3",
+      "site": "T722",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 13,
+      "rank_Q15119": 18,
+      "rank_Q15120": 19,
+      "rank_Q16654": 15,
+      "rank_O14874": 26,
+      "rank_O15530": 34
+    },
+    {
+      "substrate": "Q96BR1",
+      "substrate_name": "SGK3",
+      "site": "S315",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 18,
+      "rank_Q15119": 39,
+      "rank_Q15120": 34,
+      "rank_Q16654": 23,
+      "rank_O14874": 14,
+      "rank_O15530": 102
+    },
+    {
+      "substrate": "Q96BR1",
+      "substrate_name": "SGK3",
+      "site": "T317",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 37,
+      "rank_Q15119": 79,
+      "rank_Q15120": 68,
+      "rank_Q16654": 40,
+      "rank_O14874": 28,
+      "rank_O15530": 47
+    },
+    {
+      "substrate": "Q96BR1",
+      "substrate_name": "SGK3",
+      "site": "T318",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 12,
+      "rank_Q15119": 18,
+      "rank_Q15120": 16,
+      "rank_Q16654": 13,
+      "rank_O14874": 11,
+      "rank_O15530": 62
+    },
+    {
+      "substrate": "Q96BR1",
+      "substrate_name": "SGK3",
+      "site": "T319",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 6,
+      "rank_Q15119": 13,
+      "rank_Q15120": 12,
+      "rank_Q16654": 5,
+      "rank_O14874": 7,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "Q96BR1",
+      "substrate_name": "SGK3",
+      "site": "T320",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 7,
+      "rank_Q15120": 6,
+      "rank_Q16654": 3,
+      "rank_O14874": 2,
+      "rank_O15530": 12
+    },
+    {
+      "substrate": "Q96BR1",
+      "substrate_name": "SGK3",
+      "site": "T324",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 6,
+      "rank_Q15119": 9,
+      "rank_Q15120": 10,
+      "rank_Q16654": 7,
+      "rank_O14874": 11,
+      "rank_O15530": 28
+    },
+    {
+      "substrate": "Q9NRM7",
+      "substrate_name": "LATS2",
+      "site": "T1041",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 26,
+      "rank_Q15119": 43,
+      "rank_Q15120": 30,
+      "rank_Q16654": 32,
+      "rank_O14874": 41,
+      "rank_O15530": 137
+    },
+    {
+      "substrate": "Q9UBS0",
+      "substrate_name": "RPS6KB2",
+      "site": "S219",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 25,
+      "rank_Q15119": 39,
+      "rank_Q15120": 38,
+      "rank_Q16654": 34,
+      "rank_O14874": 33,
+      "rank_O15530": 86
+    },
+    {
+      "substrate": "Q9UBS0",
+      "substrate_name": "RPS6KB2",
+      "site": "T226",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 11,
+      "rank_Q15120": 10,
+      "rank_Q16654": 4,
+      "rank_O14874": 9,
+      "rank_O15530": 41
+    },
+    {
+      "substrate": "Q9UBS0",
+      "substrate_name": "RPS6KB2",
+      "site": "T228",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 6,
+      "rank_Q15119": 7,
+      "rank_Q15120": 5,
+      "rank_Q16654": 3,
+      "rank_O14874": 8,
+      "rank_O15530": 11
+    },
+    {
+      "substrate": "Q9UBS0",
+      "substrate_name": "RPS6KB2",
+      "site": "T232",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 9,
+      "rank_Q15120": 8,
+      "rank_Q16654": 5,
+      "rank_O14874": 13,
+      "rank_O15530": 87
+    },
+    {
+      "substrate": "Q9UBS0",
+      "substrate_name": "RPS6KB2",
+      "site": "T388",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 5,
+      "rank_Q15119": 12,
+      "rank_Q15120": 10,
+      "rank_Q16654": 9,
+      "rank_O14874": 25,
+      "rank_O15530": 7
+    },
+    {
+      "substrate": "Q9UK32",
+      "substrate_name": "RPS6KA6",
+      "site": "S220",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 40,
+      "rank_Q15119": 74,
+      "rank_Q15120": 43,
+      "rank_Q16654": 44,
+      "rank_O14874": 78,
+      "rank_O15530": 70
+    },
+    {
+      "substrate": "Q9UK32",
+      "substrate_name": "RPS6KA6",
+      "site": "S223",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 23,
+      "rank_Q15119": 38,
+      "rank_Q15120": 49,
+      "rank_Q16654": 39,
+      "rank_O14874": 63,
+      "rank_O15530": 118
+    },
+    {
+      "substrate": "Q9UK32",
+      "substrate_name": "RPS6KA6",
+      "site": "S232",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 3,
+      "rank_Q15119": 6,
+      "rank_Q15120": 2,
+      "rank_Q16654": 4,
+      "rank_O14874": 11,
+      "rank_O15530": 5
+    },
+    {
+      "substrate": "Q9UK32",
+      "substrate_name": "RPS6KA6",
+      "site": "T236",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 11,
+      "rank_Q15120": 14,
+      "rank_Q16654": 8,
+      "rank_O14874": 26,
+      "rank_O15530": 34
+    },
+    {
+      "substrate": "Q9UK32",
+      "substrate_name": "RPS6KA6",
+      "site": "S389",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 14,
+      "rank_Q15120": 9,
+      "rank_Q16654": 10,
+      "rank_O14874": 29,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "Q9Y243",
+      "substrate_name": "AKT3",
+      "site": "T305",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 7,
+      "rank_Q15119": 13,
+      "rank_Q15120": 8,
+      "rank_Q16654": 10,
+      "rank_O14874": 4,
+      "rank_O15530": 30
+    },
+    {
+      "substrate": "Q9Y243",
+      "substrate_name": "AKT3",
+      "site": "T309",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 15,
+      "rank_Q15120": 11,
+      "rank_Q16654": 9,
+      "rank_O14874": 18,
+      "rank_O15530": 58
+    },
+    {
+      "substrate": "Q9Y243",
+      "substrate_name": "AKT3",
+      "site": "S472",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 8,
+      "rank_Q15119": 19,
+      "rank_Q15120": 12,
+      "rank_Q16654": 14,
+      "rank_O14874": 25,
+      "rank_O15530": 2
+    },
+    {
+      "substrate": "Q9Y2H1",
+      "substrate_name": "STK38L",
+      "site": "T442",
+      "classes": [
+        "AGC_HM"
+      ],
+      "rank_Q15118": 21,
+      "rank_Q15119": 38,
+      "rank_Q15120": 24,
+      "rank_Q16654": 26,
+      "rank_O14874": 35,
+      "rank_O15530": 138
+    },
+    {
+      "substrate": "Q9Y2H9",
+      "substrate_name": "MAST1",
+      "site": "T550",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 20,
+      "rank_Q15119": 18,
+      "rank_Q15120": 16,
+      "rank_Q16654": 22,
+      "rank_O14874": 33,
+      "rank_O15530": 57
+    },
+    {
+      "substrate": "Q9Y5S2",
+      "substrate_name": "CDC42BPB",
+      "site": "S221",
+      "classes": [
+        "AGC_AL"
+      ],
+      "rank_Q15118": 6,
+      "rank_Q15119": 14,
+      "rank_Q15120": 11,
+      "rank_Q16654": 9,
+      "rank_O14874": 23,
+      "rank_O15530": 72
+    }
+  ],
+  "elapsed_sec": 30.25
+}

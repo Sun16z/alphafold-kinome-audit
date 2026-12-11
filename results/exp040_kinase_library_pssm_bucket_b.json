@@ -1,0 +1,865 @@
+{
+  "experiment": "EXP-040: Cross-Model Bucket B Comparison (AFK vs Johnson et al. 2023 Kinase Library PSSMs)",
+  "elapsed_sec": 10.57,
+  "provenance": {
+    "seed": 42,
+    "n_boot": 2000,
+    "johnson_total_pssms": 303,
+    "k_common_overlap_with_afk_372": 302,
+    "unmapped_johnson_kinases": [
+      "FAM20C"
+    ],
+    "background_human_kinase_sites_scored_for_percentiles": 10029,
+    "central_residue_exact_matches": 9977,
+    "central_residue_mismatches": 52,
+    "inputs_sha256": {
+      "johnson2023_supp_table2_xlsx": "9f690bf4e8e9710a8354b1e5371653ad8dd1e318d16bdf2c15e5a92f9fefe059",
+      "uniprot_human_kinases_domains_and_seq_tsv": "a55252e76531e087837a2dd7147d442f4deadfa6ce0bd43bb6da8232b309d55d",
+      "hgnc_complete_set_txt": "806c55f9a3527fe220c9d99846677181534529f1231c76e97c015eaa51b96eed",
+      "omnipath_human_enzsub_tsv": "46882375edc295a7ecceb8d689493e083bf6176bbcfc9a766da813f08ea98be0",
+      "afk_metadata_csv": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
+      "afk_human_csv": "f7b338ef597e6fc941f8d48bb7584e94ca78eefe64c779556b62c9ceaa708d3f"
+    }
+  },
+  "all_high_plus_vh_human_kinase_sites_on_k_common": {
+    "afk_self_top1": {
+      "n_sites": 2845,
+      "n_prots": 279,
+      "self_top1_pct": 66.78
+    },
+    "pssm_raw_log2_self_top1": {
+      "n_sites": 2845,
+      "n_prots": 279,
+      "self_top1_pct": 0.77
+    },
+    "pssm_percentile_self_top1": {
+      "n_sites": 2845,
+      "n_prots": 279,
+      "self_top1_pct": 0.46
+    }
+  },
+  "bucket_b_high_plus_vh": {
+    "total_bucket_b_sites_in_afk_372": 362,
+    "covered_bucket_b_sites_in_k_common": 338,
+    "overall": {
+      "n_sites": 338,
+      "n_prots": 140,
+      "afk_on_k_common": {
+        "self_top1_pct": 65.09,
+        "self_top1_ci95": [
+          57.1,
+          72.37
+        ],
+        "self_top10_pct": 90.53,
+        "self_top10_ci95": [
+          85.49,
+          94.63
+        ],
+        "raw_ext_top1_pct": 18.05,
+        "raw_ext_top1_ci95": [
+          13.06,
+          23.32
+        ],
+        "dual_ext_top1_pct": 42.31,
+        "dual_ext_top1_ci95": [
+          36.03,
+          48.73
+        ],
+        "dual_minus_raw_pp": 24.26,
+        "dual_minus_raw_ci95": [
+          18.64,
+          29.67
+        ]
+      },
+      "pssm_raw_log2_on_k_common": {
+        "self_top1_pct": 1.18,
+        "self_top1_ci95": [
+          0.27,
+          2.5
+        ],
+        "self_top10_pct": 4.44,
+        "self_top10_ci95": [
+          2.46,
+          6.94
+        ],
+        "raw_ext_top1_pct": 9.17,
+        "raw_ext_top1_ci95": [
+          5.52,
+          13.12
+        ],
+        "dual_ext_top1_pct": 9.47,
+        "dual_ext_top1_ci95": [
+          5.81,
+          13.47
+        ],
+        "dual_minus_raw_pp": 0.3,
+        "dual_minus_raw_ci95": [
+          0.0,
+          0.99
+        ]
+      },
+      "pssm_percentile_on_k_common": {
+        "self_top1_pct": 1.18,
+        "self_top1_ci95": [
+          0.27,
+          2.49
+        ],
+        "self_top10_pct": 4.14,
+        "self_top10_ci95": [
+          2.3,
+          6.4
+        ],
+        "raw_ext_top1_pct": 7.69,
+        "raw_ext_top1_ci95": [
+          4.47,
+          10.96
+        ],
+        "dual_ext_top1_pct": 7.69,
+        "dual_ext_top1_ci95": [
+          4.47,
+          10.96
+        ],
+        "dual_minus_raw_pp": 0.0,
+        "dual_minus_raw_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_differences": {
+        "afk_minus_pssm_raw_self_top1": {
+          "diff_pp": 63.91,
+          "ci95": [
+            55.88,
+            71.29
+          ]
+        },
+        "afk_minus_pssm_pct_self_top1": {
+          "diff_pp": 63.91,
+          "ci95": [
+            55.95,
+            71.43
+          ]
+        },
+        "afk_minus_pssm_raw_self_top10": {
+          "diff_pp": 86.09,
+          "ci95": [
+            80.3,
+            90.67
+          ]
+        },
+        "afk_minus_pssm_pct_self_top10": {
+          "diff_pp": 86.39,
+          "ci95": [
+            80.83,
+            90.93
+          ]
+        },
+        "afk_minus_pssm_raw_ext_top1": {
+          "diff_pp": 8.88,
+          "ci95": [
+            3.19,
+            14.72
+          ]
+        },
+        "afk_minus_pssm_pct_ext_top1": {
+          "diff_pp": 10.36,
+          "ci95": [
+            4.7,
+            16.1
+          ]
+        },
+        "afk_dual_minus_pssm_pct_raw_ext_top1": {
+          "diff_pp": 34.62,
+          "ci95": [
+            28.57,
+            41.21
+          ]
+        }
+      }
+    },
+    "inside_catalytic_domain": {
+      "n_sites": 100,
+      "n_prots": 72,
+      "afk_on_k_common": {
+        "self_top1_pct": 54.0,
+        "self_top1_ci95": [
+          42.39,
+          64.71
+        ],
+        "self_top10_pct": 99.0,
+        "self_top10_ci95": [
+          96.59,
+          100.0
+        ],
+        "raw_ext_top1_pct": 31.0,
+        "raw_ext_top1_ci95": [
+          22.1,
+          40.57
+        ],
+        "dual_ext_top1_pct": 57.0,
+        "dual_ext_top1_ci95": [
+          46.73,
+          68.0
+        ],
+        "dual_minus_raw_pp": 26.0,
+        "dual_minus_raw_ci95": [
+          16.3,
+          36.08
+        ]
+      },
+      "pssm_raw_log2_on_k_common": {
+        "self_top1_pct": 1.0,
+        "self_top1_ci95": [
+          0.0,
+          3.26
+        ],
+        "self_top10_pct": 6.0,
+        "self_top10_ci95": [
+          1.87,
+          11.22
+        ],
+        "raw_ext_top1_pct": 11.0,
+        "raw_ext_top1_ci95": [
+          5.32,
+          17.17
+        ],
+        "dual_ext_top1_pct": 12.0,
+        "dual_ext_top1_ci95": [
+          6.06,
+          18.28
+        ],
+        "dual_minus_raw_pp": 1.0,
+        "dual_minus_raw_ci95": [
+          0.0,
+          3.26
+        ]
+      },
+      "pssm_percentile_on_k_common": {
+        "self_top1_pct": 2.0,
+        "self_top1_ci95": [
+          0.0,
+          5.15
+        ],
+        "self_top10_pct": 6.0,
+        "self_top10_ci95": [
+          1.9,
+          11.11
+        ],
+        "raw_ext_top1_pct": 10.0,
+        "raw_ext_top1_ci95": [
+          4.63,
+          17.21
+        ],
+        "dual_ext_top1_pct": 10.0,
+        "dual_ext_top1_ci95": [
+          4.63,
+          17.21
+        ],
+        "dual_minus_raw_pp": 0.0,
+        "dual_minus_raw_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_differences": {
+        "afk_minus_pssm_raw_self_top1": {
+          "diff_pp": 53.0,
+          "ci95": [
+            41.76,
+            63.64
+          ]
+        },
+        "afk_minus_pssm_pct_self_top1": {
+          "diff_pp": 52.0,
+          "ci95": [
+            40.18,
+            63.21
+          ]
+        },
+        "afk_minus_pssm_raw_self_top10": {
+          "diff_pp": 93.0,
+          "ci95": [
+            87.1,
+            97.85
+          ]
+        },
+        "afk_minus_pssm_pct_self_top10": {
+          "diff_pp": 93.0,
+          "ci95": [
+            87.25,
+            97.27
+          ]
+        },
+        "afk_minus_pssm_raw_ext_top1": {
+          "diff_pp": 20.0,
+          "ci95": [
+            10.18,
+            31.07
+          ]
+        },
+        "afk_minus_pssm_pct_ext_top1": {
+          "diff_pp": 21.0,
+          "ci95": [
+            10.99,
+            31.19
+          ]
+        },
+        "afk_dual_minus_pssm_pct_raw_ext_top1": {
+          "diff_pp": 47.0,
+          "ci95": [
+            35.29,
+            58.34
+          ]
+        }
+      }
+    },
+    "outside_catalytic_domain": {
+      "n_sites": 238,
+      "n_prots": 102,
+      "afk_on_k_common": {
+        "self_top1_pct": 69.75,
+        "self_top1_ci95": [
+          59.83,
+          78.71
+        ],
+        "self_top10_pct": 86.97,
+        "self_top10_ci95": [
+          79.51,
+          93.13
+        ],
+        "raw_ext_top1_pct": 12.61,
+        "raw_ext_top1_ci95": [
+          6.8,
+          18.96
+        ],
+        "dual_ext_top1_pct": 36.13,
+        "dual_ext_top1_ci95": [
+          28.38,
+          43.64
+        ],
+        "dual_minus_raw_pp": 23.53,
+        "dual_minus_raw_ci95": [
+          16.66,
+          30.52
+        ]
+      },
+      "pssm_raw_log2_on_k_common": {
+        "self_top1_pct": 1.26,
+        "self_top1_ci95": [
+          0.0,
+          3.02
+        ],
+        "self_top10_pct": 3.78,
+        "self_top10_ci95": [
+          1.65,
+          6.52
+        ],
+        "raw_ext_top1_pct": 8.4,
+        "raw_ext_top1_ci95": [
+          4.09,
+          13.21
+        ],
+        "dual_ext_top1_pct": 8.4,
+        "dual_ext_top1_ci95": [
+          4.09,
+          13.21
+        ],
+        "dual_minus_raw_pp": 0.0,
+        "dual_minus_raw_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pssm_percentile_on_k_common": {
+        "self_top1_pct": 0.84,
+        "self_top1_ci95": [
+          0.0,
+          2.36
+        ],
+        "self_top10_pct": 3.36,
+        "self_top10_ci95": [
+          1.23,
+          5.81
+        ],
+        "raw_ext_top1_pct": 6.72,
+        "raw_ext_top1_ci95": [
+          3.33,
+          10.48
+        ],
+        "dual_ext_top1_pct": 6.72,
+        "dual_ext_top1_ci95": [
+          3.33,
+          10.48
+        ],
+        "dual_minus_raw_pp": 0.0,
+        "dual_minus_raw_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_differences": {
+        "afk_minus_pssm_raw_self_top1": {
+          "diff_pp": 68.49,
+          "ci95": [
+            58.17,
+            77.73
+          ]
+        },
+        "afk_minus_pssm_pct_self_top1": {
+          "diff_pp": 68.91,
+          "ci95": [
+            58.43,
+            78.11
+          ]
+        },
+        "afk_minus_pssm_raw_self_top10": {
+          "diff_pp": 83.19,
+          "ci95": [
+            75.19,
+            89.77
+          ]
+        },
+        "afk_minus_pssm_pct_self_top10": {
+          "diff_pp": 83.61,
+          "ci95": [
+            75.52,
+            90.27
+          ]
+        },
+        "afk_minus_pssm_raw_ext_top1": {
+          "diff_pp": 4.2,
+          "ci95": [
+            -1.47,
+            9.96
+          ]
+        },
+        "afk_minus_pssm_pct_ext_top1": {
+          "diff_pp": 5.88,
+          "ci95": [
+            -0.39,
+            12.3
+          ]
+        },
+        "afk_dual_minus_pssm_pct_raw_ext_top1": {
+          "diff_pp": 29.41,
+          "ci95": [
+            22.03,
+            36.33
+          ]
+        }
+      }
+    }
+  },
+  "bucket_b_all_tiers": {
+    "total_bucket_b_sites_in_afk_372": 620,
+    "covered_bucket_b_sites_in_k_common": 577,
+    "overall": {
+      "n_sites": 577,
+      "n_prots": 174,
+      "afk_on_k_common": {
+        "self_top1_pct": 69.67,
+        "self_top1_ci95": [
+          63.63,
+          75.43
+        ],
+        "self_top10_pct": 87.87,
+        "self_top10_ci95": [
+          83.22,
+          92.03
+        ],
+        "raw_ext_top1_pct": 13.34,
+        "raw_ext_top1_ci95": [
+          9.83,
+          17.11
+        ],
+        "dual_ext_top1_pct": 32.41,
+        "dual_ext_top1_ci95": [
+          27.66,
+          37.43
+        ],
+        "dual_minus_raw_pp": 19.06,
+        "dual_minus_raw_ci95": [
+          15.09,
+          23.17
+        ]
+      },
+      "pssm_raw_log2_on_k_common": {
+        "self_top1_pct": 0.87,
+        "self_top1_ci95": [
+          0.17,
+          1.94
+        ],
+        "self_top10_pct": 4.68,
+        "self_top10_ci95": [
+          2.8,
+          7.12
+        ],
+        "raw_ext_top1_pct": 9.36,
+        "raw_ext_top1_ci95": [
+          6.73,
+          12.34
+        ],
+        "dual_ext_top1_pct": 9.71,
+        "dual_ext_top1_ci95": [
+          7.05,
+          12.68
+        ],
+        "dual_minus_raw_pp": 0.35,
+        "dual_minus_raw_ci95": [
+          0.0,
+          0.91
+        ]
+      },
+      "pssm_percentile_on_k_common": {
+        "self_top1_pct": 1.04,
+        "self_top1_ci95": [
+          0.18,
+          2.07
+        ],
+        "self_top10_pct": 4.85,
+        "self_top10_ci95": [
+          2.91,
+          7.28
+        ],
+        "raw_ext_top1_pct": 7.11,
+        "raw_ext_top1_ci95": [
+          4.84,
+          9.58
+        ],
+        "dual_ext_top1_pct": 7.28,
+        "dual_ext_top1_ci95": [
+          5.01,
+          9.78
+        ],
+        "dual_minus_raw_pp": 0.17,
+        "dual_minus_raw_ci95": [
+          0.0,
+          0.55
+        ]
+      },
+      "paired_differences": {
+        "afk_minus_pssm_raw_self_top1": {
+          "diff_pp": 68.8,
+          "ci95": [
+            62.55,
+            74.76
+          ]
+        },
+        "afk_minus_pssm_pct_self_top1": {
+          "diff_pp": 68.63,
+          "ci95": [
+            62.41,
+            74.56
+          ]
+        },
+        "afk_minus_pssm_raw_self_top10": {
+          "diff_pp": 83.19,
+          "ci95": [
+            77.9,
+            87.72
+          ]
+        },
+        "afk_minus_pssm_pct_self_top10": {
+          "diff_pp": 83.02,
+          "ci95": [
+            77.82,
+            87.62
+          ]
+        },
+        "afk_minus_pssm_raw_ext_top1": {
+          "diff_pp": 3.99,
+          "ci95": [
+            -0.17,
+            8.17
+          ]
+        },
+        "afk_minus_pssm_pct_ext_top1": {
+          "diff_pp": 6.24,
+          "ci95": [
+            2.53,
+            10.24
+          ]
+        },
+        "afk_dual_minus_pssm_pct_raw_ext_top1": {
+          "diff_pp": 25.3,
+          "ci95": [
+            20.66,
+            30.29
+          ]
+        }
+      }
+    },
+    "inside_catalytic_domain": {
+      "n_sites": 173,
+      "n_prots": 118,
+      "afk_on_k_common": {
+        "self_top1_pct": 70.52,
+        "self_top1_ci95": [
+          62.92,
+          77.92
+        ],
+        "self_top10_pct": 98.84,
+        "self_top10_ci95": [
+          97.06,
+          100.0
+        ],
+        "raw_ext_top1_pct": 20.23,
+        "raw_ext_top1_ci95": [
+          14.04,
+          26.55
+        ],
+        "dual_ext_top1_pct": 42.2,
+        "dual_ext_top1_ci95": [
+          33.93,
+          50.0
+        ],
+        "dual_minus_raw_pp": 21.97,
+        "dual_minus_raw_ci95": [
+          14.91,
+          29.19
+        ]
+      },
+      "pssm_raw_log2_on_k_common": {
+        "self_top1_pct": 0.58,
+        "self_top1_ci95": [
+          0.0,
+          1.89
+        ],
+        "self_top10_pct": 5.2,
+        "self_top10_ci95": [
+          2.34,
+          8.88
+        ],
+        "raw_ext_top1_pct": 13.87,
+        "raw_ext_top1_ci95": [
+          8.84,
+          19.08
+        ],
+        "dual_ext_top1_pct": 14.45,
+        "dual_ext_top1_ci95": [
+          9.3,
+          19.77
+        ],
+        "dual_minus_raw_pp": 0.58,
+        "dual_minus_raw_ci95": [
+          0.0,
+          1.89
+        ]
+      },
+      "pssm_percentile_on_k_common": {
+        "self_top1_pct": 1.16,
+        "self_top1_ci95": [
+          0.0,
+          3.07
+        ],
+        "self_top10_pct": 5.2,
+        "self_top10_ci95": [
+          2.31,
+          8.86
+        ],
+        "raw_ext_top1_pct": 10.4,
+        "raw_ext_top1_ci95": [
+          5.71,
+          15.82
+        ],
+        "dual_ext_top1_pct": 10.4,
+        "dual_ext_top1_ci95": [
+          5.71,
+          15.82
+        ],
+        "dual_minus_raw_pp": 0.0,
+        "dual_minus_raw_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_differences": {
+        "afk_minus_pssm_raw_self_top1": {
+          "diff_pp": 69.94,
+          "ci95": [
+            62.29,
+            77.35
+          ]
+        },
+        "afk_minus_pssm_pct_self_top1": {
+          "diff_pp": 69.36,
+          "ci95": [
+            61.38,
+            77.01
+          ]
+        },
+        "afk_minus_pssm_raw_self_top10": {
+          "diff_pp": 93.64,
+          "ci95": [
+            89.66,
+            96.95
+          ]
+        },
+        "afk_minus_pssm_pct_self_top10": {
+          "diff_pp": 93.64,
+          "ci95": [
+            89.7,
+            97.01
+          ]
+        },
+        "afk_minus_pssm_raw_ext_top1": {
+          "diff_pp": 6.36,
+          "ci95": [
+            -1.72,
+            13.95
+          ]
+        },
+        "afk_minus_pssm_pct_ext_top1": {
+          "diff_pp": 9.83,
+          "ci95": [
+            2.75,
+            16.86
+          ]
+        },
+        "afk_dual_minus_pssm_pct_raw_ext_top1": {
+          "diff_pp": 31.79,
+          "ci95": [
+            22.35,
+            40.83
+          ]
+        }
+      }
+    },
+    "outside_catalytic_domain": {
+      "n_sites": 404,
+      "n_prots": 129,
+      "afk_on_k_common": {
+        "self_top1_pct": 69.31,
+        "self_top1_ci95": [
+          61.69,
+          76.41
+        ],
+        "self_top10_pct": 83.17,
+        "self_top10_ci95": [
+          76.38,
+          88.84
+        ],
+        "raw_ext_top1_pct": 10.4,
+        "raw_ext_top1_ci95": [
+          6.47,
+          15.1
+        ],
+        "dual_ext_top1_pct": 28.22,
+        "dual_ext_top1_ci95": [
+          22.34,
+          33.78
+        ],
+        "dual_minus_raw_pp": 17.82,
+        "dual_minus_raw_ci95": [
+          13.09,
+          22.68
+        ]
+      },
+      "pssm_raw_log2_on_k_common": {
+        "self_top1_pct": 0.99,
+        "self_top1_ci95": [
+          0.0,
+          2.29
+        ],
+        "self_top10_pct": 4.46,
+        "self_top10_ci95": [
+          2.12,
+          7.53
+        ],
+        "raw_ext_top1_pct": 7.43,
+        "raw_ext_top1_ci95": [
+          4.72,
+          10.7
+        ],
+        "dual_ext_top1_pct": 7.67,
+        "dual_ext_top1_ci95": [
+          4.92,
+          10.96
+        ],
+        "dual_minus_raw_pp": 0.25,
+        "dual_minus_raw_ci95": [
+          0.0,
+          0.8
+        ]
+      },
+      "pssm_percentile_on_k_common": {
+        "self_top1_pct": 0.99,
+        "self_top1_ci95": [
+          0.0,
+          2.3
+        ],
+        "self_top10_pct": 4.7,
+        "self_top10_ci95": [
+          2.29,
+          7.75
+        ],
+        "raw_ext_top1_pct": 5.69,
+        "raw_ext_top1_ci95": [
+          3.27,
+          8.47
+        ],
+        "dual_ext_top1_pct": 5.94,
+        "dual_ext_top1_ci95": [
+          3.38,
+          8.8
+        ],
+        "dual_minus_raw_pp": 0.25,
+        "dual_minus_raw_ci95": [
+          0.0,
+          0.8
+        ]
+      },
+      "paired_differences": {
+        "afk_minus_pssm_raw_self_top1": {
+          "diff_pp": 68.32,
+          "ci95": [
+            60.1,
+            75.69
+          ]
+        },
+        "afk_minus_pssm_pct_self_top1": {
+          "diff_pp": 68.32,
+          "ci95": [
+            60.05,
+            75.74
+          ]
+        },
+        "afk_minus_pssm_raw_self_top10": {
+          "diff_pp": 78.71,
+          "ci95": [
+            71.66,
+            84.73
+          ]
+        },
+        "afk_minus_pssm_pct_self_top10": {
+          "diff_pp": 78.47,
+          "ci95": [
+            71.35,
+            84.67
+          ]
+        },
+        "afk_minus_pssm_raw_ext_top1": {
+          "diff_pp": 2.97,
+          "ci95": [
+            -0.9,
+            7.22
+          ]
+        },
+        "afk_minus_pssm_pct_ext_top1": {
+          "diff_pp": 4.7,
+          "ci95": [
+            0.79,
+            8.79
+          ]
+        },
+        "afk_dual_minus_pssm_pct_raw_ext_top1": {
+          "diff_pp": 22.52,
+          "ci95": [
+            17.21,
+            27.6
+          ]
+        }
+      }
+    }
+  }
+}

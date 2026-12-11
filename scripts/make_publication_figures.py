@@ -16,6 +16,8 @@ exp028 = json.loads((RES / "exp028_to_030_reconciliation_size_and_nulls.json").r
 exp032 = json.loads((RES / "exp032_bucket_a_autophospho.json").read_text())
 exp033 = json.loads((RES / "exp033_six_species_complete.json").read_text())
 exp034 = json.loads((RES / "exp034_v1_release_gate_qa.json").read_text())
+exp039 = json.loads((RES / "exp039_domain_stratification_and_tie_invariance.json").read_text())
+exp040 = json.loads((RES / "exp040_kinase_library_pssm_bucket_b.json").read_text())
 
 
 def esc(s):
@@ -240,7 +242,130 @@ def build_figure2():
     return out
 
 
+def build_figure3():
+    W, H = 1360, 580
+    bb_in = exp039["part_a2_bucket_b_by_domain"]["high_plus_vh"]["inside_catalytic_domain"]
+    bb_out = exp039["part_a2_bucket_b_by_domain"]["high_plus_vh"]["outside_catalytic_domain"]
+    cm = exp040["bucket_b_high_plus_vh"]["overall"]
+
+    def draw_errbar(parts, cx, lo_y, hi_y, cap=5.0):
+        parts.append(f'<line x1="{cx:.1f}" y1="{lo_y:.1f}" x2="{cx:.1f}" y2="{hi_y:.1f}" stroke="#111827" stroke-width="1.6"/>')
+        parts.append(f'<line x1="{cx-cap:.1f}" y1="{lo_y:.1f}" x2="{cx+cap:.1f}" y2="{lo_y:.1f}" stroke="#111827" stroke-width="1.6"/>')
+        parts.append(f'<line x1="{cx-cap:.1f}" y1="{hi_y:.1f}" x2="{cx+cap:.1f}" y2="{hi_y:.1f}" stroke="#111827" stroke-width="1.6"/>')
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+        '<style>text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111827; }</style>',
+        f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>',
+    ]
+
+    # ===== Panel A: Catalytic-Domain Stratification (EXP-039) =====
+    ax1_x0, ax1_x1, ax1_y0, ax1_y1 = 75, 650, 82, 462
+    def y1(pct):
+        return ax1_y1 - (pct / 100.0) * (ax1_y1 - ax1_y0)
+
+    parts.extend([
+        f'<text x="{ax1_x0}" y="40" font-size="15.5" font-weight="700">A. Catalytic-Domain Stratification on Bucket B (High/VH, n=362)</text>',
+        f'<text x="{ax1_x0}" y="60" font-size="11" fill="#4B5563">Protein-clustered 95% CIs (B=2,000); Inside: n=113 (80 prots) vs. Outside: n=249 (109 prots)</text>',
+        f'<line x1="{ax1_x0}" y1="{ax1_y0}" x2="{ax1_x0}" y2="{ax1_y1}" stroke="#1F2937" stroke-width="1.5"/>',
+        f'<line x1="{ax1_x0}" y1="{ax1_y1}" x2="{ax1_x1}" y2="{ax1_y1}" stroke="#1F2937" stroke-width="1.5"/>',
+        f'<text x="24" y="{(ax1_y0+ax1_y1)/2}" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 24 {(ax1_y0+ax1_y1)/2})">Top-1 Rate (%)</text>',
+    ])
+    for tick in [0, 20, 40, 60, 80, 100]:
+        yy = y1(tick)
+        if tick > 0:
+            parts.append(f'<line x1="{ax1_x0}" y1="{yy:.1f}" x2="{ax1_x1}" y2="{yy:.1f}" stroke="#E5E7EB" stroke-dasharray="3,3"/>')
+        parts.append(f'<text x="{ax1_x0-10}" y="{yy+4:.1f}" font-size="11" text-anchor="end">{tick}%</text>')
+
+    groups_a = [
+        ("Inside Catalytic Domain", f"n={bb_in['n_sites']} ({bb_in['n_prots']} prots)", bb_in),
+        ("Outside Catalytic Domain", f"n={bb_out['n_sites']} ({bb_out['n_prots']} prots)", bb_out),
+    ]
+    metrics_a = [
+        ("self_top1_pct", "self_top1_ci95", "Self-Top-1", "#B91C1C"),
+        ("raw_ext_top1_pct", "raw_ext_top1_ci95", "Raw Ext Top-1", "#64748B"),
+        ("dual_ext_top1_pct", "dual_ext_top1_ci95", "Dual-Track Ext", "#1D4ED8"),
+    ]
+    g_step_a = (ax1_x1 - ax1_x0) / 2.0
+    bw_a = 56
+    gap_a = 12
+    for gi, (gtitle, gsub, gd) in enumerate(groups_a):
+        gcx = ax1_x0 + g_step_a * (gi + 0.5)
+        start_x = gcx - (3 * bw_a + 2 * gap_a) / 2.0
+        for mi, (vk, ck, mname, col) in enumerate(metrics_a):
+            bx = start_x + mi * (bw_a + gap_a)
+            cx = bx + bw_a / 2.0
+            val = gd[vk]
+            ci_lo, ci_hi = gd[ck]
+            top_y = y1(val)
+            parts.append(f'<rect x="{bx:.1f}" y="{top_y:.1f}" width="{bw_a}" height="{ax1_y1-top_y:.1f}" fill="{col}" stroke="#1F2937" stroke-width="1"/>')
+            draw_errbar(parts, cx, y1(ci_hi), y1(ci_lo))
+            parts.append(f'<text x="{cx:.1f}" y="{y1(ci_hi)-8:.1f}" font-size="11" font-weight="700" text-anchor="middle">{val:.1f}%</text>')
+        parts.append(f'<text x="{gcx:.1f}" y="{ax1_y1+22}" font-size="12" font-weight="700" text-anchor="middle">{esc(gtitle)}</text>')
+        parts.append(f'<text x="{gcx:.1f}" y="{ax1_y1+38}" font-size="10.5" fill="#4B5563" text-anchor="middle">{esc(gsub)}</text>')
+
+    # Legend & Gain callout for Panel A
+    parts.append('<rect x="88" y="92" width="166" height="72" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1"/>')
+    for mi, (_, _, mname, col) in enumerate(metrics_a):
+        ly = 110 + mi * 20
+        parts.append(f'<rect x="98" y="{ly-9}" width="12" height="12" fill="{col}" stroke="#1F2937" stroke-width="0.7"/>')
+        parts.append(f'<text x="116" y="{ly+1}" font-size="10.5" font-weight="600">{esc(mname)}</text>')
+    parts.append('<rect x="370" y="92" width="268" height="48" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.1"/>')
+    parts.append(f'<text x="382" y="112" font-size="10.8" font-weight="700" fill="#1E3A8A">Dual-Track Gain: Inside +{bb_in["dual_minus_raw_pp"]:.2f} pp</text>')
+    parts.append(f'<text x="382" y="130" font-size="10.8" font-weight="700" fill="#1E3A8A">Outside +{bb_out["dual_minus_raw_pp"]:.2f} pp (stronger masking)</text>')
+
+    # ===== Panel B: Cross-Model Head-to-Head vs Kinase Library PSSM (EXP-040) =====
+    ax2_x0, ax2_x1, ax2_y0, ax2_y1 = 745, 1325, 82, 462
+    parts.extend([
+        f'<text x="{ax2_x0}" y="40" font-size="15.5" font-weight="700">B. AFK vs. Kinase Library PSSM (K_common=302, n=338)</text>',
+        f'<text x="{ax2_x0}" y="60" font-size="11" fill="#4B5563">Identical 302-kinase overlap on Bucket B High/VH (140 prots); Johnson et al. (Nature 2023)</text>',
+        f'<line x1="{ax2_x0}" y1="{ax2_y0}" x2="{ax2_x0}" y2="{ax2_y1}" stroke="#1F2937" stroke-width="1.5"/>',
+        f'<line x1="{ax2_x0}" y1="{ax2_y1}" x2="{ax2_x1}" y2="{ax2_y1}" stroke="#1F2937" stroke-width="1.5"/>',
+        f'<text x="698" y="{(ax2_y0+ax2_y1)/2}" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 698 {(ax2_y0+ax2_y1)/2})">Top-1 Rate (%)</text>',
+    ])
+    for tick in [0, 20, 40, 60, 80, 100]:
+        yy = y1(tick)
+        if tick > 0:
+            parts.append(f'<line x1="{ax2_x0}" y1="{yy:.1f}" x2="{ax2_x1}" y2="{yy:.1f}" stroke="#E5E7EB" stroke-dasharray="3,3"/>')
+        parts.append(f'<text x="{ax2_x0-10}" y="{yy+4:.1f}" font-size="11" text-anchor="end">{tick}%</text>')
+
+    models_b = [
+        ("AFK", "(Structure)", cm["afk_on_k_common"]),
+        ("PSSM Raw", "(log2 score)", cm["pssm_raw_log2_on_k_common"]),
+        ("PSSM %ile", "(Kinase Lib)", cm["pssm_percentile_on_k_common"]),
+    ]
+    g_step_b = (ax2_x1 - ax2_x0) / 3.0
+    bw_b = 44
+    gap_b = 8
+    for gi, (mtitle, msub, md) in enumerate(models_b):
+        gcx = ax2_x0 + g_step_b * (gi + 0.5)
+        start_x = gcx - (3 * bw_b + 2 * gap_b) / 2.0
+        for mi, (vk, ck, mname, col) in enumerate(metrics_a):
+            bx = start_x + mi * (bw_b + gap_b)
+            cx = bx + bw_b / 2.0
+            val = md[vk]
+            ci_lo, ci_hi = md[ck]
+            top_y = y1(val)
+            parts.append(f'<rect x="{bx:.1f}" y="{top_y:.1f}" width="{bw_b}" height="{ax2_y1-top_y:.1f}" fill="{col}" stroke="#1F2937" stroke-width="1"/>')
+            draw_errbar(parts, cx, y1(ci_hi), y1(ci_lo), cap=4.0)
+            parts.append(f'<text x="{cx:.1f}" y="{y1(ci_hi)-8:.1f}" font-size="10.5" font-weight="700" text-anchor="middle">{val:.1f}%</text>')
+        parts.append(f'<text x="{gcx:.1f}" y="{ax2_y1+22}" font-size="12" font-weight="700" text-anchor="middle">{esc(mtitle)}</text>')
+        parts.append(f'<text x="{gcx:.1f}" y="{ax2_y1+38}" font-size="10.5" fill="#4B5563" text-anchor="middle">{esc(msub)}</text>')
+
+    pd = cm["paired_differences"]
+    parts.append('<rect x="972" y="92" width="342" height="72" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>')
+    parts.append(f'<text x="984" y="113" font-size="11" font-weight="700" fill="#991B1B">AFK vs. PSSM %ile Self-Top-1: +{pd["afk_minus_pssm_pct_self_top1"]["diff_pp"]:.2f} pp</text>')
+    parts.append(f'<text x="984" y="131" font-size="10.3" fill="#7F1D1D">95% CI [{pd["afk_minus_pssm_pct_self_top1"]["ci95"][0]:+.2f}, {pd["afk_minus_pssm_pct_self_top1"]["ci95"][1]:+.2f}] (&gt;55x higher in AFK)</text>')
+    parts.append(f'<text x="984" y="151" font-size="10.8" font-weight="700" fill="#1E3A8A">AFK Dual-Track vs. PSSM %ile Ext: +{pd["afk_dual_minus_pssm_pct_raw_ext_top1"]["diff_pp"]:.2f} pp</text>')
+
+    parts.append("</svg>")
+    out = FIG / "Figure3_Domain_Stratification_and_CrossModel_PSSM.svg"
+    out.write_text("\n".join(parts))
+    return out
+
+
 if __name__ == "__main__":
     f1 = build_figure1()
     f2 = build_figure2()
-    print(f"GENERATED:\n  {f1}\n  {f2}")
+    f3 = build_figure3()
+    print(f"GENERATED:\n  {f1}\n  {f2}\n  {f3}")

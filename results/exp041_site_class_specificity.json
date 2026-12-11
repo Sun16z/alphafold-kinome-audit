@@ -1,0 +1,754 @@
+{
+  "experiment": "EXP-041",
+  "question": "Is the PDHK-family Top-10 enrichment specific to kinase activation segments, or generic to flexible / disordered loops?",
+  "focal_kinases": {
+    "Q15118": "PDK1/PDHK1",
+    "Q15119": "PDK2/PDHK2",
+    "Q15120": "PDK3/PDHK3",
+    "Q16654": "PDK4/PDHK4",
+    "O14874": "BCKDK",
+    "O15530": "PDPK1 (true AGC upstream)"
+  },
+  "provenance": {
+    "afk_human_csv": {
+      "bytes": 1587501608,
+      "sha256": "f7b338ef597e6fc941f8d48bb7584e94ca78eefe64c779556b62c9ceaa708d3f",
+      "ser_thr_rows_scanned": 211888
+    },
+    "afk_metadata_sha256": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
+    "uniprot_domains_and_seq_sha256": "a55252e76531e087837a2dd7147d442f4deadfa6ce0bd43bb6da8232b309d55d",
+    "numpy": "2.5.5",
+    "seed": 42,
+    "n_boot": 2000,
+    "top_k": 10,
+    "n_human_kinases": 372
+  },
+  "region_parser_audit": {
+    "kinases_in_tsv": 372,
+    "with_pk_domain": 355,
+    "act_resolved": 294,
+    "n_act_unresolved": 61,
+    "act_unresolved": [
+      "O95835",
+      "O60229",
+      "O00311",
+      "O14730",
+      "O14976",
+      "O94921",
+      "O43683",
+      "P10398",
+      "P31152",
+      "P0C1S8",
+      "P19784",
+      "P30291",
+      "P48729",
+      "P48730",
+      "P51617",
+      "Q00537",
+      "Q00535",
+      "Q00536",
+      "P78368",
+      "P49674",
+      "P78362",
+      "Q07002",
+      "P68400",
+      "Q16659",
+      "Q15208",
+      "Q14164",
+      "Q5TCY1",
+      "Q8IW41",
+      "Q504Y2",
+      "Q6IQ55",
+      "Q86UX6",
+      "Q8IWQ3",
+      "Q86Y07",
+      "Q6ZWH5",
+      "Q6SA08",
+      "Q86TW2",
+      "Q7Z695",
+      "Q3MIX3",
+      "Q96S44",
+      "Q8NEV1",
+      "Q96D53",
+      "Q8N752",
+      "Q8WU08",
+      "Q96Q40",
+      "Q99986",
+      "Q8TF76",
+      "Q96KB5",
+      "Q96SB4",
+      "Q8TDC3",
+      "Q8NI60",
+      "Q96GX5",
+      "Q9BVS4",
+      "Q9HCP0",
+      "Q9NRM7",
+      "Q9BRS2",
+      "Q9UHD2",
+      "Q9BXA7",
+      "Q9NY57",
+      "Q9Y6M4",
+      "Q9Y2H1",
+      "Q9UPE1"
+    ]
+  },
+  "site_class_sanity_check": [
+    {
+      "substrate": "O00141",
+      "site": "T256",
+      "assigned": "act_segment",
+      "expected": "act_segment",
+      "ok": true
+    },
+    {
+      "substrate": "P05771",
+      "site": "T500",
+      "assigned": "act_segment",
+      "expected": "act_segment",
+      "ok": true
+    },
+    {
+      "substrate": "P31749",
+      "site": "S124",
+      "assigned": "unannotated_region",
+      "expected": "unannotated_region",
+      "ok": true
+    },
+    {
+      "substrate": "P31749",
+      "site": "T308",
+      "assigned": "act_segment",
+      "expected": "act_segment",
+      "ok": true
+    },
+    {
+      "substrate": "P31749",
+      "site": "S473",
+      "assigned": "other_domain",
+      "expected": "other_domain",
+      "ok": true
+    }
+  ],
+  "background_top10_pct_all_ser_thr_sites": {
+    "Q15118": 1.424,
+    "Q15119": 0.15,
+    "Q15120": 0.46,
+    "Q16654": 0.559,
+    "O14874": 0.232,
+    "O15530": 1.716
+  },
+  "classes": {
+    "act_segment": {
+      "n_sites": 627,
+      "n_substrate_proteins": 219,
+      "pdhk_family_mean_top10_pct": 23.89,
+      "pdhk_family_mean_cluster_boot_ci95": [
+        20.86,
+        27.11
+      ],
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 40.83,
+          "cluster_boot_ci95": [
+            36.3,
+            45.33
+          ],
+          "fold_vs_background": 28.68
+        },
+        "Q15119": {
+          "top10_pct": 13.72,
+          "cluster_boot_ci95": [
+            10.8,
+            17.0
+          ],
+          "fold_vs_background": 91.39
+        },
+        "Q15120": {
+          "top10_pct": 23.44,
+          "cluster_boot_ci95": [
+            19.47,
+            27.51
+          ],
+          "fold_vs_background": 50.95
+        },
+        "Q16654": {
+          "top10_pct": 29.35,
+          "cluster_boot_ci95": [
+            25.16,
+            33.65
+          ],
+          "fold_vs_background": 52.52
+        },
+        "O14874": {
+          "top10_pct": 12.12,
+          "cluster_boot_ci95": [
+            9.52,
+            14.97
+          ],
+          "fold_vs_background": 52.2
+        },
+        "O15530": {
+          "top10_pct": 12.92,
+          "cluster_boot_ci95": [
+            9.47,
+            16.56
+          ],
+          "fold_vs_background": 7.53
+        }
+      }
+    },
+    "pk_domain_other": {
+      "n_sites": 824,
+      "n_substrate_proteins": 218,
+      "pdhk_family_mean_top10_pct": 6.89,
+      "pdhk_family_mean_cluster_boot_ci95": [
+        5.73,
+        8.12
+      ],
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 16.87,
+          "cluster_boot_ci95": [
+            14.13,
+            19.74
+          ],
+          "fold_vs_background": 11.85
+        },
+        "Q15119": {
+          "top10_pct": 2.31,
+          "cluster_boot_ci95": [
+            1.38,
+            3.29
+          ],
+          "fold_vs_background": 15.36
+        },
+        "Q15120": {
+          "top10_pct": 5.46,
+          "cluster_boot_ci95": [
+            3.98,
+            6.92
+          ],
+          "fold_vs_background": 11.87
+        },
+        "Q16654": {
+          "top10_pct": 8.25,
+          "cluster_boot_ci95": [
+            6.39,
+            10.37
+          ],
+          "fold_vs_background": 14.77
+        },
+        "O14874": {
+          "top10_pct": 1.58,
+          "cluster_boot_ci95": [
+            0.7,
+            2.63
+          ],
+          "fold_vs_background": 6.79
+        },
+        "O15530": {
+          "top10_pct": 5.83,
+          "cluster_boot_ci95": [
+            3.59,
+            8.39
+          ],
+          "fold_vs_background": 3.4
+        }
+      }
+    },
+    "pk_domain_act_unresolved": {
+      "n_sites": 305,
+      "n_substrate_proteins": 46,
+      "pdhk_family_mean_top10_pct": 8.2,
+      "pdhk_family_mean_cluster_boot_ci95": [
+        5.43,
+        12.57
+      ],
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 17.38,
+          "cluster_boot_ci95": [
+            11.76,
+            26.36
+          ],
+          "fold_vs_background": 12.2
+        },
+        "Q15119": {
+          "top10_pct": 4.26,
+          "cluster_boot_ci95": [
+            1.62,
+            8.44
+          ],
+          "fold_vs_background": 28.4
+        },
+        "Q15120": {
+          "top10_pct": 7.21,
+          "cluster_boot_ci95": [
+            4.2,
+            11.52
+          ],
+          "fold_vs_background": 15.68
+        },
+        "Q16654": {
+          "top10_pct": 9.84,
+          "cluster_boot_ci95": [
+            6.21,
+            14.56
+          ],
+          "fold_vs_background": 17.6
+        },
+        "O14874": {
+          "top10_pct": 2.3,
+          "cluster_boot_ci95": [
+            0.78,
+            4.47
+          ],
+          "fold_vs_background": 9.88
+        },
+        "O15530": {
+          "top10_pct": 1.97,
+          "cluster_boot_ci95": [
+            0.4,
+            3.64
+          ],
+          "fold_vs_background": 1.15
+        }
+      }
+    },
+    "other_domain": {
+      "n_sites": 770,
+      "n_substrate_proteins": 119,
+      "pdhk_family_mean_top10_pct": 4.65,
+      "pdhk_family_mean_cluster_boot_ci95": [
+        3.29,
+        6.27
+      ],
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 10.26,
+          "cluster_boot_ci95": [
+            7.66,
+            13.24
+          ],
+          "fold_vs_background": 7.21
+        },
+        "Q15119": {
+          "top10_pct": 1.82,
+          "cluster_boot_ci95": [
+            0.8,
+            3.11
+          ],
+          "fold_vs_background": 12.11
+        },
+        "Q15120": {
+          "top10_pct": 4.68,
+          "cluster_boot_ci95": [
+            2.94,
+            6.83
+          ],
+          "fold_vs_background": 10.16
+        },
+        "Q16654": {
+          "top10_pct": 4.94,
+          "cluster_boot_ci95": [
+            3.37,
+            6.89
+          ],
+          "fold_vs_background": 8.83
+        },
+        "O14874": {
+          "top10_pct": 1.56,
+          "cluster_boot_ci95": [
+            0.31,
+            3.63
+          ],
+          "fold_vs_background": 6.71
+        },
+        "O15530": {
+          "top10_pct": 8.83,
+          "cluster_boot_ci95": [
+            5.49,
+            12.77
+          ],
+          "fold_vs_background": 5.15
+        }
+      }
+    },
+    "unannotated_region": {
+      "n_sites": 7503,
+      "n_substrate_proteins": 328,
+      "pdhk_family_mean_top10_pct": 0.71,
+      "pdhk_family_mean_cluster_boot_ci95": [
+        0.48,
+        0.99
+      ],
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 1.76,
+          "cluster_boot_ci95": [
+            1.27,
+            2.36
+          ],
+          "fold_vs_background": 1.24
+        },
+        "Q15119": {
+          "top10_pct": 0.31,
+          "cluster_boot_ci95": [
+            0.09,
+            0.59
+          ],
+          "fold_vs_background": 2.04
+        },
+        "Q15120": {
+          "top10_pct": 0.53,
+          "cluster_boot_ci95": [
+            0.28,
+            0.87
+          ],
+          "fold_vs_background": 1.16
+        },
+        "Q16654": {
+          "top10_pct": 0.71,
+          "cluster_boot_ci95": [
+            0.43,
+            1.04
+          ],
+          "fold_vs_background": 1.26
+        },
+        "O14874": {
+          "top10_pct": 0.24,
+          "cluster_boot_ci95": [
+            0.07,
+            0.49
+          ],
+          "fold_vs_background": 1.03
+        },
+        "O15530": {
+          "top10_pct": 1.75,
+          "cluster_boot_ci95": [
+            1.3,
+            2.32
+          ],
+          "fold_vs_background": 1.02
+        }
+      }
+    },
+    "nonkinase_substrate": {
+      "n_sites": 201859,
+      "n_substrate_proteins": 12587,
+      "pdhk_family_mean_top10_pct": 0.43,
+      "pdhk_family_mean_cluster_boot_ci95": [
+        0.41,
+        0.46
+      ],
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 1.17,
+          "cluster_boot_ci95": [
+            1.1,
+            1.24
+          ],
+          "fold_vs_background": 0.82
+        },
+        "Q15119": {
+          "top10_pct": 0.08,
+          "cluster_boot_ci95": [
+            0.06,
+            0.1
+          ],
+          "fold_vs_background": 0.54
+        },
+        "Q15120": {
+          "top10_pct": 0.34,
+          "cluster_boot_ci95": [
+            0.3,
+            0.38
+          ],
+          "fold_vs_background": 0.74
+        },
+        "Q16654": {
+          "top10_pct": 0.4,
+          "cluster_boot_ci95": [
+            0.36,
+            0.45
+          ],
+          "fold_vs_background": 0.72
+        },
+        "O14874": {
+          "top10_pct": 0.18,
+          "cluster_boot_ci95": [
+            0.15,
+            0.22
+          ],
+          "fold_vs_background": 0.78
+        },
+        "O15530": {
+          "top10_pct": 1.64,
+          "cluster_boot_ci95": [
+            1.55,
+            1.73
+          ],
+          "fold_vs_background": 0.95
+        }
+      }
+    }
+  },
+  "contrasts_vs_act_segment": {
+    "act_segment_minus_pk_domain_other": {
+      "pdhk_family_mean_diff_pp": 17.0,
+      "cluster_boot_ci95": [
+        13.72,
+        20.46
+      ],
+      "per_kinase_diff_pp": {
+        "Q15118": {
+          "diff_pp": 23.96,
+          "cluster_boot_ci95": [
+            18.76,
+            29.23
+          ]
+        },
+        "Q15119": {
+          "diff_pp": 11.41,
+          "cluster_boot_ci95": [
+            8.31,
+            14.92
+          ]
+        },
+        "Q15120": {
+          "diff_pp": 17.98,
+          "cluster_boot_ci95": [
+            13.68,
+            22.45
+          ]
+        },
+        "Q16654": {
+          "diff_pp": 21.09,
+          "cluster_boot_ci95": [
+            16.46,
+            26.02
+          ]
+        },
+        "O14874": {
+          "diff_pp": 10.54,
+          "cluster_boot_ci95": [
+            7.71,
+            13.44
+          ]
+        },
+        "O15530": {
+          "diff_pp": 7.09,
+          "cluster_boot_ci95": [
+            2.97,
+            11.35
+          ]
+        }
+      }
+    },
+    "act_segment_minus_pk_domain_act_unresolved": {
+      "pdhk_family_mean_diff_pp": 15.69,
+      "cluster_boot_ci95": [
+        10.31,
+        20.04
+      ],
+      "per_kinase_diff_pp": {
+        "Q15118": {
+          "diff_pp": 23.45,
+          "cluster_boot_ci95": [
+            13.31,
+            30.88
+          ]
+        },
+        "Q15119": {
+          "diff_pp": 9.45,
+          "cluster_boot_ci95": [
+            4.43,
+            13.91
+          ]
+        },
+        "Q15120": {
+          "diff_pp": 16.23,
+          "cluster_boot_ci95": [
+            10.24,
+            21.57
+          ]
+        },
+        "Q16654": {
+          "diff_pp": 19.51,
+          "cluster_boot_ci95": [
+            13.44,
+            25.12
+          ]
+        },
+        "O14874": {
+          "diff_pp": 9.83,
+          "cluster_boot_ci95": [
+            6.46,
+            13.03
+          ]
+        },
+        "O15530": {
+          "diff_pp": 10.95,
+          "cluster_boot_ci95": [
+            7.18,
+            14.85
+          ]
+        }
+      }
+    },
+    "act_segment_minus_other_domain": {
+      "pdhk_family_mean_diff_pp": 19.24,
+      "cluster_boot_ci95": [
+        15.98,
+        22.71
+      ],
+      "per_kinase_diff_pp": {
+        "Q15118": {
+          "diff_pp": 30.57,
+          "cluster_boot_ci95": [
+            25.14,
+            35.71
+          ]
+        },
+        "Q15119": {
+          "diff_pp": 11.9,
+          "cluster_boot_ci95": [
+            8.66,
+            15.44
+          ]
+        },
+        "Q15120": {
+          "diff_pp": 18.77,
+          "cluster_boot_ci95": [
+            14.28,
+            23.25
+          ]
+        },
+        "Q16654": {
+          "diff_pp": 24.41,
+          "cluster_boot_ci95": [
+            19.95,
+            29.05
+          ]
+        },
+        "O14874": {
+          "diff_pp": 10.56,
+          "cluster_boot_ci95": [
+            7.4,
+            13.67
+          ]
+        },
+        "O15530": {
+          "diff_pp": 4.09,
+          "cluster_boot_ci95": [
+            -1.02,
+            8.92
+          ]
+        }
+      }
+    },
+    "act_segment_minus_unannotated_region": {
+      "pdhk_family_mean_diff_pp": 23.18,
+      "cluster_boot_ci95": [
+        20.22,
+        26.37
+      ],
+      "per_kinase_diff_pp": {
+        "Q15118": {
+          "diff_pp": 39.07,
+          "cluster_boot_ci95": [
+            34.55,
+            43.59
+          ]
+        },
+        "Q15119": {
+          "diff_pp": 13.41,
+          "cluster_boot_ci95": [
+            10.4,
+            16.79
+          ]
+        },
+        "Q15120": {
+          "diff_pp": 22.91,
+          "cluster_boot_ci95": [
+            18.78,
+            26.99
+          ]
+        },
+        "Q16654": {
+          "diff_pp": 28.64,
+          "cluster_boot_ci95": [
+            24.45,
+            32.97
+          ]
+        },
+        "O14874": {
+          "diff_pp": 11.88,
+          "cluster_boot_ci95": [
+            9.27,
+            14.69
+          ]
+        },
+        "O15530": {
+          "diff_pp": 11.17,
+          "cluster_boot_ci95": [
+            7.71,
+            14.82
+          ]
+        }
+      }
+    },
+    "act_segment_minus_nonkinase_substrate": {
+      "pdhk_family_mean_diff_pp": 23.46,
+      "cluster_boot_ci95": [
+        20.42,
+        26.68
+      ],
+      "per_kinase_diff_pp": {
+        "Q15118": {
+          "diff_pp": 39.66,
+          "cluster_boot_ci95": [
+            35.15,
+            44.14
+          ]
+        },
+        "Q15119": {
+          "diff_pp": 13.64,
+          "cluster_boot_ci95": [
+            10.72,
+            16.93
+          ]
+        },
+        "Q15120": {
+          "diff_pp": 23.11,
+          "cluster_boot_ci95": [
+            19.12,
+            27.14
+          ]
+        },
+        "Q16654": {
+          "diff_pp": 28.94,
+          "cluster_boot_ci95": [
+            24.75,
+            33.26
+          ]
+        },
+        "O14874": {
+          "diff_pp": 11.94,
+          "cluster_boot_ci95": [
+            9.33,
+            14.8
+          ]
+        },
+        "O15530": {
+          "diff_pp": 11.28,
+          "cluster_boot_ci95": [
+            7.88,
+            14.91
+          ]
+        }
+      }
+    }
+  },
+  "elapsed_sec": 32.29
+}

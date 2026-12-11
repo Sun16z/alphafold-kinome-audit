@@ -1,0 +1,712 @@
+{
+  "experiment": "EXP-039: Kinase Catalytic-Domain Stratification & Exact Worst-Case Tie-Breaking Invariance",
+  "elapsed_sec": 25.38,
+  "provenance": {
+    "seed": 42,
+    "n_boot": 2000,
+    "catalytic_domain_notes": [
+      "Alpha-type protein kinase",
+      "Histidine kinase",
+      "PI3K/PI4K catalytic",
+      "Protein kinase",
+      "Protein kinase 1",
+      "Protein kinase 2"
+    ],
+    "kinases_with_catalytic_domain_n": 371,
+    "kinases_without_catalytic_domain": [
+      "Q14296"
+    ],
+    "omnipath_forward_mito_pdk_excluded_rows": 48,
+    "omnipath_reverse_o15530_pdh_excluded_rows": 3,
+    "inputs_sha256": {
+      "afk_human_csv": "f7b338ef597e6fc941f8d48bb7584e94ca78eefe64c779556b62c9ceaa708d3f",
+      "afk_metadata_csv": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
+      "omnipath_human_enzsub_tsv": "46882375edc295a7ecceb8d689493e083bf6176bbcfc9a766da813f08ea98be0",
+      "uniprot_human_kinases_mod_res_tsv": "dc992f732f2f644d3c09d3cd3689bb2b3b72ab6496c51af6506b069ed8045db8",
+      "uniprot_human_kinases_domains_and_seq_tsv": "a55252e76531e087837a2dd7147d442f4deadfa6ce0bd43bb6da8232b309d55d"
+    }
+  },
+  "part_a1_all_human_kinase_sites_by_domain": {
+    "all_tiers": {
+      "inside_catalytic_domain": {
+        "self_top1": {
+          "n_sites": 1816,
+          "n_prots": 315,
+          "hits_n": 1619,
+          "rate_pct": 89.15,
+          "cluster_boot_ci95": [
+            86.43,
+            91.75
+          ]
+        },
+        "self_top10": {
+          "n_sites": 1816,
+          "n_prots": 315,
+          "hits_n": 1783,
+          "rate_pct": 98.18,
+          "cluster_boot_ci95": [
+            96.68,
+            99.48
+          ]
+        },
+        "mean_p_self": 0.4895,
+        "mean_margin_D": 0.1666
+      },
+      "outside_catalytic_domain": {
+        "self_top1": {
+          "n_sites": 8213,
+          "n_prots": 332,
+          "hits_n": 4337,
+          "rate_pct": 52.81,
+          "cluster_boot_ci95": [
+            48.11,
+            57.82
+          ]
+        },
+        "self_top10": {
+          "n_sites": 8213,
+          "n_prots": 332,
+          "hits_n": 5200,
+          "rate_pct": 63.31,
+          "cluster_boot_ci95": [
+            58.35,
+            68.65
+          ]
+        },
+        "mean_p_self": 0.3094,
+        "mean_margin_D": -0.0241
+      },
+      "inside_minus_outside_self_top1": {
+        "inside_pct": 89.15,
+        "outside_pct": 52.81,
+        "inside_minus_outside_pp": 36.35,
+        "cluster_boot_ci95": [
+          30.49,
+          41.96
+        ]
+      },
+      "inside_minus_outside_self_top10": {
+        "inside_pct": 98.18,
+        "outside_pct": 63.31,
+        "inside_minus_outside_pp": 34.87,
+        "cluster_boot_ci95": [
+          29.53,
+          40.06
+        ]
+      }
+    },
+    "high_plus_vh": {
+      "inside_catalytic_domain": {
+        "self_top1": {
+          "n_sites": 652,
+          "n_prots": 229,
+          "hits_n": 520,
+          "rate_pct": 79.75,
+          "cluster_boot_ci95": [
+            75.58,
+            83.95
+          ]
+        },
+        "self_top10": {
+          "n_sites": 652,
+          "n_prots": 229,
+          "hits_n": 644,
+          "rate_pct": 98.77,
+          "cluster_boot_ci95": [
+            97.5,
+            99.7
+          ]
+        },
+        "mean_p_self": 0.5039,
+        "mean_margin_D": 0.0748
+      },
+      "outside_catalytic_domain": {
+        "self_top1": {
+          "n_sites": 2742,
+          "n_prots": 292,
+          "hits_n": 1647,
+          "rate_pct": 60.07,
+          "cluster_boot_ci95": [
+            55.27,
+            65.25
+          ]
+        },
+        "self_top10": {
+          "n_sites": 2742,
+          "n_prots": 292,
+          "hits_n": 2097,
+          "rate_pct": 76.48,
+          "cluster_boot_ci95": [
+            71.66,
+            81.13
+          ]
+        },
+        "mean_p_self": 0.3937,
+        "mean_margin_D": -0.0383
+      },
+      "inside_minus_outside_self_top1": {
+        "inside_pct": 79.75,
+        "outside_pct": 60.07,
+        "inside_minus_outside_pp": 19.69,
+        "cluster_boot_ci95": [
+          13.38,
+          25.71
+        ]
+      },
+      "inside_minus_outside_self_top10": {
+        "inside_pct": 98.77,
+        "outside_pct": 76.48,
+        "inside_minus_outside_pp": 22.3,
+        "cluster_boot_ci95": [
+          17.45,
+          27.15
+        ]
+      }
+    }
+  },
+  "part_a2_bucket_b_by_domain": {
+    "high_plus_vh": {
+      "overall": {
+        "n_sites": 362,
+        "n_prots": 152,
+        "self_top1_pct": 64.09,
+        "self_top1_ci95": [
+          56.48,
+          70.91
+        ],
+        "self_top10_pct": 90.88,
+        "self_top10_ci95": [
+          85.98,
+          94.87
+        ],
+        "raw_ext_top1_pct": 19.06,
+        "raw_ext_top1_ci95": [
+          14.15,
+          24.71
+        ],
+        "dual_ext_top1_pct": 41.44,
+        "dual_ext_top1_ci95": [
+          35.29,
+          47.85
+        ],
+        "dual_minus_raw_pp": 22.38,
+        "dual_minus_raw_ci95": [
+          17.49,
+          27.51
+        ]
+      },
+      "inside_catalytic_domain": {
+        "n_sites": 113,
+        "n_prots": 80,
+        "self_top1_pct": 50.44,
+        "self_top1_ci95": [
+          39.62,
+          61.21
+        ],
+        "self_top10_pct": 99.12,
+        "self_top10_ci95": [
+          97.14,
+          100.0
+        ],
+        "raw_ext_top1_pct": 33.63,
+        "raw_ext_top1_ci95": [
+          24.58,
+          43.59
+        ],
+        "dual_ext_top1_pct": 54.87,
+        "dual_ext_top1_ci95": [
+          44.55,
+          65.96
+        ],
+        "dual_minus_raw_pp": 21.24,
+        "dual_minus_raw_ci95": [
+          12.61,
+          30.56
+        ]
+      },
+      "outside_catalytic_domain": {
+        "n_sites": 249,
+        "n_prots": 109,
+        "self_top1_pct": 70.28,
+        "self_top1_ci95": [
+          60.66,
+          78.78
+        ],
+        "self_top10_pct": 87.15,
+        "self_top10_ci95": [
+          79.92,
+          93.06
+        ],
+        "raw_ext_top1_pct": 12.45,
+        "raw_ext_top1_ci95": [
+          7.23,
+          19.05
+        ],
+        "dual_ext_top1_pct": 35.34,
+        "dual_ext_top1_ci95": [
+          27.8,
+          43.06
+        ],
+        "dual_minus_raw_pp": 22.89,
+        "dual_minus_raw_ci95": [
+          16.6,
+          28.76
+        ]
+      }
+    },
+    "all_tiers": {
+      "overall": {
+        "n_sites": 620,
+        "n_prots": 191,
+        "self_top1_pct": 69.03,
+        "self_top1_ci95": [
+          63.13,
+          74.57
+        ],
+        "self_top10_pct": 88.39,
+        "self_top10_ci95": [
+          83.93,
+          92.42
+        ],
+        "raw_ext_top1_pct": 14.52,
+        "raw_ext_top1_ci95": [
+          10.99,
+          18.31
+        ],
+        "dual_ext_top1_pct": 32.26,
+        "dual_ext_top1_ci95": [
+          27.8,
+          37.02
+        ],
+        "dual_minus_raw_pp": 17.74,
+        "dual_minus_raw_ci95": [
+          14.29,
+          21.32
+        ]
+      },
+      "inside_catalytic_domain": {
+        "n_sites": 192,
+        "n_prots": 130,
+        "self_top1_pct": 68.23,
+        "self_top1_ci95": [
+          60.78,
+          75.66
+        ],
+        "self_top10_pct": 98.96,
+        "self_top10_ci95": [
+          97.28,
+          100.0
+        ],
+        "raw_ext_top1_pct": 21.88,
+        "raw_ext_top1_ci95": [
+          15.96,
+          27.92
+        ],
+        "dual_ext_top1_pct": 41.15,
+        "dual_ext_top1_ci95": [
+          33.51,
+          49.22
+        ],
+        "dual_minus_raw_pp": 19.27,
+        "dual_minus_raw_ci95": [
+          12.64,
+          26.47
+        ]
+      },
+      "outside_catalytic_domain": {
+        "n_sites": 428,
+        "n_prots": 140,
+        "self_top1_pct": 69.39,
+        "self_top1_ci95": [
+          61.71,
+          76.19
+        ],
+        "self_top10_pct": 83.64,
+        "self_top10_ci95": [
+          76.81,
+          89.07
+        ],
+        "raw_ext_top1_pct": 11.21,
+        "raw_ext_top1_ci95": [
+          7.16,
+          15.9
+        ],
+        "dual_ext_top1_pct": 28.27,
+        "dual_ext_top1_ci95": [
+          23.07,
+          33.66
+        ],
+        "dual_minus_raw_pp": 17.06,
+        "dual_minus_raw_ci95": [
+          12.9,
+          21.48
+        ]
+      }
+    }
+  },
+  "part_a3_strict_eco269_4class_by_domain": {
+    "all_tiers": {
+      "inside_catalytic_domain": {
+        "classes": {
+          "A_only": {
+            "n_sites": 52,
+            "n_prots": 30,
+            "hits_n": 50,
+            "rate_pct": 96.15,
+            "cluster_boot_ci95": [
+              89.8,
+              100.0
+            ]
+          },
+          "AB_both": {
+            "n_sites": 27,
+            "n_prots": 25,
+            "hits_n": 23,
+            "rate_pct": 85.19,
+            "cluster_boot_ci95": [
+              70.37,
+              96.43
+            ]
+          },
+          "B_only": {
+            "n_sites": 165,
+            "n_prots": 109,
+            "hits_n": 108,
+            "rate_pct": 65.45,
+            "cluster_boot_ci95": [
+              57.05,
+              73.29
+            ]
+          },
+          "Unlabeled": {
+            "n_sites": 1572,
+            "n_prots": 312,
+            "hits_n": 1438,
+            "rate_pct": 91.48,
+            "cluster_boot_ci95": [
+              88.62,
+              94.04
+            ]
+          }
+        },
+        "auroc_A_only_vs_B_only_margin_D": {
+          "n_sites_A": 52,
+          "n_prots_A": 30,
+          "n_sites_B": 165,
+          "n_prots_B": 109,
+          "auroc": 0.6681,
+          "cluster_boot_ci95": [
+            0.5797,
+            0.7512
+          ]
+        },
+        "auroc_A_only_vs_B_only_p_self": {
+          "n_sites_A": 52,
+          "n_prots_A": 30,
+          "n_sites_B": 165,
+          "n_prots_B": 109,
+          "auroc": 0.5841,
+          "cluster_boot_ci95": [
+            0.464,
+            0.6947
+          ]
+        }
+      },
+      "outside_catalytic_domain": {
+        "classes": {
+          "A_only": {
+            "n_sites": 97,
+            "n_prots": 23,
+            "hits_n": 74,
+            "rate_pct": 76.29,
+            "cluster_boot_ci95": [
+              59.09,
+              90.2
+            ]
+          },
+          "AB_both": {
+            "n_sites": 29,
+            "n_prots": 21,
+            "hits_n": 22,
+            "rate_pct": 75.86,
+            "cluster_boot_ci95": [
+              50.0,
+              100.0
+            ]
+          },
+          "B_only": {
+            "n_sites": 399,
+            "n_prots": 136,
+            "hits_n": 275,
+            "rate_pct": 68.92,
+            "cluster_boot_ci95": [
+              61.41,
+              76.12
+            ]
+          },
+          "Unlabeled": {
+            "n_sites": 7688,
+            "n_prots": 329,
+            "hits_n": 3966,
+            "rate_pct": 51.59,
+            "cluster_boot_ci95": [
+              46.97,
+              56.56
+            ]
+          }
+        },
+        "auroc_A_only_vs_B_only_margin_D": {
+          "n_sites_A": 97,
+          "n_prots_A": 23,
+          "n_sites_B": 399,
+          "n_prots_B": 136,
+          "auroc": 0.6216,
+          "cluster_boot_ci95": [
+            0.5045,
+            0.7403
+          ]
+        },
+        "auroc_A_only_vs_B_only_p_self": {
+          "n_sites_A": 97,
+          "n_prots_A": 23,
+          "n_sites_B": 399,
+          "n_prots_B": 136,
+          "auroc": 0.6143,
+          "cluster_boot_ci95": [
+            0.4162,
+            0.7254
+          ]
+        }
+      }
+    },
+    "high_plus_vh": {
+      "inside_catalytic_domain": {
+        "classes": {
+          "A_only": {
+            "n_sites": 24,
+            "n_prots": 16,
+            "hits_n": 23,
+            "rate_pct": 95.83,
+            "cluster_boot_ci95": [
+              88.0,
+              100.0
+            ]
+          },
+          "AB_both": {
+            "n_sites": 14,
+            "n_prots": 12,
+            "hits_n": 10,
+            "rate_pct": 71.43,
+            "cluster_boot_ci95": [
+              42.86,
+              93.33
+            ]
+          },
+          "B_only": {
+            "n_sites": 99,
+            "n_prots": 69,
+            "hits_n": 47,
+            "rate_pct": 47.47,
+            "cluster_boot_ci95": [
+              36.7,
+              57.94
+            ]
+          },
+          "Unlabeled": {
+            "n_sites": 515,
+            "n_prots": 204,
+            "hits_n": 440,
+            "rate_pct": 85.44,
+            "cluster_boot_ci95": [
+              81.29,
+              89.34
+            ]
+          }
+        },
+        "auroc_A_only_vs_B_only_margin_D": {
+          "n_sites_A": 24,
+          "n_prots_A": 16,
+          "n_sites_B": 99,
+          "n_prots_B": 69,
+          "auroc": 0.7837,
+          "cluster_boot_ci95": [
+            0.7023,
+            0.8638
+          ]
+        },
+        "auroc_A_only_vs_B_only_p_self": {
+          "n_sites_A": 24,
+          "n_prots_A": 16,
+          "n_sites_B": 99,
+          "n_prots_B": 69,
+          "auroc": 0.5791,
+          "cluster_boot_ci95": [
+            0.4374,
+            0.7248
+          ]
+        }
+      },
+      "outside_catalytic_domain": {
+        "classes": {
+          "A_only": {
+            "n_sites": 32,
+            "n_prots": 12,
+            "hits_n": 24,
+            "rate_pct": 75.0,
+            "cluster_boot_ci95": [
+              42.86,
+              94.74
+            ]
+          },
+          "AB_both": {
+            "n_sites": 15,
+            "n_prots": 14,
+            "hits_n": 12,
+            "rate_pct": 80.0,
+            "cluster_boot_ci95": [
+              57.14,
+              100.0
+            ]
+          },
+          "B_only": {
+            "n_sites": 234,
+            "n_prots": 104,
+            "hits_n": 163,
+            "rate_pct": 69.66,
+            "cluster_boot_ci95": [
+              59.58,
+              78.42
+            ]
+          },
+          "Unlabeled": {
+            "n_sites": 2461,
+            "n_prots": 286,
+            "hits_n": 1448,
+            "rate_pct": 58.84,
+            "cluster_boot_ci95": [
+              54.05,
+              63.91
+            ]
+          }
+        },
+        "auroc_A_only_vs_B_only_margin_D": {
+          "n_sites_A": 32,
+          "n_prots_A": 12,
+          "n_sites_B": 234,
+          "n_prots_B": 104,
+          "auroc": 0.5509,
+          "cluster_boot_ci95": [
+            0.3152,
+            0.6982
+          ]
+        },
+        "auroc_A_only_vs_B_only_p_self": {
+          "n_sites_A": 32,
+          "n_prots_A": 12,
+          "n_sites_B": 234,
+          "n_prots_B": 104,
+          "auroc": 0.6577,
+          "cluster_boot_ci95": [
+            0.3831,
+            0.808
+          ]
+        }
+      }
+    }
+  },
+  "part_b_tie_breaking_invariance": {
+    "proteome_wide_211888_sites": {
+      "total_sites": 211888,
+      "sites_with_exact_top1_tie": 4,
+      "sites_with_exact_top1_tie_pct": 0.0019,
+      "sites_with_exact_top10_boundary_tie": 8,
+      "sites_with_exact_top10_boundary_tie_pct": 0.0038,
+      "sites_with_any_tie_within_top10": 77,
+      "sites_with_any_tie_within_top10_pct": 0.0363
+    },
+    "omnipath_bidirectional_cleaned_benchmark": {
+      "n_sites": 6131,
+      "n_pairs": 12569,
+      "n_kinases_ge5": 193,
+      "pairs_with_rank_change_gt_vs_ge": 53,
+      "pairs_with_top10_flip_gt_vs_ge": 0,
+      "site_top10_gt_pct": 75.893,
+      "site_top10_ge_pct": 75.893,
+      "site_top10_delta_pp": 0.0,
+      "pair_top10_gt_pct": 58.0874,
+      "pair_top10_ge_pct": 58.0874,
+      "pair_top10_delta_pp": 0.0,
+      "macro_top10_gt_pct": 44.121,
+      "macro_top10_ge_pct": 44.121,
+      "macro_top10_delta_pp": 0.0
+    },
+    "bucket_b_high_plus_vh_tie_check": {
+      "strict_gt": {
+        "n_sites": 362,
+        "n_prots": 152,
+        "self_top1_pct": 64.09,
+        "self_top1_ci95": [
+          56.48,
+          70.91
+        ],
+        "self_top10_pct": 90.88,
+        "self_top10_ci95": [
+          85.98,
+          94.87
+        ],
+        "raw_ext_top1_pct": 19.06,
+        "raw_ext_top1_ci95": [
+          14.15,
+          24.71
+        ],
+        "dual_ext_top1_pct": 41.44,
+        "dual_ext_top1_ci95": [
+          35.29,
+          47.85
+        ],
+        "dual_minus_raw_pp": 22.38,
+        "dual_minus_raw_ci95": [
+          17.49,
+          27.51
+        ]
+      },
+      "conservative_ge_basu_eq1": {
+        "n_sites": 362,
+        "n_prots": 152,
+        "self_top1_pct": 64.09,
+        "self_top1_ci95": [
+          56.48,
+          70.91
+        ],
+        "self_top10_pct": 90.88,
+        "self_top10_ci95": [
+          85.98,
+          94.87
+        ],
+        "raw_ext_top1_pct": 19.06,
+        "raw_ext_top1_ci95": [
+          14.15,
+          24.71
+        ],
+        "dual_ext_top1_pct": 41.44,
+        "dual_ext_top1_ci95": [
+          35.29,
+          47.85
+        ],
+        "dual_minus_raw_pp": 22.38,
+        "dual_minus_raw_ci95": [
+          17.49,
+          27.51
+        ]
+      },
+      "delta_self_top1_pp": 0.0,
+      "delta_raw_ext_top1_pp": 0.0,
+      "delta_dual_ext_top1_pp": 0.0
+    },
+    "all_human_kinase_sites_self_rank_ties": {
+      "n_kinase_sites": 10029,
+      "self_rank_changed_n": 190,
+      "self_top1_flipped_n": 0
+    }
+  }
+}

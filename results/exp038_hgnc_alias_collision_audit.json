@@ -1,0 +1,1361 @@
+{
+  "experiment": "EXP-038",
+  "elapsed_sec": 2.82,
+  "provenance": {
+    "afk_metadata": {
+      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/alphafold_kinome/afk_predicted_kinase_metadata.csv",
+      "sha256": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
+      "n_human_kinases": 372
+    },
+    "hgnc_complete_set": {
+      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/external/hgnc_complete_set.txt",
+      "sha256": "806c55f9a3527fe220c9d99846677181534529f1231c76e97c015eaa51b96eed"
+    },
+    "uniprot_mod_res": {
+      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/external/uniprot_human_kinases_mod_res.tsv",
+      "sha256": "dc992f732f2f644d3c09d3cd3689bb2b3b72ab6496c51af6506b069ed8045db8"
+    },
+    "omnipath_tsv": {
+      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/external/omnipath_human_enzsub.tsv",
+      "sha256": "46882375edc295a7ecceb8d689493e083bf6176bbcfc9a766da813f08ea98be0"
+    }
+  },
+  "coverage": {
+    "n_afk_human_kinases": 372,
+    "n_mapped_to_hgnc": 372,
+    "unmapped_to_hgnc": [],
+    "n_afk_kinases_with_omnipath_st_rows": 297
+  },
+  "summary": {
+    "n_hgnc_intra_afk_colliding_symbols": 20,
+    "n_hgnc_intra_afk_approved_vs_alias_symbols": 8,
+    "n_combined_hgnc_uniprot_intra_afk_colliding_symbols": 25,
+    "n_combined_intra_afk_colliding_pairs": 23,
+    "n_pairs_with_approved_vs_alias": 10,
+    "n_pairs_with_both_in_omnipath": 18,
+    "n_pairs_with_shared_omnipath_sites": 15,
+    "n_cross_group_pairs_with_shared_omnipath_sites": 3,
+    "n_afk_vs_non_afk_protein_coding_collisions": 18
+  },
+  "hgnc_intra_afk_approved_vs_alias_detail": [
+    {
+      "colliding_symbol": "CSNK2A1",
+      "collision_type": "approved_vs_alias_or_prev",
+      "n_afk_kinases": 2,
+      "kinases": [
+        {
+          "accession": "P19784",
+          "hgnc_symbol": "CSNK2A2",
+          "afk_name": "CSNK2A2",
+          "afk_group": "CMGC",
+          "role": "hgnc_alias",
+          "omnipath_st_rows": 360,
+          "omnipath_unique_sites": 360,
+          "omnipath_unique_substrates": 203
+        },
+        {
+          "accession": "P68400",
+          "hgnc_symbol": "CSNK2A1",
+          "afk_name": "CSNK2A1",
+          "afk_group": "CMGC",
+          "role": "hgnc_approved",
+          "omnipath_st_rows": 529,
+          "omnipath_unique_sites": 529,
+          "omnipath_unique_substrates": 234
+        }
+      ]
+    },
+    {
+      "colliding_symbol": "MAK",
+      "collision_type": "approved_vs_alias_or_prev",
+      "n_afk_kinases": 2,
+      "kinases": [
+        {
+          "accession": "P20794",
+          "hgnc_symbol": "MAK",
+          "afk_name": "MAK",
+          "afk_group": "CMGC",
+          "role": "hgnc_approved",
+          "omnipath_st_rows": 0,
+          "omnipath_unique_sites": 0,
+          "omnipath_unique_substrates": 0
+        },
+        {
+          "accession": "Q96L96",
+          "hgnc_symbol": "ALPK3",
+          "afk_name": "ALPK3",
+          "afk_group": "Atypical",
+          "role": "hgnc_alias",
+          "omnipath_st_rows": 0,
+          "omnipath_unique_sites": 0,
+          "omnipath_unique_substrates": 0
+        }
+      ]
+    },
+    {
+      "colliding_symbol": "NEK8",
+      "collision_type": "approved_vs_alias_or_prev",
+      "n_afk_kinases": 2,
+      "kinases": [
+        {
+          "accession": "Q86SG6",
+          "hgnc_symbol": "NEK8",
+          "afk_name": "NEK8",
+          "afk_group": "Other",
+          "role": "hgnc_approved",
+          "omnipath_st_rows": 0,
+          "omnipath_unique_sites": 0,
+          "omnipath_unique_substrates": 0
+        },
+        {
+          "accession": "Q8TD19",
+          "hgnc_symbol": "NEK9",
+          "afk_name": "NEK9",
+          "afk_group": "Other",
+          "role": "hgnc_alias",
+          "omnipath_st_rows": 4,
+          "omnipath_unique_sites": 4,
+          "omnipath_unique_substrates": 4
+        }
+      ]
+    },
+    {
+      "colliding_symbol": "PAK1",
+      "collision_type": "approved_vs_alias_or_prev",
+      "n_afk_kinases": 2,
+      "kinases": [
+        {
+          "accession": "Q13153",
+          "hgnc_symbol": "PAK1",
+          "afk_name": "PAK1",
+          "afk_group": "STE",
+          "role": "hgnc_approved",
+          "omnipath_st_rows": 99,
+          "omnipath_unique_sites": 99,
+          "omnipath_unique_substrates": 61
+        },
+        {
+          "accession": "Q16512",
+          "hgnc_symbol": "PKN1",
+          "afk_name": "PKN1",
+          "afk_group": "AGC",
+          "role": "hgnc_alias",
+          "omnipath_st_rows": 36,
+          "omnipath_unique_sites": 36,
+          "omnipath_unique_substrates": 14
+        }
+      ]
+    },
+    {
+      "colliding_symbol": "PAK5",
+      "collision_type": "approved_vs_alias_or_prev",
+      "n_afk_kinases": 2,
+      "kinases": [
+        {
+          "accession": "Q9NQU5",
+          "hgnc_symbol": "PAK6",
+          "afk_name": "PAK6",
+          "afk_group": "STE",
+          "role": "hgnc_alias",
+          "omnipath_st_rows": 14,
+          "omnipath_unique_sites": 14,
+          "omnipath_unique_substrates": 9
+        },
+        {
+          "accession": "Q9P286",
+          "hgnc_symbol": "PAK5",
+          "afk_name": "PAK7",
+          "afk_group": "STE",
+          "role": "hgnc_approved",
+          "omnipath_st_rows": 7,
+          "omnipath_unique_sites": 7,
+          "omnipath_unique_substrates": 6
+        }
+      ]
+    },
+    {
+      "colliding_symbol": "PDK1",
+      "collision_type": "approved_vs_alias_or_prev",
+      "n_afk_kinases": 2,
+      "kinases": [
+        {
+          "accession": "O15530",
+          "hgnc_symbol": "PDPK1",
+          "afk_name": "PDPK1",
+          "afk_group": "AGC",
+          "role": "hgnc_alias",
+          "omnipath_st_rows": 70,
+          "omnipath_unique_sites": 70,
+          "omnipath_unique_substrates": 34
+        },
+        {
+          "accession": "Q15118",
+          "hgnc_symbol": "PDK1",
+          "afk_name": "PDK1",
+          "afk_group": "Atypical",
+          "role": "hgnc_approved",
+          "omnipath_st_rows": 47,
+          "omnipath_unique_sites": 47,
+          "omnipath_unique_substrates": 30
+        }
+      ]
+    },
+    {
+      "colliding_symbol": "SGK2",
+      "collision_type": "approved_vs_alias_or_prev",
+      "n_afk_kinases": 2,
+      "kinases": [
+        {
+          "accession": "Q96BR1",
+          "hgnc_symbol": "SGK3",
+          "afk_name": "SGK3",
+          "afk_group": "AGC",
+          "role": "hgnc_prev",
+          "omnipath_st_rows": 30,
+          "omnipath_unique_sites": 30,
+          "omnipath_unique_substrates": 15
+        },
+        {
+          "accession": "Q9HBY8",
+          "hgnc_symbol": "SGK2",
+          "afk_name": "SGK2",
+          "afk_group": "AGC",
+          "role": "hgnc_approved",
+          "omnipath_st_rows": 21,
+          "omnipath_unique_sites": 21,
+          "omnipath_unique_substrates": 9
+        }
+      ]
+    },
+    {
+      "colliding_symbol": "STK3",
+      "collision_type": "approved_vs_alias_or_prev",
+      "n_afk_kinases": 2,
+      "kinases": [
+        {
+          "accession": "Q13188",
+          "hgnc_symbol": "STK3",
+          "afk_name": "STK3",
+          "afk_group": "STE",
+          "role": "hgnc_approved",
+          "omnipath_st_rows": 24,
+          "omnipath_unique_sites": 24,
+          "omnipath_unique_substrates": 11
+        },
+        {
+          "accession": "Q9Y6E0",
+          "hgnc_symbol": "STK24",
+          "afk_name": "STK24",
+          "afk_group": "STE",
+          "role": "hgnc_alias",
+          "omnipath_st_rows": 5,
+          "omnipath_unique_sites": 5,
+          "omnipath_unique_substrates": 4
+        }
+      ]
+    }
+  ],
+  "all_intra_afk_pair_audits": [
+    {
+      "pair": [
+        "O15530",
+        "Q15118"
+      ],
+      "symbols": [
+        "PDPK1",
+        "PDK1"
+      ],
+      "groups": [
+        "AGC",
+        "Atypical"
+      ],
+      "cross_kinase_group": true,
+      "has_approved_vs_alias_collision": true,
+      "colliding_symbols": [
+        "PDK1"
+      ],
+      "omnipath_sites_a1": 70,
+      "omnipath_sites_a2": 47,
+      "omnipath_shared_sites_n": 32,
+      "omnipath_shared_substrates_n": 23,
+      "shared_site_sources_a1": {
+        "KEA": 28,
+        "ProtMapper": 25,
+        "phosphoELM": 23,
+        "SIGNOR": 21,
+        "SIGNOR_ProtMapper": 21,
+        "PhosphoSite": 20
+      },
+      "shared_site_sources_a2": {
+        "KEA": 31,
+        "MIMP": 21,
+        "PhosphoSite_MIMP": 20,
+        "HPRD_MIMP": 20,
+        "phosphoELM_MIMP": 20,
+        "ProtMapper": 11
+      },
+      "sample_shared_sites": [
+        "O00141:S422",
+        "O00141:T256",
+        "P05106:T777",
+        "P05106:T779",
+        "P08559:S232",
+        "P08559:S293",
+        "P08559:S300",
+        "P17612:T198",
+        "P23443:S427",
+        "P23443:T252"
+      ]
+    },
+    {
+      "pair": [
+        "Q13153",
+        "Q16512"
+      ],
+      "symbols": [
+        "PAK1",
+        "PKN1"
+      ],
+      "groups": [
+        "STE",
+        "AGC"
+      ],
+      "cross_kinase_group": true,
+      "has_approved_vs_alias_collision": true,
+      "colliding_symbols": [
+        "PAK1"
+      ],
+      "omnipath_sites_a1": 99,
+      "omnipath_sites_a2": 36,
+      "omnipath_shared_sites_n": 13,
+      "omnipath_shared_substrates_n": 9,
+      "shared_site_sources_a1": {
+        "ProtMapper": 11,
+        "KEA": 8,
+        "PhosphoSite_ProtMapper": 7,
+        "PhosphoSite_MIMP": 7,
+        "SIGNOR": 7,
+        "phosphoELM_MIMP": 7
+      },
+      "shared_site_sources_a2": {
+        "ProtMapper": 13,
+        "SIGNOR": 8,
+        "SIGNOR_ProtMapper": 8,
+        "NCI-PID_ProtMapper": 4,
+        "Reactome_ProtMapper": 1,
+        "KEA": 1
+      },
+      "sample_shared_sites": [
+        "O95863:S246",
+        "P04049:S338",
+        "P04049:S339",
+        "P18669:S118",
+        "P18669:S23",
+        "P36871:T467",
+        "P46734:S218",
+        "P46734:T222",
+        "P52564:S207",
+        "P52564:T211"
+      ]
+    },
+    {
+      "pair": [
+        "Q96RG2",
+        "Q9UEW8"
+      ],
+      "symbols": [
+        "PASK",
+        "STK39"
+      ],
+      "groups": [
+        "CAMK",
+        "STE"
+      ],
+      "cross_kinase_group": true,
+      "has_approved_vs_alias_collision": true,
+      "colliding_symbols": [
+        "PASK"
+      ],
+      "omnipath_sites_a1": 3,
+      "omnipath_sites_a2": 14,
+      "omnipath_shared_sites_n": 0,
+      "omnipath_shared_substrates_n": 0,
+      "shared_site_sources_a1": {},
+      "shared_site_sources_a2": {},
+      "sample_shared_sites": []
+    },
+    {
+      "pair": [
+        "P20794",
+        "Q96L96"
+      ],
+      "symbols": [
+        "MAK",
+        "ALPK3"
+      ],
+      "groups": [
+        "CMGC",
+        "Atypical"
+      ],
+      "cross_kinase_group": true,
+      "has_approved_vs_alias_collision": true,
+      "colliding_symbols": [
+        "MAK"
+      ],
+      "omnipath_sites_a1": 0,
+      "omnipath_sites_a2": 0,
+      "omnipath_shared_sites_n": 0,
+      "omnipath_shared_substrates_n": 0,
+      "shared_site_sources_a1": {},
+      "shared_site_sources_a2": {},
+      "sample_shared_sites": []
+    },
+    {
+      "pair": [
+        "P19784",
+        "P68400"
+      ],
+      "symbols": [
+        "CSNK2A2",
+        "CSNK2A1"
+      ],
+      "groups": [
+        "CMGC",
+        "CMGC"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": true,
+      "colliding_symbols": [
+        "CSNK2A1"
+      ],
+      "omnipath_sites_a1": 360,
+      "omnipath_sites_a2": 529,
+      "omnipath_shared_sites_n": 243,
+      "omnipath_shared_substrates_n": 120,
+      "shared_site_sources_a1": {
+        "KEA": 232,
+        "MIMP": 182,
+        "phosphoELM_MIMP": 170,
+        "HPRD_MIMP": 165,
+        "PhosphoSite_MIMP": 138,
+        "ProtMapper": 90
+      },
+      "shared_site_sources_a2": {
+        "KEA": 226,
+        "MIMP": 191,
+        "phosphoELM_MIMP": 179,
+        "ProtMapper": 177,
+        "HPRD_MIMP": 173,
+        "SIGNOR_ProtMapper": 158
+      },
+      "sample_shared_sites": [
+        "O14958:S385",
+        "O43896:S1092",
+        "O75376:S2436",
+        "O75379:S30",
+        "P00736:S206",
+        "P01375:S2",
+        "P03372:S167",
+        "P03372:S282",
+        "P04004:T69",
+        "P04004:T76"
+      ]
+    },
+    {
+      "pair": [
+        "P17252",
+        "P17612"
+      ],
+      "symbols": [
+        "PRKCA",
+        "PRKACA"
+      ],
+      "groups": [
+        "AGC",
+        "AGC"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": true,
+      "colliding_symbols": [
+        "PRKACA"
+      ],
+      "omnipath_sites_a1": 692,
+      "omnipath_sites_a2": 545,
+      "omnipath_shared_sites_n": 94,
+      "omnipath_shared_substrates_n": 82,
+      "shared_site_sources_a1": {
+        "KEA": 73,
+        "ProtMapper": 61,
+        "MIMP": 51,
+        "SIGNOR": 48,
+        "SIGNOR_ProtMapper": 47,
+        "PhosphoSite_MIMP": 46
+      },
+      "shared_site_sources_a2": {
+        "KEA": 73,
+        "ProtMapper": 65,
+        "MIMP": 60,
+        "SIGNOR_ProtMapper": 57,
+        "SIGNOR": 56,
+        "PhosphoSite_MIMP": 55
+      },
+      "sample_shared_sites": [
+        "O00168:S83",
+        "O60716:S879",
+        "O95644:S245",
+        "O95644:S269",
+        "O95644:S294",
+        "O96004:S109",
+        "O96004:S98",
+        "O96004:T107",
+        "P01100:S362",
+        "P02686:S122"
+      ]
+    },
+    {
+      "pair": [
+        "Q96BR1",
+        "Q9HBY8"
+      ],
+      "symbols": [
+        "SGK3",
+        "SGK2"
+      ],
+      "groups": [
+        "AGC",
+        "AGC"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": true,
+      "colliding_symbols": [
+        "SGK2"
+      ],
+      "omnipath_sites_a1": 30,
+      "omnipath_sites_a2": 21,
+      "omnipath_shared_sites_n": 21,
+      "omnipath_shared_substrates_n": 9,
+      "shared_site_sources_a1": {
+        "KEA": 21,
+        "MIMP": 16,
+        "PhosphoSite_MIMP": 16,
+        "HPRD_MIMP": 16,
+        "phosphoELM_MIMP": 16,
+        "HPRD": 1
+      },
+      "shared_site_sources_a2": {
+        "KEA": 21,
+        "MIMP": 16,
+        "PhosphoSite_MIMP": 16,
+        "HPRD_MIMP": 16,
+        "phosphoELM_MIMP": 16,
+        "SIGNOR": 2
+      },
+      "sample_shared_sites": [
+        "O43524:S253",
+        "O43524:S315",
+        "O43524:T32",
+        "P15056:S365",
+        "P16220:S133",
+        "P48048:S25",
+        "P48048:S42",
+        "P48048:S44",
+        "P49841:S21",
+        "Q12778:S256"
+      ]
+    },
+    {
+      "pair": [
+        "Q9NQU5",
+        "Q9P286"
+      ],
+      "symbols": [
+        "PAK6",
+        "PAK5"
+      ],
+      "groups": [
+        "STE",
+        "STE"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": true,
+      "colliding_symbols": [
+        "PAK5"
+      ],
+      "omnipath_sites_a1": 14,
+      "omnipath_sites_a2": 7,
+      "omnipath_shared_sites_n": 6,
+      "omnipath_shared_substrates_n": 5,
+      "shared_site_sources_a1": {
+        "ProtMapper": 6,
+        "REACH_ProtMapper": 5,
+        "Sparser_ProtMapper": 3,
+        "SIGNOR": 1,
+        "MIMP": 1,
+        "PhosphoSite_MIMP": 1
+      },
+      "shared_site_sources_a2": {
+        "ProtMapper": 5,
+        "Sparser_ProtMapper": 3,
+        "RLIMS-P_ProtMapper": 3,
+        "SIGNOR": 2,
+        "PhosphoSite": 2,
+        "PhosphoSite_ProtMapper": 2
+      },
+      "sample_shared_sites": [
+        "O60716:S288",
+        "P04049:S338",
+        "P15976:S161",
+        "P15976:S187",
+        "Q92934:S75",
+        "Q9BY11:S346"
+      ]
+    },
+    {
+      "pair": [
+        "Q13188",
+        "Q9Y6E0"
+      ],
+      "symbols": [
+        "STK3",
+        "STK24"
+      ],
+      "groups": [
+        "STE",
+        "STE"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": true,
+      "colliding_symbols": [
+        "STK3"
+      ],
+      "omnipath_sites_a1": 24,
+      "omnipath_sites_a2": 5,
+      "omnipath_shared_sites_n": 1,
+      "omnipath_shared_substrates_n": 1,
+      "shared_site_sources_a1": {
+        "KEA": 1
+      },
+      "shared_site_sources_a2": {
+        "SIGNOR": 1,
+        "MIMP": 1,
+        "PhosphoSite_MIMP": 1,
+        "RLIMS-P_ProtMapper": 1,
+        "ProtMapper": 1,
+        "phosphoELM": 1
+      },
+      "sample_shared_sites": [
+        "Q9Y2H1:T442"
+      ]
+    },
+    {
+      "pair": [
+        "Q86SG6",
+        "Q8TD19"
+      ],
+      "symbols": [
+        "NEK8",
+        "NEK9"
+      ],
+      "groups": [
+        "Other",
+        "Other"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": true,
+      "colliding_symbols": [
+        "NEK8"
+      ],
+      "omnipath_sites_a1": 0,
+      "omnipath_sites_a2": 4,
+      "omnipath_shared_sites_n": 0,
+      "omnipath_shared_substrates_n": 0,
+      "shared_site_sources_a1": {},
+      "shared_site_sources_a2": {},
+      "sample_shared_sites": []
+    },
+    {
+      "pair": [
+        "O14965",
+        "Q16513"
+      ],
+      "symbols": [
+        "AURKA",
+        "PKN2"
+      ],
+      "groups": [
+        "Other",
+        "AGC"
+      ],
+      "cross_kinase_group": true,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "STK7"
+      ],
+      "omnipath_sites_a1": 90,
+      "omnipath_sites_a2": 2,
+      "omnipath_shared_sites_n": 1,
+      "omnipath_shared_substrates_n": 1,
+      "shared_site_sources_a1": {
+        "NCI-PID_ProtMapper": 1,
+        "ProtMapper": 1
+      },
+      "shared_site_sources_a2": {
+        "KEA": 1
+      },
+      "sample_shared_sites": [
+        "P31749:S473"
+      ]
+    },
+    {
+      "pair": [
+        "P50613",
+        "Q96GD4"
+      ],
+      "symbols": [
+        "CDK7",
+        "AURKB"
+      ],
+      "groups": [
+        "CMGC",
+        "Other"
+      ],
+      "cross_kinase_group": true,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "STK1"
+      ],
+      "omnipath_sites_a1": 67,
+      "omnipath_sites_a2": 103,
+      "omnipath_shared_sites_n": 0,
+      "omnipath_shared_substrates_n": 1,
+      "shared_site_sources_a1": {},
+      "shared_site_sources_a2": {},
+      "sample_shared_sites": []
+    },
+    {
+      "pair": [
+        "Q8WTQ7",
+        "Q9HBH9"
+      ],
+      "symbols": [
+        "GRK7",
+        "MKNK2"
+      ],
+      "groups": [
+        "AGC",
+        "CAMK"
+      ],
+      "cross_kinase_group": true,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "GPRK7"
+      ],
+      "omnipath_sites_a1": 0,
+      "omnipath_sites_a2": 8,
+      "omnipath_shared_sites_n": 0,
+      "omnipath_shared_substrates_n": 0,
+      "shared_site_sources_a1": {},
+      "shared_site_sources_a2": {},
+      "sample_shared_sites": []
+    },
+    {
+      "pair": [
+        "Q9NYL2",
+        "Q9UPZ9"
+      ],
+      "symbols": [
+        "MAP3K20",
+        "CILK1"
+      ],
+      "groups": [
+        "TKL",
+        "CMGC"
+      ],
+      "cross_kinase_group": true,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "MRK"
+      ],
+      "omnipath_sites_a1": 4,
+      "omnipath_sites_a2": 3,
+      "omnipath_shared_sites_n": 0,
+      "omnipath_shared_substrates_n": 0,
+      "shared_site_sources_a1": {},
+      "shared_site_sources_a2": {},
+      "sample_shared_sites": []
+    },
+    {
+      "pair": [
+        "P51957",
+        "Q9H2G2"
+      ],
+      "symbols": [
+        "NEK4",
+        "SLK"
+      ],
+      "groups": [
+        "Other",
+        "STE"
+      ],
+      "cross_kinase_group": true,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "STK2"
+      ],
+      "omnipath_sites_a1": 0,
+      "omnipath_sites_a2": 2,
+      "omnipath_shared_sites_n": 0,
+      "omnipath_shared_substrates_n": 0,
+      "shared_site_sources_a1": {},
+      "shared_site_sources_a2": {},
+      "sample_shared_sites": []
+    },
+    {
+      "pair": [
+        "Q13555",
+        "Q16566"
+      ],
+      "symbols": [
+        "CAMK2G",
+        "CAMK4"
+      ],
+      "groups": [
+        "CAMK",
+        "CAMK"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "CAMK"
+      ],
+      "omnipath_sites_a1": 56,
+      "omnipath_sites_a2": 22,
+      "omnipath_shared_sites_n": 7,
+      "omnipath_shared_substrates_n": 6,
+      "shared_site_sources_a1": {
+        "ProtMapper": 5,
+        "KEA": 3,
+        "SIGNOR": 3,
+        "SIGNOR_ProtMapper": 3,
+        "RLIMS-P_ProtMapper": 2,
+        "dbPTM": 1
+      },
+      "shared_site_sources_a2": {
+        "KEA": 7,
+        "ProtMapper": 4,
+        "SIGNOR_ProtMapper": 4,
+        "phosphoELM": 3,
+        "PhosphoSite_ProtMapper": 3,
+        "SIGNOR": 3
+      },
+      "sample_shared_sites": [
+        "P05783:S53",
+        "P16220:S133",
+        "P26678:T17",
+        "P29475:S852",
+        "P35270:S213",
+        "Q9UQL6:S259",
+        "Q9UQL6:S498"
+      ]
+    },
+    {
+      "pair": [
+        "O95819",
+        "Q99558"
+      ],
+      "symbols": [
+        "MAP4K4",
+        "MAP3K14"
+      ],
+      "groups": [
+        "STE",
+        "STE"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "NIK"
+      ],
+      "omnipath_sites_a1": 13,
+      "omnipath_sites_a2": 18,
+      "omnipath_shared_sites_n": 4,
+      "omnipath_shared_substrates_n": 3,
+      "shared_site_sources_a1": {
+        "ProtMapper": 4,
+        "Sparser_ProtMapper": 3,
+        "REACH_ProtMapper": 2
+      },
+      "shared_site_sources_a2": {
+        "ProtMapper": 4,
+        "SIGNOR": 3,
+        "MIMP": 3,
+        "PhosphoSite_MIMP": 3,
+        "HPRD_MIMP": 3,
+        "PhosphoSite": 3
+      },
+      "sample_shared_sites": [
+        "O15111:S176",
+        "O15111:S180",
+        "P40763:S727",
+        "Q00653:S866"
+      ]
+    },
+    {
+      "pair": [
+        "Q7L7X3",
+        "Q9UL54"
+      ],
+      "symbols": [
+        "TAOK1",
+        "TAOK2"
+      ],
+      "groups": [
+        "STE",
+        "STE"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "TAO1"
+      ],
+      "omnipath_sites_a1": 9,
+      "omnipath_sites_a2": 8,
+      "omnipath_shared_sites_n": 4,
+      "omnipath_shared_substrates_n": 2,
+      "shared_site_sources_a1": {
+        "NCI-PID_ProtMapper": 4,
+        "ProtMapper": 4,
+        "SIGNOR": 1,
+        "SIGNOR_ProtMapper": 1
+      },
+      "shared_site_sources_a2": {
+        "NCI-PID_ProtMapper": 4,
+        "ProtMapper": 4,
+        "SIGNOR": 2,
+        "SIGNOR_ProtMapper": 2
+      },
+      "sample_shared_sites": [
+        "P46734:S218",
+        "P46734:T222",
+        "P52564:S207",
+        "P52564:T211"
+      ]
+    },
+    {
+      "pair": [
+        "Q15746",
+        "Q32MK0"
+      ],
+      "symbols": [
+        "MYLK",
+        "MYLK3"
+      ],
+      "groups": [
+        "CAMK",
+        "CAMK"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "MLCK"
+      ],
+      "omnipath_sites_a1": 10,
+      "omnipath_sites_a2": 6,
+      "omnipath_shared_sites_n": 4,
+      "omnipath_shared_substrates_n": 4,
+      "shared_site_sources_a1": {
+        "ProtMapper": 4,
+        "dbPTM": 4,
+        "SIGNOR": 3,
+        "MIMP": 3,
+        "PhosphoSite_MIMP": 3,
+        "HPRD_MIMP": 3
+      },
+      "shared_site_sources_a2": {
+        "ProtMapper": 4,
+        "dbPTM": 4,
+        "SIGNOR": 3,
+        "MIMP": 3,
+        "PhosphoSite_MIMP": 3,
+        "HPRD_MIMP": 3
+      },
+      "sample_shared_sites": [
+        "O14950:S20",
+        "O14950:T19",
+        "P19105:T18",
+        "P24844:T19"
+      ]
+    },
+    {
+      "pair": [
+        "P36896",
+        "P36897"
+      ],
+      "symbols": [
+        "ACVR1B",
+        "TGFBR1"
+      ],
+      "groups": [
+        "TKL",
+        "TKL"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "ACVRLK4"
+      ],
+      "omnipath_sites_a1": 5,
+      "omnipath_sites_a2": 12,
+      "omnipath_shared_sites_n": 3,
+      "omnipath_shared_substrates_n": 1,
+      "shared_site_sources_a1": {
+        "MIMP": 3,
+        "PhosphoSite_MIMP": 3,
+        "HPRD_MIMP": 3,
+        "HPRD": 3,
+        "phosphoELM_MIMP": 3,
+        "KEA": 3
+      },
+      "shared_site_sources_a2": {
+        "MIMP": 3,
+        "PhosphoSite_MIMP": 3,
+        "HPRD_MIMP": 3,
+        "ProtMapper": 3,
+        "phosphoELM": 3,
+        "PhosphoSite": 3
+      },
+      "sample_shared_sites": [
+        "Q15796:S464",
+        "Q15796:S465",
+        "Q15796:S467"
+      ]
+    },
+    {
+      "pair": [
+        "P21127",
+        "Q9BWU1"
+      ],
+      "symbols": [
+        "CDK11B",
+        "CDK19"
+      ],
+      "groups": [
+        "CMGC",
+        "CMGC"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "CDK11"
+      ],
+      "omnipath_sites_a1": 4,
+      "omnipath_sites_a2": 3,
+      "omnipath_shared_sites_n": 3,
+      "omnipath_shared_substrates_n": 3,
+      "shared_site_sources_a1": {
+        "ProtMapper": 3,
+        "PhosphoSite": 2,
+        "RLIMS-P_ProtMapper": 2,
+        "SIGNOR": 1,
+        "MIMP": 1,
+        "PhosphoSite_MIMP": 1
+      },
+      "shared_site_sources_a2": {
+        "ProtMapper": 3,
+        "MIMP": 2,
+        "PhosphoSite_MIMP": 2,
+        "HPRD_MIMP": 2,
+        "PhosphoSite": 2,
+        "PhosphoSite_ProtMapper": 2
+      },
+      "sample_shared_sites": [
+        "O00303:S46",
+        "P10275:S310",
+        "Q13153:S174"
+      ]
+    },
+    {
+      "pair": [
+        "P21127",
+        "Q9UQ88"
+      ],
+      "symbols": [
+        "CDK11B",
+        "CDK11A"
+      ],
+      "groups": [
+        "CMGC",
+        "CMGC"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "CDK11-P110",
+        "CDK11-P46",
+        "CDK11-P58"
+      ],
+      "omnipath_sites_a1": 4,
+      "omnipath_sites_a2": 2,
+      "omnipath_shared_sites_n": 1,
+      "omnipath_shared_substrates_n": 1,
+      "shared_site_sources_a1": {
+        "SIGNOR": 1,
+        "MIMP": 1,
+        "PhosphoSite_MIMP": 1,
+        "HPRD_MIMP": 1,
+        "ProtMapper": 1,
+        "PhosphoSite": 1
+      },
+      "shared_site_sources_a2": {
+        "KEA": 1
+      },
+      "sample_shared_sites": [
+        "O00303:S46"
+      ]
+    },
+    {
+      "pair": [
+        "Q8NI60",
+        "Q96D53"
+      ],
+      "symbols": [
+        "COQ8A",
+        "COQ8B"
+      ],
+      "groups": [
+        "Atypical",
+        "Atypical"
+      ],
+      "cross_kinase_group": false,
+      "has_approved_vs_alias_collision": false,
+      "colliding_symbols": [
+        "COQ8"
+      ],
+      "omnipath_sites_a1": 0,
+      "omnipath_sites_a2": 0,
+      "omnipath_shared_sites_n": 0,
+      "omnipath_shared_substrates_n": 0,
+      "shared_site_sources_a1": {},
+      "shared_site_sources_a2": {},
+      "sample_shared_sites": []
+    }
+  ],
+  "afk_vs_non_afk_external_collisions_sample_top30": [
+    {
+      "afk_accession": "Q13535",
+      "afk_symbol": "ATR",
+      "afk_omnipath_sites": 139,
+      "colliding_symbol": "ATR",
+      "direction": "afk_approved_is_other_alias_or_prev",
+      "other_hgnc_symbol": "ANTXR1",
+      "other_role": "alias_symbol",
+      "other_uniprot_ids": [
+        "Q9H6X2"
+      ]
+    },
+    {
+      "afk_accession": "Q13535",
+      "afk_symbol": "ATR",
+      "afk_omnipath_sites": 139,
+      "colliding_symbol": "ATR",
+      "direction": "afk_approved_is_other_alias_or_prev",
+      "other_hgnc_symbol": "SERPINA2",
+      "other_role": "alias_symbol",
+      "other_uniprot_ids": [
+        "P20848"
+      ]
+    },
+    {
+      "afk_accession": "Q15139",
+      "afk_symbol": "PRKD1",
+      "afk_omnipath_sites": 79,
+      "colliding_symbol": "PKD1",
+      "direction": "afk_alias_or_prev_is_other_approved",
+      "other_hgnc_symbol": "PKD1",
+      "other_role": "approved",
+      "other_uniprot_ids": [
+        "P98161"
+      ]
+    },
+    {
+      "afk_accession": "O96017",
+      "afk_symbol": "CHEK2",
+      "afk_omnipath_sites": 68,
+      "colliding_symbol": "CDS1",
+      "direction": "afk_alias_or_prev_is_other_approved",
+      "other_hgnc_symbol": "CDS1",
+      "other_role": "approved",
+      "other_uniprot_ids": [
+        "Q92903"
+      ]
+    },
+    {
+      "afk_accession": "Q13043",
+      "afk_symbol": "STK4",
+      "afk_omnipath_sites": 46,
+      "colliding_symbol": "MST1",
+      "direction": "afk_alias_or_prev_is_other_approved",
+      "other_hgnc_symbol": "MST1",
+      "other_role": "approved",
+      "other_uniprot_ids": [
+        "P26927"
+      ]
+    },
+    {
+      "afk_accession": "P11309",
+      "afk_symbol": "PIM1",
+      "afk_omnipath_sites": 40,
+      "colliding_symbol": "PIM1",
+      "direction": "afk_approved_is_other_alias_or_prev",
+      "other_hgnc_symbol": "LONP1",
+      "other_role": "alias_symbol",
+      "other_uniprot_ids": [
+        "P36776"
+      ]
+    },
+    {
+      "afk_accession": "P04049",
+      "afk_symbol": "RAF1",
+      "afk_omnipath_sites": 20,
+      "colliding_symbol": "RAF1",
+      "direction": "afk_approved_is_other_alias_or_prev",
+      "other_hgnc_symbol": "RNASE3",
+      "other_role": "alias_symbol",
+      "other_uniprot_ids": [
+        "P12724"
+      ]
+    },
+    {
+      "afk_accession": "O75914",
+      "afk_symbol": "PAK3",
+      "afk_omnipath_sites": 12,
+      "colliding_symbol": "PAK3",
+      "direction": "afk_approved_is_other_alias_or_prev",
+      "other_hgnc_symbol": "ARHGEF7",
+      "other_role": "alias_symbol",
+      "other_uniprot_ids": [
+        "Q14155"
+      ]
+    },
+    {
+      "afk_accession": "Q9UBE8",
+      "afk_symbol": "NLK",
+      "afk_omnipath_sites": 11,
+      "colliding_symbol": "NLK",
+      "direction": "afk_approved_is_other_alias_or_prev",
+      "other_hgnc_symbol": "GPI",
+      "other_role": "alias_symbol",
+      "other_uniprot_ids": [
+        "P06744"
+      ]
+    },
+    {
+      "afk_accession": "O95747",
+      "afk_symbol": "OXSR1",
+      "afk_omnipath_sites": 8,
+      "colliding_symbol": "OSR1",
+      "direction": "afk_alias_or_prev_is_other_approved",
+      "other_hgnc_symbol": "OSR1",
+      "other_role": "approved",
+      "other_uniprot_ids": [
+        "Q8TAX0"
+      ]
+    },
+    {
+      "afk_accession": "Q9BZL6",
+      "afk_symbol": "PRKD2",
+      "afk_omnipath_sites": 5,
+      "colliding_symbol": "PKD2",
+      "direction": "afk_alias_or_prev_is_other_approved",
+      "other_hgnc_symbol": "PKD2",
+      "other_role": "approved",
+      "other_uniprot_ids": [
+        "Q13563"
+      ]
+    },
+    {
+      "afk_accession": "Q12851",
+      "afk_symbol": "MAP4K2",
+      "afk_omnipath_sites": 4,
+      "colliding_symbol": "GCK",
+      "direction": "afk_alias_or_prev_is_other_approved",
+      "other_hgnc_symbol": "GCK",
+      "other_role": "approved",
+      "other_uniprot_ids": [
+        "P35557"
+      ]
+    },
+    {
+      "afk_accession": "P00540",
+      "afk_symbol": "MOS",
+      "afk_omnipath_sites": 3,
+      "colliding_symbol": "MOS",
+      "direction": "afk_approved_is_other_alias_or_prev",
+      "other_hgnc_symbol": "MOCOS",
+      "other_role": "alias_symbol",
+      "other_uniprot_ids": [
+        "Q96EN8"
+      ]
+    },
+    {
+      "afk_accession": "Q99640",
+      "afk_symbol": "PKMYT1",
+      "afk_omnipath_sites": 3,
+      "colliding_symbol": "MYT1",
+      "direction": "afk_alias_or_prev_is_other_approved",
+      "other_hgnc_symbol": "MYT1",
+      "other_role": "approved",
+      "other_uniprot_ids": [
+        "Q01538"
+      ]
+    },
+    {
+      "afk_accession": "Q9Y4K4",
+      "afk_symbol": "MAP4K5",
+      "afk_omnipath_sites": 3,
+      "colliding_symbol": "GCKR",
+      "direction": "afk_alias_or_prev_is_other_approved",
+      "other_hgnc_symbol": "GCKR",
+      "other_role": "approved",
+      "other_uniprot_ids": [
+        "Q14397"
+      ]
+    },
+    {
+      "afk_accession": "Q96S44",
+      "afk_symbol": "TP53RK",
+      "afk_omnipath_sites": 2,
+      "colliding_symbol": "TPRKB",
+      "direction": "afk_alias_or_prev_is_other_approved",
+      "other_hgnc_symbol": "TPRKB",
+      "other_role": "approved",
+      "other_uniprot_ids": [
+        "Q9Y3C4"
+      ]
+    },
+    {
+      "afk_accession": "Q9H2G2",
+      "afk_symbol": "SLK",
+      "afk_omnipath_sites": 2,
+      "colliding_symbol": "SLK",
+      "direction": "afk_approved_is_other_alias_or_prev",
+      "other_hgnc_symbol": "FYN",
+      "other_role": "alias_symbol",
+      "other_uniprot_ids": [
+        "P06241"
+      ]
+    },
+    {
+      "afk_accession": "Q9Y2H9",
+      "afk_symbol": "MAST1",
+      "afk_omnipath_sites": 0,
+      "colliding_symbol": "MAST1",
+      "direction": "afk_approved_is_other_alias_or_prev",
+      "other_hgnc_symbol": "CLASP1",
+      "other_role": "alias_symbol",
+      "other_uniprot_ids": [
+        "Q7Z460"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2083 @@
+{
+  "experiment": "EXP-036",
+  "elapsed_sec": 35.8,
+  "hypothesis_tested": "H-036: AFK inherited OmniPath's PDK1 alias confusion from its supervised training labels (predicts no Q15118 displacement on alias-free PDPK1 sites).",
+  "provenance": {
+    "afk_human_csv": {
+      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv",
+      "bytes": 1587501608,
+      "sha256": "f7b338ef597e6fc941f8d48bb7584e94ca78eefe64c779556b62c9ceaa708d3f",
+      "rows_scanned": 211888
+    },
+    "afk_metadata": {
+      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/alphafold_kinome/afk_predicted_kinase_metadata.csv",
+      "sha256": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
+      "n_human_kinases": 372
+    },
+    "omnipath_tsv": {
+      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/external/omnipath_human_enzsub.tsv",
+      "sha256": "46882375edc295a7ecceb8d689493e083bf6176bbcfc9a766da813f08ea98be0"
+    },
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "seed": 42,
+    "n_boot": 2000,
+    "top_k": 10,
+    "rank_definition": "strict_greater_plus_one: sum(vec > vec[i]) + 1 <= 10"
+  },
+  "ambiguous_alias_row_sources_after_filters": {
+    "KEA": 42,
+    "MIMP": 29,
+    "PhosphoSite_MIMP": 28,
+    "HPRD_MIMP": 28,
+    "phosphoELM_MIMP": 28,
+    "ProtMapper": 15,
+    "RLIMS-P_ProtMapper": 7,
+    "HPRD": 6,
+    "Sparser_ProtMapper": 4,
+    "REACH_ProtMapper": 4,
+    "SIGNOR": 3,
+    "SIGNOR_ProtMapper": 3
+  },
+  "background_all_human_sites": {
+    "Q15118": {
+      "n": 211888,
+      "median_rank": 93.0,
+      "iqr_rank": [
+        51.0,
+        150.0
+      ],
+      "top10_n": 3017,
+      "top10_pct": 1.42
+    },
+    "Q15119": {
+      "n": 211888,
+      "median_rank": 225.0,
+      "iqr_rank": [
+        138.0,
+        300.0
+      ],
+      "top10_n": 318,
+      "top10_pct": 0.15
+    },
+    "O15530": {
+      "n": 211888,
+      "median_rank": 83.0,
+      "iqr_rank": [
+        55.0,
+        113.0
+      ],
+      "top10_n": 3635,
+      "top10_pct": 1.72
+    },
+    "best_mito_Q15118_or_Q15119": {
+      "n": 211888,
+      "median_rank": 92.0,
+      "iqr_rank": [
+        51.0,
+        150.0
+      ],
+      "top10_n": 3054,
+      "top10_pct": 1.44
+    }
+  },
+  "groups": {
+    "mislabeled_mito_and_o15530": {
+      "n_omnipath_sites": 29,
+      "n_present_in_afk": 26,
+      "n_substrate_proteins": 19,
+      "rank_Q15118": {
+        "n": 26,
+        "median_rank": 5.0,
+        "iqr_rank": [
+          4.0,
+          10.5
+        ],
+        "top10_n": 19,
+        "top10_pct": 73.08
+      },
+      "rank_Q15119": {
+        "n": 26,
+        "median_rank": 10.0,
+        "iqr_rank": [
+          6.25,
+          16.5
+        ],
+        "top10_n": 14,
+        "top10_pct": 53.85
+      },
+      "rank_O15530": {
+        "n": 26,
+        "median_rank": 17.0,
+        "iqr_rank": [
+          5.75,
+          30.0
+        ],
+        "top10_n": 9,
+        "top10_pct": 34.62
+      },
+      "clustered_top10_rate_Q15118": {
+        "n_prots": 19,
+        "rate_pct": 73.08,
+        "cluster_boot_ci95": [
+          55.88,
+          91.67
+        ]
+      },
+      "clustered_top10_rate_O15530": {
+        "n_prots": 19,
+        "rate_pct": 34.62,
+        "cluster_boot_ci95": [
+          17.39,
+          50.0
+        ]
+      },
+      "sites": [
+        {
+          "substrate": "O00141",
+          "site": "S422",
+          "tier": "high",
+          "site_prediction_confidence": 2.739041,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 6,
+          "rank_Q15119": 10,
+          "rank_O15530": 3,
+          "omnipath_enzymes": [
+            "O15530",
+            "P42345",
+            "Q15118",
+            "Q15119",
+            "Q9HC98"
+          ]
+        },
+        {
+          "substrate": "O00141",
+          "site": "T256",
+          "tier": "low",
+          "site_prediction_confidence": 1.664279,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 6,
+          "rank_O15530": 17,
+          "omnipath_enzymes": [
+            "O15530",
+            "P17252",
+            "Q15118",
+            "Q15119"
+          ]
+        },
+        {
+          "substrate": "P05106",
+          "site": "T777",
+          "tier": "high",
+          "site_prediction_confidence": 2.597222,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 30,
+          "rank_Q15119": 62,
+          "rank_O15530": 48,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P05106",
+          "site": "T779",
+          "tier": "very high",
+          "site_prediction_confidence": 3.20571,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 18,
+          "rank_Q15119": 30,
+          "rank_O15530": 62,
+          "omnipath_enzymes": [
+            "O15530",
+            "P17252",
+            "P31749",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P17612",
+          "site": "T198",
+          "tier": "very high",
+          "site_prediction_confidence": 2.862766,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 5,
+          "rank_Q15119": 8,
+          "rank_O15530": 4,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P23443",
+          "site": "S427",
+          "tier": "medium",
+          "site_prediction_confidence": 1.752552,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 12,
+          "rank_Q15119": 38,
+          "rank_O15530": 35,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P23443",
+          "site": "T252",
+          "tier": "medium",
+          "site_prediction_confidence": 2.130497,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 5,
+          "rank_Q15119": 6,
+          "rank_O15530": 9,
+          "omnipath_enzymes": [
+            "O15530",
+            "P42345",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P23443",
+          "site": "T390",
+          "tier": "very high",
+          "site_prediction_confidence": 2.776173,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 46,
+          "rank_Q15119": 71,
+          "rank_O15530": 74,
+          "omnipath_enzymes": [
+            "O15530",
+            "P24941",
+            "P42345",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P23443",
+          "site": "T412",
+          "tier": "very high",
+          "site_prediction_confidence": 3.435266,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 7,
+          "rank_Q15119": 15,
+          "rank_O15530": 4,
+          "omnipath_enzymes": [
+            "O15530",
+            "P31749",
+            "P42345",
+            "Q05655",
+            "Q15118",
+            "Q8TDX7",
+            "Q9HC98"
+          ]
+        },
+        {
+          "substrate": "P31749",
+          "site": "S473",
+          "tier": "very high",
+          "site_prediction_confidence": 3.15095,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 5,
+          "rank_Q15119": 12,
+          "rank_O15530": 2,
+          "omnipath_enzymes": [
+            "O14965",
+            "O15530",
+            "P17252",
+            "P42345",
+            "P45984",
+            "P49137",
+            "P78527",
+            "Q05513",
+            "Q13315",
+            "Q15118",
+            "Q15119",
+            "Q16513",
+            "Q5S007",
+            "Q9UHD2"
+          ]
+        },
+        {
+          "substrate": "P31749",
+          "site": "T308",
+          "tier": "high",
+          "site_prediction_confidence": 2.403752,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 8,
+          "rank_Q15119": 14,
+          "rank_O15530": 28,
+          "omnipath_enzymes": [
+            "O14965",
+            "O15530",
+            "P42345",
+            "P48730",
+            "Q15118",
+            "Q15119",
+            "Q8N5S9"
+          ]
+        },
+        {
+          "substrate": "P31751",
+          "site": "T309",
+          "tier": "medium",
+          "site_prediction_confidence": 2.170016,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 5,
+          "rank_Q15119": 17,
+          "rank_O15530": 30,
+          "omnipath_enzymes": [
+            "O15530",
+            "P48729",
+            "Q05513",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P36507",
+          "site": "S226",
+          "tier": "very high",
+          "site_prediction_confidence": 4.437521,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 11,
+          "rank_Q15119": 10,
+          "rank_O15530": 13,
+          "omnipath_enzymes": [
+            "O15530",
+            "P04049",
+            "P15056",
+            "P27361",
+            "P28482",
+            "P41279",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P51812",
+          "site": "S227",
+          "tier": "medium",
+          "site_prediction_confidence": 2.129477,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 5,
+          "rank_O15530": 8,
+          "omnipath_enzymes": [
+            "O15530",
+            "P27361",
+            "P49674",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q02156",
+          "site": "T566",
+          "tier": "low",
+          "site_prediction_confidence": 1.539961,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 2,
+          "rank_Q15119": 6,
+          "rank_O15530": 23,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q02750",
+          "site": "S222",
+          "tier": "very high",
+          "site_prediction_confidence": 4.487368,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 13,
+          "rank_Q15119": 23,
+          "rank_O15530": 17,
+          "omnipath_enzymes": [
+            "O14874",
+            "O15530",
+            "P00540",
+            "P04049",
+            "P10398",
+            "P15056",
+            "P27361",
+            "P28482",
+            "P41279",
+            "Q05655",
+            "Q13233",
+            "Q15118",
+            "Q5TCX8"
+          ]
+        },
+        {
+          "substrate": "Q05513",
+          "site": "T410",
+          "tier": "low",
+          "site_prediction_confidence": 1.672639,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 3,
+          "rank_Q15119": 7,
+          "rank_O15530": 11,
+          "omnipath_enzymes": [
+            "O15530",
+            "P17252",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q05655",
+          "site": "T507",
+          "tier": "low",
+          "site_prediction_confidence": 1.715213,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 5,
+          "rank_O15530": 2,
+          "omnipath_enzymes": [
+            "O15530",
+            "P17252",
+            "P45985",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q13153",
+          "site": "T423",
+          "tier": "medium",
+          "site_prediction_confidence": 1.968741,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 9,
+          "rank_O15530": 57,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118",
+            "Q8IWQ3"
+          ]
+        },
+        {
+          "substrate": "Q15418",
+          "site": "S221",
+          "tier": "medium",
+          "site_prediction_confidence": 2.043714,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 6,
+          "rank_O15530": 5,
+          "omnipath_enzymes": [
+            "O15530",
+            "P27361",
+            "P28482",
+            "P48729",
+            "P51812",
+            "Q13164",
+            "Q15118",
+            "Q15349"
+          ]
+        },
+        {
+          "substrate": "Q16512",
+          "site": "T774",
+          "tier": "medium",
+          "site_prediction_confidence": 2.227799,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 7,
+          "rank_O15530": 29,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q16513",
+          "site": "T816",
+          "tier": "medium",
+          "site_prediction_confidence": 2.137659,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 5,
+          "rank_O15530": 22,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q16513",
+          "site": "T951",
+          "tier": "low",
+          "site_prediction_confidence": 1.551812,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 16,
+          "rank_Q15119": 29,
+          "rank_O15530": 148,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q96BR1",
+          "site": "T320",
+          "tier": "low",
+          "site_prediction_confidence": 1.595196,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 5,
+          "rank_Q15119": 7,
+          "rank_O15530": 12,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q99683",
+          "site": "T838",
+          "tier": "very high",
+          "site_prediction_confidence": 4.286177,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 9,
+          "rank_Q15119": 15,
+          "rank_O15530": 5,
+          "omnipath_enzymes": [
+            "O15530",
+            "O75460",
+            "O95382",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q9Y243",
+          "site": "T305",
+          "tier": "medium",
+          "site_prediction_confidence": 2.056679,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 7,
+          "rank_Q15119": 13,
+          "rank_O15530": 30,
+          "omnipath_enzymes": [
+            "O15530",
+            "P48730",
+            "Q05513",
+            "Q15118"
+          ]
+        }
+      ]
+    },
+    "mislabeled_mito_no_o15530": {
+      "n_omnipath_sites": 15,
+      "n_present_in_afk": 14,
+      "n_substrate_proteins": 8,
+      "rank_Q15118": {
+        "n": 14,
+        "median_rank": 20.0,
+        "iqr_rank": [
+          8.75,
+          55.5
+        ],
+        "top10_n": 4,
+        "top10_pct": 28.57
+      },
+      "rank_Q15119": {
+        "n": 14,
+        "median_rank": 53.5,
+        "iqr_rank": [
+          14.5,
+          148.0
+        ],
+        "top10_n": 3,
+        "top10_pct": 21.43
+      },
+      "rank_O15530": {
+        "n": 14,
+        "median_rank": 5.5,
+        "iqr_rank": [
+          1.0,
+          41.5
+        ],
+        "top10_n": 8,
+        "top10_pct": 57.14
+      },
+      "clustered_top10_rate_Q15118": {
+        "n_prots": 8,
+        "rate_pct": 28.57,
+        "cluster_boot_ci95": [
+          7.14,
+          70.0
+        ]
+      },
+      "clustered_top10_rate_O15530": {
+        "n_prots": 8,
+        "rate_pct": 57.14,
+        "cluster_boot_ci95": [
+          11.11,
+          83.33
+        ]
+      },
+      "sites": [
+        {
+          "substrate": "O15530",
+          "site": "S241",
+          "tier": "very high",
+          "site_prediction_confidence": 2.758684,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 25,
+          "rank_Q15119": 40,
+          "rank_O15530": 2,
+          "omnipath_enzymes": [
+            "P51812",
+            "Q13976",
+            "Q15118",
+            "Q99683"
+          ]
+        },
+        {
+          "substrate": "O15530",
+          "site": "S25",
+          "tier": "high",
+          "site_prediction_confidence": 2.286337,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 54,
+          "rank_Q15119": 155,
+          "rank_O15530": 1,
+          "omnipath_enzymes": [
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "O15530",
+          "site": "S393",
+          "tier": "high",
+          "site_prediction_confidence": 2.748277,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 87,
+          "rank_Q15119": 145,
+          "rank_O15530": 1,
+          "omnipath_enzymes": [
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "O15530",
+          "site": "S396",
+          "tier": "high",
+          "site_prediction_confidence": 2.690214,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 50,
+          "rank_Q15119": 106,
+          "rank_O15530": 1,
+          "omnipath_enzymes": [
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "O15530",
+          "site": "S410",
+          "tier": "high",
+          "site_prediction_confidence": 2.623635,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 94,
+          "rank_Q15119": 149,
+          "rank_O15530": 1,
+          "omnipath_enzymes": [
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "O15530",
+          "site": "T513",
+          "tier": "medium",
+          "site_prediction_confidence": 2.139968,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 15,
+          "rank_Q15119": 67,
+          "rank_O15530": 1,
+          "omnipath_enzymes": [
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P05129",
+          "site": "T514",
+          "tier": "low",
+          "site_prediction_confidence": 1.375401,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 5,
+          "rank_Q15119": 4,
+          "rank_O15530": 22,
+          "omnipath_enzymes": [
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P17252",
+          "site": "T497",
+          "tier": "low",
+          "site_prediction_confidence": 1.711699,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 6,
+          "rank_O15530": 18,
+          "omnipath_enzymes": [
+            "P05771",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "P38936",
+          "site": "S146",
+          "tier": "very high",
+          "site_prediction_confidence": 4.249185,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 163,
+          "rank_Q15119": 181,
+          "rank_O15530": 64,
+          "omnipath_enzymes": [
+            "O14757",
+            "O60285",
+            "O75460",
+            "P11309",
+            "P17252",
+            "P31749",
+            "P51812",
+            "Q05655",
+            "Q15118",
+            "Q9NRM7",
+            "Q9P1W9"
+          ]
+        },
+        {
+          "substrate": "P51812",
+          "site": "T577",
+          "tier": "medium",
+          "site_prediction_confidence": 2.220854,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 11,
+          "rank_Q15119": 27,
+          "rank_O15530": 96,
+          "omnipath_enzymes": [
+            "P27361",
+            "P28482",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q02156",
+          "site": "S729",
+          "tier": "low",
+          "site_prediction_confidence": 1.500336,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 3,
+          "rank_Q15119": 5,
+          "rank_O15530": 9,
+          "omnipath_enzymes": [
+            "P22694",
+            "P42345",
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q92918",
+          "site": "S171",
+          "tier": "high",
+          "site_prediction_confidence": 2.562185,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 11,
+          "rank_Q15119": 13,
+          "rank_O15530": 48,
+          "omnipath_enzymes": [
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q9Y243",
+          "site": "S120",
+          "tier": "medium",
+          "site_prediction_confidence": 1.962859,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 56,
+          "rank_Q15119": 153,
+          "rank_O15530": 136,
+          "omnipath_enzymes": [
+            "Q15118"
+          ]
+        },
+        {
+          "substrate": "Q9Y243",
+          "site": "S472",
+          "tier": "very high",
+          "site_prediction_confidence": 3.363837,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 8,
+          "rank_Q15119": 19,
+          "rank_O15530": 2,
+          "omnipath_enzymes": [
+            "Q05513",
+            "Q05655",
+            "Q15119"
+          ]
+        }
+      ]
+    },
+    "clean_o15530_only_excl_pdh": {
+      "n_omnipath_sites": 38,
+      "n_present_in_afk": 31,
+      "n_substrate_proteins": 15,
+      "rank_Q15118": {
+        "n": 31,
+        "median_rank": 22.0,
+        "iqr_rank": [
+          9.0,
+          54.5
+        ],
+        "top10_n": 10,
+        "top10_pct": 32.26
+      },
+      "rank_Q15119": {
+        "n": 31,
+        "median_rank": 53.0,
+        "iqr_rank": [
+          14.5,
+          124.0
+        ],
+        "top10_n": 5,
+        "top10_pct": 16.13
+      },
+      "rank_O15530": {
+        "n": 31,
+        "median_rank": 58.0,
+        "iqr_rank": [
+          15.0,
+          84.5
+        ],
+        "top10_n": 6,
+        "top10_pct": 19.35
+      },
+      "clustered_top10_rate_Q15118": {
+        "n_prots": 15,
+        "rate_pct": 32.26,
+        "cluster_boot_ci95": [
+          15.78,
+          66.67
+        ]
+      },
+      "clustered_top10_rate_O15530": {
+        "n_prots": 15,
+        "rate_pct": 19.35,
+        "cluster_boot_ci95": [
+          5.88,
+          47.37
+        ]
+      },
+      "sites": [
+        {
+          "substrate": "O14920",
+          "site": "S181",
+          "tier": "very high",
+          "site_prediction_confidence": 2.767072,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 8,
+          "rank_Q15119": 13,
+          "rank_O15530": 59,
+          "omnipath_enzymes": [
+            "O00141",
+            "O15111",
+            "O15530",
+            "O43318",
+            "P17252",
+            "P54646",
+            "Q04759",
+            "Q05513",
+            "Q99558",
+            "Q99759",
+            "Q9UHD2"
+          ]
+        },
+        {
+          "substrate": "O43865",
+          "site": "S68",
+          "tier": "medium",
+          "site_prediction_confidence": 1.776064,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 39,
+          "rank_Q15119": 98,
+          "rank_O15530": 76,
+          "omnipath_enzymes": [
+            "O15530"
+          ]
+        },
+        {
+          "substrate": "P00558",
+          "site": "T243",
+          "tier": "medium",
+          "site_prediction_confidence": 2.043014,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 16,
+          "rank_Q15119": 69,
+          "rank_O15530": 58,
+          "omnipath_enzymes": [
+            "O15530"
+          ]
+        },
+        {
+          "substrate": "P05771",
+          "site": "T500",
+          "tier": "medium",
+          "site_prediction_confidence": 1.758996,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 6,
+          "rank_O15530": 16,
+          "omnipath_enzymes": [
+            "O15530"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "S46",
+          "tier": "low",
+          "site_prediction_confidence": 1.379475,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 138,
+          "rank_Q15119": 323,
+          "rank_O15530": 129,
+          "omnipath_enzymes": [
+            "O15530",
+            "P49841"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "S515",
+          "tier": "very high",
+          "site_prediction_confidence": 3.373801,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 10,
+          "rank_Q15119": 23,
+          "rank_O15530": 89,
+          "omnipath_enzymes": [
+            "O15530",
+            "P17612",
+            "P49841",
+            "Q5TCY1"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "S516",
+          "tier": "very high",
+          "site_prediction_confidence": 3.823885,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 23,
+          "rank_Q15119": 53,
+          "rank_O15530": 84,
+          "omnipath_enzymes": [
+            "O15530",
+            "P00540",
+            "P17612",
+            "P49841",
+            "Q00535",
+            "Q5TCY1"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "S552",
+          "tier": "very high",
+          "site_prediction_confidence": 4.01329,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 40,
+          "rank_Q15119": 121,
+          "rank_O15530": 128,
+          "omnipath_enzymes": [
+            "O15530",
+            "P49841",
+            "Q00535",
+            "Q9UQM7"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "S713",
+          "tier": "very high",
+          "site_prediction_confidence": 5.175689,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 44,
+          "rank_Q15119": 117,
+          "rank_O15530": 19,
+          "omnipath_enzymes": [
+            "O15530",
+            "P49841",
+            "Q00535"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "S721",
+          "tier": "very high",
+          "site_prediction_confidence": 5.122628,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 73,
+          "rank_Q15119": 210,
+          "rank_O15530": 20,
+          "omnipath_enzymes": [
+            "O15530",
+            "P28482",
+            "P48730",
+            "P49841",
+            "Q00535",
+            "Q13627"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "S739",
+          "tier": "very high",
+          "site_prediction_confidence": 4.939956,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 78,
+          "rank_Q15119": 157,
+          "rank_O15530": 43,
+          "omnipath_enzymes": [
+            "O15264",
+            "O15530",
+            "P49841",
+            "P53778",
+            "Q5TCY1"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "T492",
+          "tier": "very high",
+          "site_prediction_confidence": 3.051821,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 21,
+          "rank_Q15119": 97,
+          "rank_O15530": 224,
+          "omnipath_enzymes": [
+            "O15530",
+            "P28482"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "T498",
+          "tier": "very high",
+          "site_prediction_confidence": 3.526591,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 14,
+          "rank_Q15119": 45,
+          "rank_O15530": 164,
+          "omnipath_enzymes": [
+            "O15264",
+            "O15530",
+            "P28482",
+            "P49841",
+            "P53778",
+            "Q00535",
+            "Q5S007"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "T50",
+          "tier": "high",
+          "site_prediction_confidence": 2.72832,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 82,
+          "rank_Q15119": 359,
+          "rank_O15530": 85,
+          "omnipath_enzymes": [
+            "O15530",
+            "P49841"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "T522",
+          "tier": "very high",
+          "site_prediction_confidence": 4.247749,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 17,
+          "rank_Q15119": 28,
+          "rank_O15530": 22,
+          "omnipath_enzymes": [
+            "O14757",
+            "O15264",
+            "O15530",
+            "P17612",
+            "P24941",
+            "P28482",
+            "P48730",
+            "P49841",
+            "P53778",
+            "Q00535",
+            "Q16512",
+            "Q5S007"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "T529",
+          "tier": "very high",
+          "site_prediction_confidence": 4.135481,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 26,
+          "rank_Q15119": 61,
+          "rank_O15530": 81,
+          "omnipath_enzymes": [
+            "O15530",
+            "O60285",
+            "P17612",
+            "P49841",
+            "P51812",
+            "Q00535",
+            "Q13627",
+            "Q5S007"
+          ]
+        },
+        {
+          "substrate": "P10636",
+          "site": "T534",
+          "tier": "very high",
+          "site_prediction_confidence": 2.941398,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 14,
+          "rank_Q15119": 32,
+          "rank_O15530": 153,
+          "omnipath_enzymes": [
+            "O15530",
+            "P49841",
+            "Q00535"
+          ]
+        },
+        {
+          "substrate": "P17600",
+          "site": "S551",
+          "tier": "very high",
+          "site_prediction_confidence": 2.772134,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 54,
+          "rank_Q15119": 127,
+          "rank_O15530": 131,
+          "omnipath_enzymes": [
+            "O15530",
+            "P24941",
+            "P45984",
+            "P49841",
+            "Q00535"
+          ]
+        },
+        {
+          "substrate": "P23443",
+          "site": "S434",
+          "tier": "very high",
+          "site_prediction_confidence": 3.053785,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 62,
+          "rank_Q15119": 157,
+          "rank_O15530": 66,
+          "omnipath_enzymes": [
+            "O15530",
+            "P06493",
+            "P24941",
+            "P28482",
+            "P42345",
+            "P45983",
+            "Q00535"
+          ]
+        },
+        {
+          "substrate": "P23443",
+          "site": "S441",
+          "tier": "very high",
+          "site_prediction_confidence": 2.790155,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 59,
+          "rank_Q15119": 117,
+          "rank_O15530": 50,
+          "omnipath_enzymes": [
+            "O15530",
+            "P06493",
+            "P27361",
+            "P45983",
+            "P49841"
+          ]
+        },
+        {
+          "substrate": "P23443",
+          "site": "T470",
+          "tier": "very high",
+          "site_prediction_confidence": 3.361677,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 55,
+          "rank_Q15119": 202,
+          "rank_O15530": 41,
+          "omnipath_enzymes": [
+            "O15530",
+            "P06493",
+            "P45984",
+            "P49841"
+          ]
+        },
+        {
+          "substrate": "P31751",
+          "site": "S474",
+          "tier": "very high",
+          "site_prediction_confidence": 3.04378,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 12,
+          "rank_O15530": 2,
+          "omnipath_enzymes": [
+            "O15530",
+            "P23443",
+            "P42345",
+            "P53779",
+            "Q16539"
+          ]
+        },
+        {
+          "substrate": "P36507",
+          "site": "S222",
+          "tier": "very high",
+          "site_prediction_confidence": 3.940144,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 22,
+          "rank_Q15119": 38,
+          "rank_O15530": 14,
+          "omnipath_enzymes": [
+            "O15530",
+            "P04049",
+            "P15056",
+            "P27361",
+            "P28482",
+            "P41279"
+          ]
+        },
+        {
+          "substrate": "P41743",
+          "site": "T412",
+          "tier": "medium",
+          "site_prediction_confidence": 1.806392,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 3,
+          "rank_Q15119": 7,
+          "rank_O15530": 9,
+          "omnipath_enzymes": [
+            "O15530"
+          ]
+        },
+        {
+          "substrate": "P51812",
+          "site": "S386",
+          "tier": "high",
+          "site_prediction_confidence": 2.708916,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 10,
+          "rank_Q15119": 16,
+          "rank_O15530": 4,
+          "omnipath_enzymes": [
+            "O15530",
+            "P23443",
+            "P49137",
+            "Q15418"
+          ]
+        },
+        {
+          "substrate": "Q04759",
+          "site": "T538",
+          "tier": "low",
+          "site_prediction_confidence": 1.69287,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 5,
+          "rank_Q15119": 6,
+          "rank_O15530": 4,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q8IVH8"
+          ]
+        },
+        {
+          "substrate": "Q13671",
+          "site": "S351",
+          "tier": "high",
+          "site_prediction_confidence": 2.678076,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 87,
+          "rank_Q15119": 228,
+          "rank_O15530": 63,
+          "omnipath_enzymes": [
+            "O15530",
+            "P51812",
+            "Q15139"
+          ]
+        },
+        {
+          "substrate": "Q15349",
+          "site": "S218",
+          "tier": "medium",
+          "site_prediction_confidence": 2.044673,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 2,
+          "rank_Q15119": 6,
+          "rank_O15530": 5,
+          "omnipath_enzymes": [
+            "O15530"
+          ]
+        },
+        {
+          "substrate": "Q9UBS0",
+          "site": "S370",
+          "tier": "very high",
+          "site_prediction_confidence": 2.792503,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 31,
+          "rank_Q15119": 42,
+          "rank_O15530": 62,
+          "omnipath_enzymes": [
+            "O15530",
+            "P42345"
+          ]
+        },
+        {
+          "substrate": "Q9UBS0",
+          "site": "T228",
+          "tier": "medium",
+          "site_prediction_confidence": 1.980452,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 6,
+          "rank_Q15119": 7,
+          "rank_O15530": 11,
+          "omnipath_enzymes": [
+            "O15530",
+            "P42345"
+          ]
+        },
+        {
+          "substrate": "Q9UBS0",
+          "site": "T388",
+          "tier": "very high",
+          "site_prediction_confidence": 3.203488,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 5,
+          "rank_Q15119": 12,
+          "rank_O15530": 7,
+          "omnipath_enzymes": [
+            "O15530",
+            "P05771",
+            "P42345"
+          ]
+        }
+      ]
+    },
+    "clean_o15530_only_excl_pdh_and_mapt": {
+      "n_omnipath_sites": 24,
+      "n_present_in_afk": 18,
+      "n_substrate_proteins": 14,
+      "rank_Q15118": {
+        "n": 18,
+        "median_rank": 13.0,
+        "iqr_rank": [
+          5.0,
+          50.25
+        ],
+        "top10_n": 9,
+        "top10_pct": 50.0
+      },
+      "rank_Q15119": {
+        "n": 18,
+        "median_rank": 27.0,
+        "iqr_rank": [
+          8.25,
+          112.25
+        ],
+        "top10_n": 5,
+        "top10_pct": 27.78
+      },
+      "rank_O15530": {
+        "n": 18,
+        "median_rank": 28.5,
+        "iqr_rank": [
+          7.5,
+          61.25
+        ],
+        "top10_n": 6,
+        "top10_pct": 33.33
+      },
+      "clustered_top10_rate_Q15118": {
+        "n_prots": 14,
+        "rate_pct": 50.0,
+        "cluster_boot_ci95": [
+          25.0,
+          77.78
+        ]
+      },
+      "clustered_top10_rate_O15530": {
+        "n_prots": 14,
+        "rate_pct": 33.33,
+        "cluster_boot_ci95": [
+          14.29,
+          57.14
+        ]
+      },
+      "sites": [
+        {
+          "substrate": "O14920",
+          "site": "S181",
+          "tier": "very high",
+          "site_prediction_confidence": 2.767072,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 8,
+          "rank_Q15119": 13,
+          "rank_O15530": 59,
+          "omnipath_enzymes": [
+            "O00141",
+            "O15111",
+            "O15530",
+            "O43318",
+            "P17252",
+            "P54646",
+            "Q04759",
+            "Q05513",
+            "Q99558",
+            "Q99759",
+            "Q9UHD2"
+          ]
+        },
+        {
+          "substrate": "O43865",
+          "site": "S68",
+          "tier": "medium",
+          "site_prediction_confidence": 1.776064,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 39,
+          "rank_Q15119": 98,
+          "rank_O15530": 76,
+          "omnipath_enzymes": [
+            "O15530"
+          ]
+        },
+        {
+          "substrate": "P00558",
+          "site": "T243",
+          "tier": "medium",
+          "site_prediction_confidence": 2.043014,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 16,
+          "rank_Q15119": 69,
+          "rank_O15530": 58,
+          "omnipath_enzymes": [
+            "O15530"
+          ]
+        },
+        {
+          "substrate": "P05771",
+          "site": "T500",
+          "tier": "medium",
+          "site_prediction_confidence": 1.758996,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 6,
+          "rank_O15530": 16,
+          "omnipath_enzymes": [
+            "O15530"
+          ]
+        },
+        {
+          "substrate": "P17600",
+          "site": "S551",
+          "tier": "very high",
+          "site_prediction_confidence": 2.772134,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 54,
+          "rank_Q15119": 127,
+          "rank_O15530": 131,
+          "omnipath_enzymes": [
+            "O15530",
+            "P24941",
+            "P45984",
+            "P49841",
+            "Q00535"
+          ]
+        },
+        {
+          "substrate": "P23443",
+          "site": "S434",
+          "tier": "very high",
+          "site_prediction_confidence": 3.053785,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 62,
+          "rank_Q15119": 157,
+          "rank_O15530": 66,
+          "omnipath_enzymes": [
+            "O15530",
+            "P06493",
+            "P24941",
+            "P28482",
+            "P42345",
+            "P45983",
+            "Q00535"
+          ]
+        },
+        {
+          "substrate": "P23443",
+          "site": "S441",
+          "tier": "very high",
+          "site_prediction_confidence": 2.790155,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 59,
+          "rank_Q15119": 117,
+          "rank_O15530": 50,
+          "omnipath_enzymes": [
+            "O15530",
+            "P06493",
+            "P27361",
+            "P45983",
+            "P49841"
+          ]
+        },
+        {
+          "substrate": "P23443",
+          "site": "T470",
+          "tier": "very high",
+          "site_prediction_confidence": 3.361677,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 55,
+          "rank_Q15119": 202,
+          "rank_O15530": 41,
+          "omnipath_enzymes": [
+            "O15530",
+            "P06493",
+            "P45984",
+            "P49841"
+          ]
+        },
+        {
+          "substrate": "P31751",
+          "site": "S474",
+          "tier": "very high",
+          "site_prediction_confidence": 3.04378,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 4,
+          "rank_Q15119": 12,
+          "rank_O15530": 2,
+          "omnipath_enzymes": [
+            "O15530",
+            "P23443",
+            "P42345",
+            "P53779",
+            "Q16539"
+          ]
+        },
+        {
+          "substrate": "P36507",
+          "site": "S222",
+          "tier": "very high",
+          "site_prediction_confidence": 3.940144,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 22,
+          "rank_Q15119": 38,
+          "rank_O15530": 14,
+          "omnipath_enzymes": [
+            "O15530",
+            "P04049",
+            "P15056",
+            "P27361",
+            "P28482",
+            "P41279"
+          ]
+        },
+        {
+          "substrate": "P41743",
+          "site": "T412",
+          "tier": "medium",
+          "site_prediction_confidence": 1.806392,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 3,
+          "rank_Q15119": 7,
+          "rank_O15530": 9,
+          "omnipath_enzymes": [
+            "O15530"
+          ]
+        },
+        {
+          "substrate": "P51812",
+          "site": "S386",
+          "tier": "high",
+          "site_prediction_confidence": 2.708916,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 10,
+          "rank_Q15119": 16,
+          "rank_O15530": 4,
+          "omnipath_enzymes": [
+            "O15530",
+            "P23443",
+            "P49137",
+            "Q15418"
+          ]
+        },
+        {
+          "substrate": "Q04759",
+          "site": "T538",
+          "tier": "low",
+          "site_prediction_confidence": 1.69287,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 5,
+          "rank_Q15119": 6,
+          "rank_O15530": 4,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q8IVH8"
+          ]
+        },
+        {
+          "substrate": "Q13671",
+          "site": "S351",
+          "tier": "high",
+          "site_prediction_confidence": 2.678076,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 87,
+          "rank_Q15119": 228,
+          "rank_O15530": 63,
+          "omnipath_enzymes": [
+            "O15530",
+            "P51812",
+            "Q15139"
+          ]
+        },
+        {
+          "substrate": "Q15349",
+          "site": "S218",
+          "tier": "medium",
+          "site_prediction_confidence": 2.044673,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 2,
+          "rank_Q15119": 6,
+          "rank_O15530": 5,
+          "omnipath_enzymes": [
+            "O15530"
+          ]
+        },
+        {
+          "substrate": "Q9UBS0",
+          "site": "S370",
+          "tier": "very high",
+          "site_prediction_confidence": 2.792503,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 31,
+          "rank_Q15119": 42,
+          "rank_O15530": 62,
+          "omnipath_enzymes": [
+            "O15530",
+            "P42345"
+          ]
+        },
+        {
+          "substrate": "Q9UBS0",
+          "site": "T228",
+          "tier": "medium",
+          "site_prediction_confidence": 1.980452,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 6,
+          "rank_Q15119": 7,
+          "rank_O15530": 11,
+          "omnipath_enzymes": [
+            "O15530",
+            "P42345"
+          ]
+        },
+        {
+          "substrate": "Q9UBS0",
+          "site": "T388",
+          "tier": "very high",
+          "site_prediction_confidence": 3.203488,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 5,
+          "rank_Q15119": 12,
+          "rank_O15530": 7,
+          "omnipath_enzymes": [
+            "O15530",
+            "P05771",
+            "P42345"
+          ]
+        }
+      ]
+    },
+    "true_pdh_mito_substrates": {
+      "n_omnipath_sites": 4,
+      "n_present_in_afk": 4,
+      "n_substrate_proteins": 2,
+      "rank_Q15118": {
+        "n": 4,
+        "median_rank": 12.5,
+        "iqr_rank": [
+          11.75,
+          15.5
+        ],
+        "top10_n": 0,
+        "top10_pct": 0.0
+      },
+      "rank_Q15119": {
+        "n": 4,
+        "median_rank": 14.5,
+        "iqr_rank": [
+          10.0,
+          28.75
+        ],
+        "top10_n": 2,
+        "top10_pct": 50.0
+      },
+      "rank_O15530": {
+        "n": 4,
+        "median_rank": 120.0,
+        "iqr_rank": [
+          100.0,
+          139.25
+        ],
+        "top10_n": 0,
+        "top10_pct": 0.0
+      },
+      "clustered_top10_rate_Q15118": {
+        "n_prots": 2,
+        "rate_pct": 0.0,
+        "cluster_boot_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "clustered_top10_rate_O15530": {
+        "n_prots": 2,
+        "rate_pct": 0.0,
+        "cluster_boot_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "sites": [
+        {
+          "substrate": "P08559",
+          "site": "S232",
+          "tier": "very low",
+          "site_prediction_confidence": 1.008203,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 23,
+          "rank_Q15119": 58,
+          "rank_O15530": 136,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118",
+            "Q15119",
+            "Q15120",
+            "Q16654"
+          ]
+        },
+        {
+          "substrate": "P08559",
+          "site": "S293",
+          "tier": "medium",
+          "site_prediction_confidence": 2.207715,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 11,
+          "rank_Q15119": 10,
+          "rank_O15530": 104,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118",
+            "Q15119",
+            "Q15120",
+            "Q16654"
+          ]
+        },
+        {
+          "substrate": "P08559",
+          "site": "S300",
+          "tier": "very high",
+          "site_prediction_confidence": 3.105035,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 12,
+          "rank_Q15119": 19,
+          "rank_O15530": 149,
+          "omnipath_enzymes": [
+            "O15530",
+            "Q15118",
+            "Q15119",
+            "Q15120",
+            "Q16654"
+          ]
+        },
+        {
+          "substrate": "P29803",
+          "site": "S291",
+          "tier": "medium",
+          "site_prediction_confidence": 2.063714,
+          "n_candidate_kinases": 372,
+          "rank_Q15118": 13,
+          "rank_Q15119": 10,
+          "rank_O15530": 88,
+          "omnipath_enzymes": [
+            "Q15118",
+            "Q15119",
+            "Q15120",
+            "Q16654"
+          ]
+        }
+      ]
+    }
+  },
+  "primary_contrast_alias_vs_clean_o15530_excl_pdh": {
+    "metric": "best mitochondrial PDK (Q15118|Q15119) rank <= 10",
+    "alias_sites": {
+      "n_sites": 40,
+      "hits": 24
+    },
+    "clean_o15530_excl_pdh_control_sites": {
+      "n_sites": 31,
+      "hits": 10
+    },
+    "clustered_control_rate": {
+      "n_prots": 15,
+      "rate_pct": 32.26,
+      "cluster_boot_ci95": [
+        15.25,
+        68.42
+      ]
+    },
+    "clustered_difference": {
+      "n_case_prots": 24,
+      "n_ctrl_prots": 15,
+      "diff_pp": 27.74,
+      "cluster_boot_ci95": [
+        -13.54,
+        56.47
+      ]
+    },
+    "sensitivity_excl_mapt_clustered_difference": {
+      "n_case_prots": 24,
+      "n_ctrl_prots": 14,
+      "diff_pp": 10.0,
+      "cluster_boot_ci95": [
+        -24.04,
+        40.72
+      ]
+    },
+    "pseudoreplicated_site_level_tests": {
+      "warning": "Sites cluster within substrates (MAPT contributes 13 control sites); these p-values are anti-conservative and are reported for comparability only. Inference rests on the protein-clustered CI above (AGENTS.md rule 9).",
+      "fisher_table_[hit,miss]_alias_then_control": [
+        [
+          24,
+          16
+        ],
+        [
+          10,
+          21
+        ]
+      ],
+      "fisher_odds_ratio": 3.15,
+      "fisher_p_two_sided": 0.030816662988447794,
+      "mannwhitney_p_alias_ranks_lower": 0.005833657769169602
+    },
+    "falsification_verdict": {
+      "status": "Contradicted",
+      "mechanism_status": "Non-identifiable",
+      "basis": "Alias-free PDPK1 control sites (excluding reverse PDH errors, n=31 sites / 15 proteins) still show a mitochondrial-PDK Top-10 rate of 32.26% (95% CI [15.25, 68.42]) vs 1.44% proteome-wide background, contradicting H-036 as stated. The substrate-protein-clustered alias-vs-control difference is +27.74 pp (95% CI [-13.54, 56.47]), which spans zero and is inconclusive rather than proof of exact zero (AGENTS.md rule 13). Without AFK's supervised training labels, label contamination cannot be distinguished from structural non-discrimination between Q15118 and O15530 (Non-identifiable).",
+      "proteome_background_top10_pct": 1.44
+    }
+  },
+  "reverse_direction_alias_audit": {
+    "forward_removed_mito_pdk_non_pdh_count": 48,
+    "reverse_removed_O15530_on_PDH": [
+      {
+        "enzyme": "O15530",
+        "substrate": "P08559",
+        "site": "S232",
+        "curation_effort": 5,
+        "sources": "KEA;PhosphoSite_ProtMapper;ProtMapper"
+      },
+      {
+        "enzyme": "O15530",
+        "substrate": "P08559",
+        "site": "S300",
+        "curation_effort": 7,
+        "sources": "KEA;PhosphoSite_ProtMapper;ProtMapper"
+      },
+      {
+        "enzyme": "O15530",
+        "substrate": "P08559",
+        "site": "S293",
+        "curation_effort": 7,
+        "sources": "KEA;PhosphoSite_ProtMapper;ProtMapper"
+      }
+    ],
+    "n_reverse_removed_O15530_on_PDH": 3,
+    "mapt_O15530_flagged_count": 14,
+    "low_support_pdpk1_rows_ce_le_1_or_single_source": [
+      {
+        "substrate": "P23443",
+        "site": "T470",
+        "curation_effort": 1,
+        "sources": "KEA"
+      },
+      {
+        "substrate": "P36507",
+        "site": "S222",
+        "curation_effort": 1,
+        "sources": "RLIMS-P_ProtMapper;ProtMapper"
+      },
+      {
+        "substrate": "P10636",
+        "site": "S552",
+        "curation_effort": 2,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P17600",
+        "site": "S551",
+        "curation_effort": 1,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P10636",
+        "site": "S713",
+        "curation_effort": 6,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P10636",
+        "site": "S721",
+        "curation_effort": 7,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P10636",
+        "site": "S46",
+        "curation_effort": 1,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P10636",
+        "site": "T522",
+        "curation_effort": 3,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P10636",
+        "site": "T529",
+        "curation_effort": 3,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P10636",
+        "site": "T534",
+        "curation_effort": 3,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P10636",
+        "site": "T50",
+        "curation_effort": 1,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P10636",
+        "site": "T470",
+        "curation_effort": 1,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P10636",
+        "site": "T492",
+        "curation_effort": 1,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "P10636",
+        "site": "T498",
+        "curation_effort": 1,
+        "sources": "dbPTM"
+      },
+      {
+        "substrate": "Q96PN8",
+        "site": "T168",
+        "curation_effort": 1,
+        "sources": "SIGNOR"
+      },
+      {
+        "substrate": "P00558",
+        "site": "T243",
+        "curation_effort": 1,
+        "sources": "PhosphoSite;ProtMapper;Sparser_ProtMapper"
+      },
+      {
+        "substrate": "O14920",
+        "site": "S181",
+        "curation_effort": 1,
+        "sources": "ProtMapper;REACH_ProtMapper"
+      },
+      {
+        "substrate": "Q04759",
+        "site": "T538",
+        "curation_effort": 1,
+        "sources": "Reactome_ProtMapper;ProtMapper;REACH_ProtMapper"
+      },
+      {
+        "substrate": "P41743",
+        "site": "T412",
+        "curation_effort": 1,
+        "sources": "ProtMapper;Sparser_ProtMapper"
+      },
+      {
+        "substrate": "Q13671",
+        "site": "S351",
+        "curation_effort": 1,
+        "sources": "KEA"
+      }
+    ],
+    "n_low_support_pdpk1_rows": 20
+  },
+  "bidirectional_cleaned_omnipath_metrics": {
+    "n_sites": 6131,
+    "n_pairs": 12569,
+    "n_qual_kinases_ge5": 193,
+    "bucket_b_hvh": {
+      "n_sites": 362,
+      "self_top1_pct": 64.09,
+      "raw_ext_top1_pct": 19.06,
+      "dual_ext_top1_pct": 41.44
+    },
+    "methods": {
+      "raw": {
+        "site_top10_pct": 75.89,
+        "pair_top10_pct": 58.09,
+        "macro_top10_pct": 44.12
+      },
+      "logit_025": {
+        "site_top10_pct": 74.72,
+        "pair_top10_pct": 56.46,
+        "macro_top10_pct": 44.88
+      },
+      "logit_050": {
+        "site_top10_pct": 72.81,
+        "pair_top10_pct": 54.51,
+        "macro_top10_pct": 45.21
+      },
+      "z_score": {
+        "site_top10_pct": 61.26,
+        "pair_top10_pct": 43.66,
+        "macro_top10_pct": 41.68
+      },
+      "lift": {
+        "site_top10_pct": 58.18,
+        "pair_top10_pct": 41.44,
+        "macro_top10_pct": 42.62
+      },
+      "percentile": {
+        "site_top10_pct": 49.29,
+        "pair_top10_pct": 35.21,
+        "macro_top10_pct": 38.14
+      }
+    }
+  }
+}
