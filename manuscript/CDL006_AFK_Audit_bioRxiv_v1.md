@@ -161,10 +161,10 @@ All portable analysis scripts (`run_exp020` through `run_exp043`, configured via
 
 ## Declarations
 
-- **Author Contributions:** C.H.H. conceived the methodological audit, designed all statistical controls and falsification tests, verified all primary datasets, experimental outputs, and literature citations, and wrote and approved the final manuscript.
+- **Author Contributions:** C.H.H. initiated the audit, selected which AI-proposed analytical directions, statistical controls, and red-team revisions to adopt or reject, coordinated cross-model verification, reviewed the outputs and manuscript, and approved the final version.
 - **Competing Interests:** The author declares no competing financial or non-financial interests.
 - **Funding:** This work received no external funding.
-- **AI-Assisted Workflow Disclosure:** In accordance with bioRxiv policy on AI-assisted research and writing, large language model assistants (Gemini and ChatGPT) were used to assist with Python analysis script drafting, automated release-gate verification, independent red-team error checking, and manuscript copy-editing. All hypotheses, statistical designs, primary data provenance checks, literature references, and scientific conclusions were independently directed, audited against locked JSON outputs and primary publications, and approved by the author, who takes full responsibility for the integrity and accuracy of the manuscript.
+- **AI-Assisted Workflow Disclosure:** In accordance with bioRxiv policy on AI-assisted research and writing, large language model assistants (Gemini, Claude, and ChatGPT) were extensively used throughout this work, including proposing analytical directions, formulating statistical controls and falsification tests, drafting Python analysis scripts (including Claude for `EXP-036`, `EXP-037`, and `EXP-041`, and Gemini for pipeline integration, figure generation, `EXP-042`, `EXP-043`, and release-gate validation), conducting independent cross-model red-team audits, and drafting and editing manuscript text. The author set the overall scope, decided which AI-proposed analyses and revisions to adopt or reject, and oversaw reproducible execution against SHA-256-verified primary datasets and locked JSON outputs. The author takes full responsibility for the integrity, accuracy, and conclusions of the manuscript.
 
 ## Figure Legends
 

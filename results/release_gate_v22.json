@@ -1,6 +1,6 @@
 {
   "version": "CDL-006 v2.2",
-  "timestamp_utc": "2026-12-11T10:30:44Z",
+  "timestamp_utc": "2026-12-11T11:43:08Z",
   "verdict": "PASS - Ready for bioRxiv submission",
   "gates_passed": 8,
   "gates_total": 8,
@@ -112,8 +112,8 @@
       "gate": "Gate 7: Headless PDF Quality & Text-Layer Audit",
       "passed": true,
       "n_pages": 17,
-      "pdf_bytes": 435544,
-      "pdf_sha256": "3860158f384d72c89a6a9d1880575c4756bbdc6796991607bb04501fa0fd411a",
+      "pdf_bytes": 436295,
+      "pdf_sha256": "946955dd283f7f666f580f1f4dbab483f431c268f707555dae0d8d3ea614b2e8",
       "checks": {
         "pdf_repo_exists": true,
         "pdf_desk_exists": true,
@@ -157,7 +157,7 @@
           "byte_identical": true
         },
         "manuscript/CDL006_AFK_Audit_bioRxiv_v1.html": {
-          "sha256": "0933a9ed4b339334c015c8d47757328e53eea073b0ca12bc22af0db7f2288599",
+          "sha256": "af3316df782abeca592afa7c526c20e6d5e4198d22ea436be5401718433b3c6b",
           "byte_identical": true
         }
       }
