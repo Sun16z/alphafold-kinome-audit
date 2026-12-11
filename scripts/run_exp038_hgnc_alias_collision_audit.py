@@ -31,7 +31,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-BASE = Path(os.environ.get("CDL_BASE", "/Users/justin/Desktop/Cancer-Discovery-Lab"))
+BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
 HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
 HGNC_TSV = BASE / "data/external/hgnc_complete_set.txt"
 UNIPROT_TSV = BASE / "data/external/uniprot_human_kinases_mod_res.tsv"

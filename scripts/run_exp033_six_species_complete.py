@@ -23,7 +23,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
 
-BASE = Path("/Users/justin/Desktop/Cancer-Discovery-Lab")
+BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
 EXP028_JSON = BASE / "results/exp028_to_030_reconciliation_size_and_nulls.json"
 OUT_JSON = BASE / "results/exp033_six_species_complete.json"
 

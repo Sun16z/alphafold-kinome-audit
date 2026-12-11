@@ -54,7 +54,7 @@ from pathlib import Path
 
 import numpy as np
 
-BASE = Path(os.environ.get("CDL_BASE", "/Users/justin/Desktop/Cancer-Discovery-Lab"))
+BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
 HUMAN_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
 HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
 UNIPROT_DOM_TSV = BASE / "data/external/uniprot_human_kinases_domains_and_seq.tsv"

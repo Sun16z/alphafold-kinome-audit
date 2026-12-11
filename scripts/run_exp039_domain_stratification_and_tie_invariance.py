@@ -31,7 +31,7 @@ from collections import defaultdict
 from pathlib import Path
 import numpy as np
 
-BASE = Path(os.environ.get("CDL_BASE", "/Users/justin/Desktop/Cancer-Discovery-Lab"))
+BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
 HUMAN_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
 HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
 OMNIPATH_TSV = BASE / "data/external/omnipath_human_enzsub.tsv"

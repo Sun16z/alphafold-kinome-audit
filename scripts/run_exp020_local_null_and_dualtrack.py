@@ -21,7 +21,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
 
-BASE = Path("/Users/justin/Desktop/Cancer-Discovery-Lab")
+BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
 AFK_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
 META_CSV = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
 OUT_JSON = BASE / "results/exp020a_local_null_and_dualtrack.json"

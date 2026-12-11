@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="580" viewBox="0 0 1360 580">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111827; }</style>
+<rect width="1360" height="580" fill="#FFFFFF"/>
+<text x="42" y="40" font-size="15.5" font-weight="700">A. PDHK-Family Enrichment by Structural Region (EXP-041 &amp; EXP-042)</text>
+<text x="42" y="60" font-size="11" fill="#4B5563">Mean Top-10 rate across PDK1-4 &amp; BCKDK on all 211,888 human sites (protein-clustered 95% CIs)</text>
+<line x1="235" y1="88" x2="235" y2="472" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="235" y1="472" x2="735" y2="472" stroke="#1F2937" stroke-width="1.5"/>
+<text x="485.0" y="515" font-size="12.5" font-weight="700" text-anchor="middle">PDHK-Family Mean Top-10 Rate (%)</text>
+<text x="235.0" y="492" font-size="11" text-anchor="middle">0%</text>
+<line x1="313.1" y1="88" x2="313.1" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="313.1" y="492" font-size="11" text-anchor="middle">5%</text>
+<line x1="391.2" y1="88" x2="391.2" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="391.2" y="492" font-size="11" text-anchor="middle">10%</text>
+<line x1="469.4" y1="88" x2="469.4" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="469.4" y="492" font-size="11" text-anchor="middle">15%</text>
+<line x1="547.5" y1="88" x2="547.5" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="547.5" y="492" font-size="11" text-anchor="middle">20%</text>
+<line x1="625.6" y1="88" x2="625.6" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="625.6" y="492" font-size="11" text-anchor="middle">25%</text>
+<line x1="703.8" y1="88" x2="703.8" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="703.8" y="492" font-size="11" text-anchor="middle">30%</text>
+<rect x="235" y="103.0" width="373.3" height="34" fill="#B91C1C" stroke="#1F2937" stroke-width="1"/>
+<line x1="560.9" y1="120.0" x2="658.6" y2="120.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="560.9" y1="115.0" x2="560.9" y2="125.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="658.6" y1="115.0" x2="658.6" y2="125.0" stroke="#111827" stroke-width="1.6"/>
+<text x="666.6" y="124.0" font-size="11" font-weight="700">23.89%</text>
+<text x="225" y="119.0" font-size="11.5" font-weight="700" text-anchor="end">Activation segment</text>
+<text x="225" y="133.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=627 (294 kinases)</text>
+<rect x="235" y="167.0" width="128.1" height="34" fill="#D97706" stroke="#1F2937" stroke-width="1"/>
+<line x1="319.8" y1="184.0" x2="431.4" y2="184.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="319.8" y1="179.0" x2="319.8" y2="189.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="431.4" y1="179.0" x2="431.4" y2="189.0" stroke="#111827" stroke-width="1.6"/>
+<text x="439.4" y="188.0" font-size="11" font-weight="700">8.20%</text>
+<text x="225" y="183.0" font-size="11.5" font-weight="700" text-anchor="end">Kinase dom. (unres.)</text>
+<text x="225" y="197.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=305 (61 kinases)</text>
+<rect x="235" y="231.0" width="107.7" height="34" fill="#F59E0B" stroke="#1F2937" stroke-width="1"/>
+<line x1="324.5" y1="248.0" x2="361.9" y2="248.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="324.5" y1="243.0" x2="324.5" y2="253.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="361.9" y1="243.0" x2="361.9" y2="253.0" stroke="#111827" stroke-width="1.6"/>
+<text x="369.9" y="252.0" font-size="11" font-weight="700">6.89%</text>
+<text x="225" y="247.0" font-size="11.5" font-weight="700" text-anchor="end">Kinase dom. (other)</text>
+<text x="225" y="261.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=824 (218 kinases)</text>
+<rect x="235" y="295.0" width="72.7" height="34" fill="#64748B" stroke="#1F2937" stroke-width="1"/>
+<line x1="286.4" y1="312.0" x2="333.0" y2="312.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="286.4" y1="307.0" x2="286.4" y2="317.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="333.0" y1="307.0" x2="333.0" y2="317.0" stroke="#111827" stroke-width="1.6"/>
+<text x="341.0" y="316.0" font-size="11" font-weight="700">4.65%</text>
+<text x="225" y="311.0" font-size="11.5" font-weight="700" text-anchor="end">Other kinase domains</text>
+<text x="225" y="325.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=770 (PH, C-term)</text>
+<rect x="235" y="359.0" width="11.1" height="34" fill="#2563EB" stroke="#1F2937" stroke-width="1"/>
+<line x1="242.5" y1="376.0" x2="250.5" y2="376.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="242.5" y1="371.0" x2="242.5" y2="381.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="250.5" y1="371.0" x2="250.5" y2="381.0" stroke="#111827" stroke-width="1.6"/>
+<text x="258.5" y="380.0" font-size="11" font-weight="700">0.71%</text>
+<text x="225" y="375.0" font-size="11.5" font-weight="700" text-anchor="end">Unannotated flexible</text>
+<text x="225" y="389.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=7,503 (same kinases)</text>
+<rect x="235" y="423.0" width="6.7" height="34" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/>
+<line x1="241.4" y1="440.0" x2="242.2" y2="440.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="241.4" y1="435.0" x2="241.4" y2="445.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="242.2" y1="435.0" x2="242.2" y2="445.0" stroke="#111827" stroke-width="1.6"/>
+<text x="250.2" y="444.0" font-size="11" font-weight="700">0.43%</text>
+<text x="225" y="439.0" font-size="11.5" font-weight="700" text-anchor="end">Non-kinase substrates</text>
+<text x="225" y="453.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=201,859 (12,587 prots)</text>
+<rect x="438" y="256" width="288" height="202" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>
+<text x="450" y="276" font-size="11.2" font-weight="700" fill="#991B1B">Example: AKT1 T308 (Activation Loop)</text>
+<text x="450" y="292" font-size="9.6" fill="#7F1D1D">Family co-ranking displaces canonical PDPK1:</text>
+<text x="454" y="311.0" font-size="10.2" font-weight="600" fill="#6D28D9">BCKDK (lit.: Tian et al. 2025)</text>
+<text x="714" y="311.0" font-size="10.2" font-weight="700" fill="#6D28D9" text-anchor="end">#3</text>
+<text x="454" y="329.5" font-size="10.2" font-weight="600" fill="#991B1B">PDK1 (Q15118)</text>
+<text x="714" y="329.5" font-size="10.2" font-weight="700" fill="#991B1B" text-anchor="end">#8</text>
+<text x="454" y="348.0" font-size="10.2" font-weight="600" fill="#991B1B">PDK4 (sibling)</text>
+<text x="714" y="348.0" font-size="10.2" font-weight="700" fill="#991B1B" text-anchor="end">#11</text>
+<text x="454" y="366.5" font-size="10.2" font-weight="600" fill="#991B1B">PDK3 (sibling)</text>
+<text x="714" y="366.5" font-size="10.2" font-weight="700" fill="#991B1B" text-anchor="end">#12</text>
+<text x="454" y="385.0" font-size="10.2" font-weight="600" fill="#991B1B">PDK2 (Q15119)</text>
+<text x="714" y="385.0" font-size="10.2" font-weight="700" fill="#991B1B" text-anchor="end">#14</text>
+<text x="454" y="403.5" font-size="10.2" font-weight="600" fill="#1D4ED8">PDPK1 (canonical upstream)</text>
+<text x="714" y="403.5" font-size="10.2" font-weight="700" fill="#1D4ED8" text-anchor="end">#28</text>
+<line x1="450" y1="416" x2="714" y2="416" stroke="#FCA5A5" stroke-width="0.9"/>
+<text x="450" y="432" font-size="9.5" font-weight="700" fill="#7F1D1D">EXP-042: 96.0% (73/76) of act.-seg. BCKDK</text>
+<text x="450" y="446" font-size="9.5" fill="#7F1D1D">Top-10 hits co-rank with ≥1 PDK1-4 sibling.</text>
+<text x="810" y="40" font-size="15.5" font-weight="700">B. Double Dissociation: Self-Assign vs. PDHK Surge</text>
+<text x="810" y="60" font-size="11" fill="#4B5563">Opposite anatomical patterns inside kinase domains vs. outside regions</text>
+<line x1="835" y1="88" x2="835" y2="472" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="835" y1="472" x2="1320" y2="472" stroke="#1F2937" stroke-width="1.5"/>
+<text x="788" y="280.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 788 280.0)">Rate (%)</text>
+<text x="825" y="476.0" font-size="11" text-anchor="end">0%</text>
+<line x1="835" y1="386.7" x2="1320" y2="386.7" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="825" y="390.7" font-size="11" text-anchor="end">20%</text>
+<line x1="835" y1="301.3" x2="1320" y2="301.3" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="825" y="305.3" font-size="11" text-anchor="end">40%</text>
+<line x1="835" y1="216.0" x2="1320" y2="216.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="825" y="220.0" font-size="11" text-anchor="end">60%</text>
+<line x1="835" y1="130.7" x2="1320" y2="130.7" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="825" y="134.7" font-size="11" text-anchor="end">80%</text>
+<text x="970.8" y="494" font-size="12" font-weight="700" text-anchor="middle">Inside Kinase Domain</text>
+<text x="970.8" y="510" font-size="10.2" fill="#4B5563" text-anchor="middle">(Catalytic / Act. Segment)</text>
+<text x="1184.2" y="494" font-size="12" font-weight="700" text-anchor="middle">Outside Kinase Domain</text>
+<text x="1184.2" y="510" font-size="10.2" fill="#4B5563" text-anchor="middle">(Non-Catalytic / Unannot. Flex.)</text>
+<line x1="970.8" y1="256.8" x2="1184.2" y2="172.1" stroke="#1D4ED8" stroke-width="3"/>
+<line x1="970.8" y1="210.8" x2="970.8" y2="303.0" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="965.8" y1="210.8" x2="975.8" y2="210.8" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="965.8" y1="303.0" x2="975.8" y2="303.0" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="1184.2" y1="135.9" x2="1184.2" y2="213.2" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="1179.2" y1="135.9" x2="1189.2" y2="135.9" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="1179.2" y1="213.2" x2="1189.2" y2="213.2" stroke="#1D4ED8" stroke-width="2"/>
+<circle cx="970.8" cy="256.8" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1184.2" cy="172.1" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="958.8" y="246.8" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="end">50.44%</text>
+<text x="1196.2" y="166.1" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="start">70.28%</text>
+<text x="1077.5" y="196.5" font-size="10.8" font-weight="700" fill="#1D4ED8" text-anchor="middle">Self-Assignment (+19.84 pp outside)</text>
+<line x1="970.8" y1="370.1" x2="1184.2" y2="469.0" stroke="#B91C1C" stroke-width="3"/>
+<line x1="970.8" y1="356.3" x2="970.8" y2="383.0" stroke="#B91C1C" stroke-width="2"/>
+<line x1="965.8" y1="356.3" x2="975.8" y2="356.3" stroke="#B91C1C" stroke-width="2"/>
+<line x1="965.8" y1="383.0" x2="975.8" y2="383.0" stroke="#B91C1C" stroke-width="2"/>
+<line x1="1184.2" y1="467.8" x2="1184.2" y2="470.0" stroke="#B91C1C" stroke-width="2"/>
+<line x1="1179.2" y1="467.8" x2="1189.2" y2="467.8" stroke="#B91C1C" stroke-width="2"/>
+<line x1="1179.2" y1="470.0" x2="1189.2" y2="470.0" stroke="#B91C1C" stroke-width="2"/>
+<rect x="965.3" y="364.6" width="11" height="11" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="1178.7" y="463.5" width="11" height="11" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="958.8" y="374.1" font-size="11.5" font-weight="700" fill="#991B1B" text-anchor="end">23.89%</text>
+<text x="1196.2" y="465.0" font-size="11.5" font-weight="700" fill="#991B1B" text-anchor="start">0.71%</text>
+<text x="1077.5" y="401.5" font-size="10.8" font-weight="700" fill="#B91C1C" text-anchor="middle">PDHK Family (-23.18 pp outside)</text>
+<rect x="848" y="96" width="308" height="52" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1"/>
+<circle cx="864" cy="113" r="5" fill="#1D4ED8"/><text x="876" y="117" font-size="10.5" font-weight="600">Bucket B Self-Top-1 (EXP-039, High/VH)</text>
+<rect x="859" y="128" width="10" height="10" fill="#B91C1C"/><text x="876" y="137" font-size="10.5" font-weight="600">PDHK-Family Mean Top-10 (EXP-041, all sites)</text>
+</svg>

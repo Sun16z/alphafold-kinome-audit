@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinase self-assignment and context-dependent PDHK-family ranking in AlphaFold Kinome</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.78in 0.8in 0.82in 0.8in;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 10.4pt;
+      line-height: 1.54;
+      color: #111827;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 28px 16px;
+    }
+    .page-container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 46px 56px 56px 56px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border-radius: 4px;
+    }
+    .print-bar {
+      max-width: 820px;
+      margin: 0 auto 14px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 12.5px;
+      color: #374151;
+    }
+    .print-btn {
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e40af; }
+    .preprint-badge {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #991b1b;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 18.5pt;
+      line-height: 1.24;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 14px 0;
+    }
+    .meta-block {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.5;
+      color: #374151;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+    .meta-block div { margin-bottom: 2px; }
+    .abstract-box {
+      background: #f8fafc;
+      border-left: 3.5px solid #1e3a8a;
+      padding: 14px 18px 10px 18px;
+      margin: 18px 0 22px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .abstract-box h2 {
+      margin-top: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+      font-size: 11.5pt;
+      color: #1e3a8a;
+    }
+    .abstract-box p {
+      font-size: 9.7pt;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 13pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 24px 0 10px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 16px 0 6px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 0 0 10px 0;
+      text-align: justify;
+      hyphens: auto;
+    }
+    ul, ol {
+      margin: 6px 0 12px 0;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+    code {
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    .math {
+      font-family: Georgia, "Times New Roman", serif;
+      white-space: nowrap;
+    }
+    .eq-block {
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 10.5pt;
+      margin: 12px 0;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 16px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.6pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    thead th {
+      border-top: 1.5px solid #1e293b;
+      border-bottom: 1.5px solid #1e293b;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+    tbody tr:last-child td {
+      border-bottom: 1.5px solid #1e293b;
+    }
+    th.txt, td.txt { text-align: left; }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .figures-section {
+      margin-top: 24px;
+    }
+    .pub-figure {
+      margin: 18px 0 24px 0;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .svg-wrap {
+      width: 100%;
+      margin-bottom: 8px;
+    }
+    .pub-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    figcaption {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.8pt;
+      line-height: 1.45;
+      color: #334155;
+      text-align: left;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 9.8pt; }
+      .print-bar { display: none !important; }
+      .page-container {
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .abstract-box { background: #f8fafc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      code { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>CDL-006 bioRxiv Preprint Preview</strong> (Figures 1-4 embedded as lossless vector SVGs)</span>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF (Cmd+P)</button>
+  </div>
+  <article class="page-container">
+    <div class="preprint-badge">bioRxiv Preprint Manuscript &bull; Independent Methodological Audit</div>
+    <h1>Kinase self-assignment and context-dependent PDHK-family ranking in AlphaFold Kinome</h1>
+    <div class="meta-block">
+      <div><strong>Justin Sun</strong></div>
+<div>Independent Researcher (ORCID: <code>0009-0008-2077-3920</code>)</div>
+<div><em>Target Preprint Server:</em> bioRxiv (Bioinformatics / Systems Biology)</div>
+<div><em>Repository:</em> <code>Sun16z/alphafold-kinome-audit</code> (<code>CDL-006</code>, <code>v2.0</code>)</div>
+    </div>
+    <div class="abstract-box"><h2>Abstract</h2>
+<p>AlphaFold Kinome (AFK; Basu et al., 2026) provides structure-based kinase-substrate predictions across 548,045 Ser/Thr phosphosites and 1,303 kinases in six eukaryotes, substantially improving held-out ranking over sequence-motif models (official median true-kinase rank 12.0 vs. 33.0). However, its post-hoc ranking behavior on kinase-on-kinase signaling has not been independently audited. Across all 154,683,151 pairwise AFK predictions, a bidirectionally cleaned human OmniPath reference set (6,131 sites, 12,569 pairs, 193 kinases), UniProt catalytic-domain annotations, HGNC nomenclature tables, and Johnson et al. (2023) Ser/Thr position-specific scoring matrices (PSSMs), we identify two independent, doubly dissociated structural-ranking behaviors alongside a global normalization pitfall. First, on human kinase substrates with annotated external regulators (<code>Bucket B</code>, high/very-high confidence, <code>n=362</code> sites / 152 proteins), AFK ranks the substrate kinase itself first in <code>64.09%</code> (<code>95% CI [56.48%, 70.91%]</code>), limiting raw external Top-1 recall to <code>19.06%</code> (<code>[14.15%, 24.71%]</code>). Separating external candidates into a dedicated track (<code>Dual-Track</code>) raises external Top-1 recall from <code>19.06%</code> to <code>41.44%</code> (<code>[35.29%, 47.85%]</code>; <code>+22.38 pp [+17.49, +27.51]</code>). Crucially, self-assignment is stronger <em>outside</em> catalytic domains (<code>70.28%</code>, <code>n=249</code>) than inside (<code>50.44%</code>, <code>n=113</code>), and is specific to AFK: on the exact 302-kinase overlap with The Kinase Library (<code>n=338</code> high/very-high; <code>n=577</code> unconditioned across all tiers), AFK self-assigns in <code>65.09%</code> (<code>69.67%</code> all-tier) versus <code>1.18%</code> (<code>1.04%</code> all-tier) for PSSMs, and <code>Dual-Track</code> lifts AFK external Top-1 (<code>42.31%</code> high/very-high; <code>32.41%</code> all-tier) far above PSSM percentiles (<code>7.69%</code> / <code>7.11%</code>). Second, in the opposite anatomical direction, the entire pyruvate dehydrogenase kinase (PDHK) family (<code>PDK1-4</code>, <code>BCKDK</code>) is strongly enriched specifically inside kinase activation segments (<code>23.89% [20.86%, 27.11%]</code> mean Top-10 rate across <code>n=627</code> sites), yet drops to <code>0.71% [0.48%, 0.99%]</code> (<code>n=7,503</code>) on unannotated flexible regions of the same kinase proteins, near the non-kinase baseline (<code>0.43% [0.41%, 0.46%]</code>, <code>n=201,859</code>). Non-colliding structural siblings (<code>PDK3</code>, <code>PDK4</code>, <code>BCKDK</code>) exhibit the same surge, contradicting a <code>PDK1</code>/<code>PDPK1</code> alias-contamination mechanism. Critically, while peer-reviewed studies document cytosolic noncanonical <code>BCKDK</code> activity (including <code>AKT1 T308/S473</code>, <code>MEK1 S221/S222</code>, and <code>ACLY S455</code>), a targeted literature and co-ranking audit (<code>EXP-042</code>) shows that AFK misses <code>BCKDK</code> on <code>AKT1 S473</code> (<code>#27</code>), <code>MEK1 S218/S222</code> (<code>#36/#25</code>), <code>ACLY S455</code> (<code>#95</code>), and canonical <code>BCKDHA</code> (<code>#38-#45</code>), while <code>96.05%</code> (<code>73/76</code>) of activation-segment <code>BCKDK</code> Top-10 hits co-rank with <code>&gt;=1</code> <code>PDK1-4</code> sibling (<code>55.26%</code> with all four, vs. <code>65.04%</code> <code>BCKDK</code>-solo proteome-wide; e.g., on <code>AKT1 T308</code>, <code>BCKDK #3</code> co-ranks with <code>PDK1-4 #8-#14</code> ahead of canonical <code>PDPK1 #28</code>). Finally, global score normalizations (<code>Z-score</code>, <code>Lift</code>, <code>Percentile</code>) strictly degrade both site-level and kinase-macro Top-10 recall relative to raw scores (<code>75.89%</code> / <code>44.12%</code>), while Basu et al. worst-case tie-breaking leaves all metrics invariant (<code>delta = 0.0000 pp</code>). These findings establish three zero-cost usage rules for researchers querying AFK: retain raw scores, apply <code>Dual-Track</code> separation on all kinase substrates, and use context-aware PDHK-family flagging (a separate noncanonical track rather than blind filtering) when interpreting kinase-domain activation-segment predictions.</p>
+</div>
+<h2>1. Introduction</h2>
+<p>Mapping kinase-substrate relationships is central to dissecting eukaryotic signaling networks and oncogenic cascades. The December 2026 release of AlphaFold Kinome (AFK; Basu et al., 2026) represents a major advance in structure-based kinome profiling, releasing 154,683,151 pairwise Ser/Thr phosphorylation predictions across six eukaryotic species (<em>H. sapiens</em>, <em>M. musculus</em>, <em>C. elegans</em>, <em>D. melanogaster</em>, <em>S. cerevisiae</em>, and <em>S. pombe</em>) using an AlphaFold3-derived co-folding architecture trained on curated human and mouse pairs (GPS 6.0 and Sugiyama et al. self-training pairs; Basu et al., 2026, pp. 4, 11). On DeepMind&#x27;s held-out human benchmark (<code>n=617</code> sites, <code>935</code> interactions, <code>K=372</code> kinases), AFK improved median true-kinase rank (MTKR) from <code>33.0</code> for The Kinase Library PSSM baseline (<code>31</code> on Basu et al.&#x27;s 310-kinase PSSM-covered subset) to <code>12.0</code> (<code>Acc@10 = 47.00%</code> vs. <code>29.98%</code>; Table 1, p. 12).</p>
+<p>Because AFK&#x27;s model weights and supervised training labels are not publicly released, independent external evaluation must audit the published proteome-wide score matrices directly. In particular, kinase-on-kinase regulation (cascades such as PI3K-PDPK1-AKT/SGK/PKC and MAPK signaling) poses unique interpretive challenges for structure-based predictors: kinase substrates themselves possess catalytic pockets and conserved activation segments, and AFK explicitly predicts biochemical phosphorylation compatibility rather than subcellular co-localization. Furthermore, practitioners routinely apply post-hoc score normalizations (<code>Z-score</code>, <code>Lift</code>, or per-kinase <code>Percentile</code> scaling) to counterbalance kinase-level score concentration.</p>
+<p>Here we present the first independent, proteome-wide methodological audit of AFK across all six species. Rather than attempting to estimate out-of-sample generalization on overlapping literature databases, we characterize AFK&#x27;s post-hoc ranking geometry, benchmark it head-to-head against sequence-motif PSSMs (Johnson et al., 2023), stratify its behavior by UniProt catalytic domains and sequence-defined activation segments, audit HGNC symbol collisions in OmniPath, evaluate family-wide PDHK co-ranking against emerging noncanonical BCKDK literature, and test simple, zero-cost post-processing rules.</p>
+<h2>2. Results</h2>
+<h3>2.1 Kinase self-assignment suppresses external regulators across both catalytic and non-catalytic regions</h3>
+<p>To quantify how AFK ranks external upstream kinases when the substrate is itself a kinase, we evaluated human kinase phosphosites in the bidirectionally cleaned OmniPath reference set (<code>6,131</code> sites, <code>12,569</code> pairs, <code>193</code> kinases with <code>&gt;=5</code> sites) that carry at least one annotated external kinase (<code>Bucket B</code>). Among <code>362</code> high and very-high confidence (<code>high+vh</code>, <code>ETD &gt;= 2.25</code>) <code>Bucket B</code> sites across <code>152</code> substrate kinases (<code>EXP-039</code>), AFK ranked the substrate kinase itself first (<code>Self-Top-1</code>) in <code>64.09%</code> (<code>95% CI [56.48%, 70.91%]</code>, substrate-protein-clustered bootstrap, <code>B=2,000</code>, <code>seed=42</code>) and within the Top-10 in <code>90.88%</code> (<code>[85.98%, 94.87%]</code>). Consequently, an annotated external kinase ranked first (<code>Raw Ext Top-1</code>) in only <code>19.06%</code> (<code>[14.15%, 24.71%]</code>). Separating self-phosphorylation into its own column and ranking external candidates on a dedicated track (<code>Dual-Track</code>; formal definition in Methods) raised external Top-1 recall from <code>19.06%</code> to <code>41.44%</code> (<code>[35.29%, 47.85%]</code>; paired gain <code>+22.38 pp [+17.49, +27.51]</code>). Across all confidence tiers (<code>n=620</code> sites, <code>191</code> proteins; <code>EXP-039</code>), <code>Self-Top-1</code> reached <code>69.03%</code> (<code>[63.13%, 74.57%]</code>), <code>Raw Ext Top-1</code> was <code>14.52%</code> (<code>[10.99%, 18.31%]</code>), and <code>Dual-Track</code> rose to <code>32.26%</code> (<code>[27.80%, 37.02%]</code>; gain <code>+17.74 pp [+14.29, +21.32]</code>).</p>
+<p>A natural structural explanation is that self-assignment reflects geometric compatibility between a kinase&#x27;s active site and its own catalytic-domain activation loop. We directly tested this hypothesis by stratifying all <code>372</code> human AFK kinases using UniProt reviewed <code>Domain [FT]</code> catalytic-domain coordinates (<code>371/372</code> kinases annotated across six catalytic domain note categories; only <code>Q14296</code>/<code>FASTK</code> lacks a canonical catalytic domain; <code>EXP-039</code>). Across all <code>high+vh</code> human kinase sites (<code>n=3,394</code>), <code>Self-Top-1</code> was higher inside catalytic domains (<code>79.75% [75.58%, 83.95%]</code>, <code>n=652</code>, <code>229</code> proteins) but remained substantial outside catalytic domains (<code>60.07% [55.27%, 65.25%]</code>, <code>n=2,742</code>, <code>292</code> proteins; difference <code>+19.69 pp [+13.38, +25.71]</code>). On <code>Bucket B</code> (<code>high+vh</code>), the pattern reversed (<code>Figure 3A</code>): external-regulator suppression was <strong>more severe outside catalytic domains</strong> (<code>n=249</code>, <code>109</code> proteins: <code>Self-Top-1 = 70.28% [60.66%, 78.78%]</code>, <code>Raw Ext Top-1 = 12.45% [7.23%, 19.05%]</code>, <code>Dual-Track = 35.34% [27.80%, 43.06%]</code>, gain <code>+22.89 pp [+16.60, +28.76]</code>) than inside catalytic domains (<code>n=113</code>, <code>80</code> proteins: <code>Self-Top-1 = 50.44% [39.62%, 61.21%]</code>, <code>Raw Ext Top-1 = 33.63% [24.58%, 43.59%]</code>, <code>Dual-Track = 54.87% [44.55%, 65.96%]</code>, gain <code>+21.24 pp [+12.61, +30.56]</code>). Thus, self-assignment is not confined to activation-loop geometry, and <code>Dual-Track</code> yields consistent <code>+21</code> to <code>+23 pp</code> gains across the entire kinase sequence.</p>
+<h3>2.2 Self-assignment is specific to AFK and absent in sequence-motif PSSMs</h3>
+<p>To test whether high <code>Self-Top-1</code> simply reflects local sequence-motif similarity between a kinase and its own phosphosites, we conducted a head-to-head comparison against The Kinase Library Ser/Thr PSSMs (Johnson et al., 2023, Supplementary Table 2, <code>ser_thr_all_norm_scaled_matrice</code>; <code>EXP-040</code>). Johnson et al. (2023) provide <code>303</code> human Ser/Thr PSSMs, of which <code>302</code> map 1-to-1 to AFK&#x27;s <code>372</code> human kinases (<code>K_common = 302</code>, excluding secreted <code>FAM20C</code>, which is absent from AFK; note that Johnson et al. labels <code>O15530</code> as <code>PDK1</code> and <code>Q15118</code> as <code>PDHK1</code>, both explicitly disambiguated). Note that Basu et al. Table 1&#x27;s <code>MTKR = 31</code> was computed on their own <code>310</code>-kinase PSSM-covered subset, which differs from our <code>K_common = 302</code> overlap and is not directly comparable. Evaluating both models on the identical <code>K_common = 302</code> kinase set across both <code>Bucket B high+vh</code> (<code>n=338</code> sites, <code>140</code> proteins; <code>Figure 3B</code>) and unconditioned <code>Bucket B all_tiers</code> (<code>n=577</code> sites, <code>174</code> proteins, independent of AFK confidence tier) revealed the same stark divergence:</p>
+<table><thead><tr>
+<th class="txt">Model (<code>K_common=302</code>, <code>Bucket B</code>)</th>
+<th class="num">Self-Top-1 (95% CI)</th>
+<th class="num">Self-Top-10 (95% CI)</th>
+<th class="num">Raw Ext Top-1 (95% CI)</th>
+<th class="num">Dual-Track Ext Top-1 (95% CI)</th>
+<th class="num">Dual-Track Gain</th>
+</tr></thead><tbody>
+<tr>
+<td class="txt">AFK (<code>high+vh</code>, <code>n=338</code>)</td>
+<td class="num">65.09% <code>[57.10, 72.37]</code></td>
+<td class="num">90.53% <code>[85.49, 94.63]</code></td>
+<td class="num">18.05% <code>[13.06, 23.32]</code></td>
+<td class="num">42.31% <code>[36.03, 48.73]</code></td>
+<td class="num">+24.26 pp <code>[+18.64, +29.67]</code></td>
+</tr>
+<tr>
+<td class="txt">PSSM Raw <span class="math">log<sub>2</sub></span> (<code>high+vh</code>, <code>n=338</code>)</td>
+<td class="num">1.18% <code>[0.27, 2.50]</code></td>
+<td class="num">4.44% <code>[2.46, 6.94]</code></td>
+<td class="num">9.17% <code>[5.52, 13.12]</code></td>
+<td class="num">9.47% <code>[5.81, 13.47]</code></td>
+<td class="num">+0.30 pp <code>[0.00, +0.99]</code></td>
+</tr>
+<tr>
+<td class="txt">PSSM Per-kinase %ile (<code>high+vh</code>, <code>n=338</code>)</td>
+<td class="num">1.18% <code>[0.27, 2.49]</code></td>
+<td class="num">4.14% <code>[2.30, 6.40]</code></td>
+<td class="num">7.69% <code>[4.47, 10.96]</code></td>
+<td class="num">7.69% <code>[4.47, 10.96]</code></td>
+<td class="num">0.00 pp <code>[0.00, 0.00]</code></td>
+</tr>
+<tr>
+<td class="txt">AFK (<code>all_tiers</code>, <code>n=577</code>)</td>
+<td class="num">69.67% <code>[63.63, 75.43]</code></td>
+<td class="num">87.87% <code>[83.22, 92.03]</code></td>
+<td class="num">13.34% <code>[9.83, 17.11]</code></td>
+<td class="num">32.41% <code>[27.66, 37.43]</code></td>
+<td class="num">+19.06 pp <code>[+15.09, +23.17]</code></td>
+</tr>
+<tr>
+<td class="txt">PSSM Raw <span class="math">log<sub>2</sub></span> (<code>all_tiers</code>, <code>n=577</code>)</td>
+<td class="num">0.87% <code>[0.17, 1.94]</code></td>
+<td class="num">4.68% <code>[2.80, 7.12]</code></td>
+<td class="num">9.36% <code>[6.73, 12.34]</code></td>
+<td class="num">9.71% <code>[7.05, 12.68]</code></td>
+<td class="num">+0.35 pp <code>[0.00, +0.91]</code></td>
+</tr>
+<tr>
+<td class="txt">PSSM Per-kinase %ile (<code>all_tiers</code>, <code>n=577</code>)</td>
+<td class="num">1.04% <code>[0.18, 2.07]</code></td>
+<td class="num">4.85% <code>[2.91, 7.28]</code></td>
+<td class="num">7.11% <code>[4.84, 9.58]</code></td>
+<td class="num">7.28% <code>[5.01, 9.78]</code></td>
+<td class="num">+0.17 pp <code>[0.00, +0.55]</code></td>
+</tr>
+</tbody></table>
+<p>On <code>Bucket B high+vh</code>, AFK exceeded PSSM percentile <code>Self-Top-1</code> by <code>+63.91 pp</code> (<code>95% CI [+55.95, +71.43]</code>), and by <code>+68.91 pp</code> (<code>[+58.43, +78.11]</code>; <code>69.75%</code> vs. <code>0.84%</code>) outside catalytic domains. Critically, the unconditioned <code>all_tiers</code> comparison (<code>n=577</code>, avoiding any conditioning on AFK&#x27;s own confidence filter) confirmed the same gap: AFK exceeded PSSM percentile <code>Self-Top-1</code> by <code>+68.63 pp</code> (<code>[+62.41, +74.56]</code>), and <code>Dual-Track</code> lifted AFK external Top-1 (<code>32.41%</code>) above PSSM percentiles (<code>7.11%</code>) by <code>+25.30 pp</code> (<code>[+20.66, +30.29]</code>). Across all <code>2,845</code> <code>high+vh</code> human kinase sites in <code>K_common</code>, PSSM <code>Self-Top-1</code> was only <code>0.77%</code> (raw) and <code>0.46%</code> (percentile) versus <code>66.78%</code> for AFK. While <code>Dual-Track</code> had virtually no effect on PSSMs (<code>+0.30 pp</code> / <code>0.00 pp</code> in <code>high+vh</code>; <code>+0.35 pp</code> / <code>+0.17 pp</code> in <code>all_tiers</code>), applying <code>Dual-Track</code> to AFK lifted external Top-1 recall to <code>42.31%</code> in <code>high+vh</code>, outperforming PSSM percentiles (<code>7.69%</code>) by <code>+34.62 pp</code> (<code>[+28.57, +41.21]</code>). These results contradict sequence-motif similarity as the driver of self-assignment and show that <code>Dual-Track</code> unlocks AFK&#x27;s full advantage over sequence baselines on kinase substrates regardless of confidence-tier conditioning.</p>
+<h3>2.3 ETD threshold fragility, cross-species patterns, and autophosphorylation discrimination</h3>
+<p>Excluding the self-kinase from human <code>high+vh</code> <code>Self-Top-1</code> sites (<code>n=2,167</code>, <code>314</code> proteins, <code>ETD &gt;= 2.25</code>; computed directly on the full human AFK matrix, independent of OmniPath) caused <code>49.84%</code> to fall below the <code>2.25</code> threshold (<code>EXP-035</code>, <code>Figure 2B</code>). This drop exceeded ETD-bin-matched (<code>0.05</code> bin width) non-kinase <code>high+vh</code> Top-1 removal controls (<code>41.53%</code>) by <code>+8.31 pp</code> (<code>95% CI [+7.11, +9.64]</code>, two-sample protein-clustered bootstrap) and ETD-bin-matched kinase <code>Ext-Top-1</code> controls (<code>41.94%</code>) by <code>+7.90 pp</code> (<code>[+5.61, +10.21]</code>).</p>
+<p>Across all six eukaryotic species (<code>548,045</code> sites; <code>EXP-033</code>, <code>Figure 1A</code>), <code>high+vh</code> <code>Self-Top-1</code> ranged from <code>58.21%</code> (<em>C. elegans</em>, <code>K=191</code>) to <code>87.30%</code> (<em>S. pombe</em>, <code>K=109</code>). After analytic adjustment for candidate-kinome size relative to human (<code>K=372</code>), positive self-assignment residuals were largest in <em>S. pombe</em> under both <code>high+vh</code> (<code>+15.73 pp</code>) and all-tier (<code>+9.93 pp</code>) definitions, whereas <em>S. cerevisiae</em> showed a positive residual only in <code>high+vh</code> (<code>+7.26 pp</code> vs. <code>+0.64 pp</code> all-tier), indicating sensitivity to confidence-tier filtering.</p>
+<p>Using strict experimental UniProt <code>ECO:0000269</code> autophosphorylation annotations (<code>n=205</code> sites in AFK) against cleaned OmniPath (<code>EXP-035</code>, <code>Figure 1B</code>), <code>Self-Top-1</code> was higher for <code>A-only</code> autophosphorylation sites (<code>83.22%</code>, <code>124/149</code>) than for <code>Unlabeled</code> kinase sites (<code>58.36%</code>, <code>5,404/9,260</code>). However, within <code>high+vh</code> <code>Self-Top-1</code> sites overall, the raw score margin <span class="math"><i>D</i>(<i>s</i>) = <i>p</i><sub>self</sub> &minus; max<sub><i>k</i> &ne; self</sub> <i>p</i><sub><i>k</i></sub></span> showed no evidence of separating <code>A-only</code> (<code>47</code> sites / <code>24</code> proteins) from <code>B-only</code> (<code>210</code> sites / <code>105</code> proteins; protein-clustered AUROC <code>0.5001 [0.3573, 0.5971]</code>). Domain stratification (<code>EXP-039</code>) clarified why: across all <code>high+vh</code> sites, <span class="math"><i>D</i>(<i>s</i>)</span> separated <code>A-only</code> from <code>B-only</code> inside catalytic domains (<code>AUROC = 0.7837 [0.7023, 0.8638]</code>, <code>n=24</code> vs. <code>99</code>) where external kinases compete strongly, but collapsed to chance outside catalytic domains (<code>AUROC = 0.5509 [0.3152, 0.6982]</code>, <code>n=32</code> vs. <code>234</code>).</p>
+<h3>2.4 PDHK-family activation-segment enrichment, noncanonical BCKDK literature, and HGNC alias audit</h3>
+<p>Symbol ambiguity between mitochondrial pyruvate dehydrogenase kinase 1 (<code>PDK1</code>, <code>Q15118</code>) and cytoplasmic 3-phosphoinositide-dependent protein kinase 1 (<code>PDPK1</code>, <code>O15530</code>) is a previously documented nomenclature hazard in biomedical literature and reagent catalogs (Kociper et al., 2026). In human OmniPath, bidirectional cleaning removed <code>48</code> forward mitochondrial <code>PDK1-4 -&gt; non-PDH</code> rows and <code>3</code> reverse <code>O15530 -&gt; PDHA1</code> (<code>S232</code>, <code>S293</code>, <code>S300</code>) rows, leaving <code>Raw</code> AFK benchmark metrics invariant (<code>&lt;=0.1 pp</code>; <code>EXP-036</code>). A full 372-kinase HGNC + UniProt alias scan (<code>EXP-038</code>, <code>372/372</code> mapped) identified <code>23</code> intra-AFK colliding pairs (<code>15</code> sharing OmniPath sites), of which only three crossed kinase groups: <code>PDPK1</code>/<code>PDK1</code> (<code>32</code> shared sites), <code>PAK1</code> (<code>Q13153</code>, STE) vs. <code>PKN1</code> (<code>Q16512</code>, AGC) via HGNC alias <code>PAK1</code> (<code>13</code> shared sites, <code>13/13</code> imported into <code>PKN1</code> via <code>ProtMapper</code>, flagged as a candidate secondary collision), and <code>AURKA</code>/<code>PKN2</code> via <code>STK7</code> (<code>1</code> site).</p>
+<p>Crucially, two pre-specified controls <strong>contradicted</strong> the hypothesis that AFK&#x27;s high ranking of <code>Q15118</code> on AGC substrates is driven by <code>PDK1</code> alias contamination in AFK&#x27;s training set:</p>
+<ol>
+<li>On alias-free <code>O15530</code> substrates in OmniPath (<code>n=31</code> sites, <code>15</code> proteins; <code>EXP-036</code>), the best mitochondrial PDK (<code>Q15118|Q15119</code>) still entered the Top-10 in <code>32.26%</code> (<code>95% CI [15.25%, 68.42%]</code>) versus <code>1.44%</code> proteome-wide background, and the protein-clustered alias-vs-control contrast (<code>+27.74 pp [-13.54, +56.47]</code>) spanned zero. Excluding <code>MAPT</code> (<code>P10636</code>, which accounts for <code>13/31</code> clean control sites) narrowed this protein-clustered contrast further to <code>+10.00 pp [-24.04, +40.72]</code> (<code>n=18</code> control sites / <code>14</code> proteins).</li>
+<li>Across all <code>211,888</code> human sites using non-colliding structural siblings of <code>Q15118</code> (<code>PDK3</code>/<code>Q15120</code>, <code>PDK4</code>/<code>Q16654</code>, <code>BCKDK</code>/<code>O14874</code>) as negative controls (<code>EXP-037</code>), clean siblings themselves reached high Top-10 rates on AGC activation loops (<code>n=130</code> sites / <code>42</code> proteins): <code>PDK3</code> <code>45.38% [35.92%, 53.96%]</code> (vs. <code>0.46%</code> background), <code>PDK4</code> <code>46.92% [38.57%, 54.31%]</code> (vs. <code>0.56%</code>), <code>BCKDK</code> <code>28.46% [21.90%, 35.61%]</code> (vs. <code>0.23%</code>), and <code>PDK1</code> <code>57.69% [48.44%, 65.87%]</code> (vs. <code>1.42%</code>), all exceeding canonical <code>PDPK1</code> (<code>24.62% [15.22%, 35.82%]</code> vs. <code>1.72%</code>). On <code>AKT1 T308</code>, all five PDHK-family kinases ranked <code>#3-#14</code> ahead of <code>PDPK1</code> (<code>#28</code>), with <code>BCKDK</code> ranked <code>#3</code> (<code>Figure 4A</code> inset). Moreover, <code>Q15118</code>&#x27;s excess over its siblings on AGC activation loops (<code>+17.44 pp [11.76, 23.64]</code>) matched its excess on non-AGC activation loops (<code>+19.65 pp [15.97, 23.20]</code>, <code>n=497</code> sites / <code>177</code> proteins), which <code>PDPK1</code> does not phosphorylate.</li>
+</ol>
+<p>Stratifying all <code>211,888</code> human sites by structural region (<code>EXP-041</code>, <code>Figure 4A</code>) showed that this PDHK-family surge is <strong>concentrated in kinase domains, particularly activation segments</strong>, rather than representing a generic flexible-loop artifact:</p>
+<table><thead><tr>
+<th class="txt">Structural Site Class (All Human AFK Sites)</th>
+<th class="num">Sites</th>
+<th class="num">PDHK-Family Mean Top-10 Rate (95% CI)</th>
+</tr></thead><tbody>
+<tr>
+<td class="txt">Kinase activation segment (294 resolved kinases)</td>
+<td class="num">627</td>
+<td class="num">23.89% <code>[20.86, 27.11]</code></td>
+</tr>
+<tr>
+<td class="txt">Kinase domain, other positions</td>
+<td class="num">824</td>
+<td class="num">6.89% <code>[5.73, 8.12]</code></td>
+</tr>
+<tr>
+<td class="txt">Kinase domain, activation segment unresolved (61 kinases)</td>
+<td class="num">305</td>
+<td class="num">8.20% <code>[5.43, 12.57]</code></td>
+</tr>
+<tr>
+<td class="txt">Other annotated domains on kinases (PH, AGC C-term, etc.)</td>
+<td class="num">770</td>
+<td class="num">4.65% <code>[3.29, 6.27]</code></td>
+</tr>
+<tr>
+<td class="txt">Unannotated flexible regions on the <em>same</em> kinases</td>
+<td class="num">7,503</td>
+<td class="num">0.71% <code>[0.48, 0.99]</code></td>
+</tr>
+<tr>
+<td class="txt">Non-kinase substrates</td>
+<td class="num">201,859</td>
+<td class="num">0.43% <code>[0.41, 0.46]</code></td>
+</tr>
+</tbody></table>
+<p>Activation segments exceeded same-protein unannotated flexible regions by <code>+23.18 pp [20.22, 26.37]</code> and other kinase-domain positions by <code>+17.00 pp [13.72, 20.46]</code>. Together, <code>EXP-039</code> and <code>EXP-041</code> reveal a clean <strong>double dissociation</strong> (<code>Figure 4B</code>): kinase self-assignment is stronger <em>outside</em> catalytic domains (<code>70.28%</code> vs. <code>50.44%</code>), whereas PDHK-family enrichment occurs <em>inside</em> kinase domains (especially activation segments, <code>23.89%</code>) and collapses on unannotated flexible regions (<code>0.71%</code>).</p>
+<p><strong>Biological context and family co-ranking audit (<code>EXP-042</code>):</strong> Interpreting <code>BCKDK #3</code> on <code>AKT1 T308</code> requires biological caution. Peer-reviewed studies show that <code>BCKDK</code> is not strictly confined to the mitochondrial matrix: subcellular fractionation demonstrates dual mitochondrial and cytosolic pools regulating cytosolic ATP-citrate lyase (<code>ACLY</code>; White et al., 2018), co-IP and in vitro kinase assays report direct <code>BCKDK</code> phosphorylation of <code>MEK1</code> at <code>Ser221</code> (canonical UniProt <code>S222</code>; Xue et al., 2017), and a recent study in renal cell carcinoma reports <code>BCKDK</code>-mediated phosphorylation of <code>AKT1</code> at <code>Thr308</code> and <code>Ser473</code> independently of <code>PDPK1</code>/PI3K expression (Tian et al., 2025). Accordingly, <code>BCKDK #3</code> on <code>AKT1 T308</code> cannot be dismissed a priori as a cross-compartment false positive. To test whether AFK&#x27;s activation-segment surge reflects <code>BCKDK</code>-specific noncanonical biology or a family-wide PDHK fold effect, we audited all five PDHK members across literature-supported noncanonical <code>BCKDK</code> sites, canonical mitochondrial substrates, and all <code>211,888</code> human sites (<code>EXP-042</code>):</p>
+<table><thead><tr>
+<th class="txt">Substrate Site (<code>EXP-042</code>)</th>
+<th class="txt">Context</th>
+<th class="num"><code>BCKDK</code></th>
+<th class="num"><code>PDK1</code></th>
+<th class="num"><code>PDK2</code></th>
+<th class="num"><code>PDK3</code></th>
+<th class="num"><code>PDK4</code></th>
+<th class="txt">Canonical Comparator</th>
+</tr></thead><tbody>
+<tr>
+<td class="txt"><code>AKT1 T308</code> (Act. seg.)</td>
+<td class="txt">Noncanonical lit. (Tian 2025)</td>
+<td class="num"><code>#3</code></td>
+<td class="num"><code>#8</code></td>
+<td class="num"><code>#14</code></td>
+<td class="num"><code>#12</code></td>
+<td class="num"><code>#11</code></td>
+<td class="txt"><code>PDPK1 #28</code></td>
+</tr>
+<tr>
+<td class="txt"><code>AKT1 S473</code> (C-term)</td>
+<td class="txt">Noncanonical lit. (Tian 2025)</td>
+<td class="num"><code>#27</code></td>
+<td class="num"><code>#5</code></td>
+<td class="num"><code>#12</code></td>
+<td class="num"><code>#7</code></td>
+<td class="num"><code>#6</code></td>
+<td class="txt"><code>PDPK1 #2</code>, <code>MTOR #13</code></td>
+</tr>
+<tr>
+<td class="txt"><code>MEK1 S218</code> (Act. seg.)</td>
+<td class="txt">MAPK cascade</td>
+<td class="num"><code>#36</code></td>
+<td class="num"><code>#19</code></td>
+<td class="num"><code>#33</code></td>
+<td class="num"><code>#27</code></td>
+<td class="num"><code>#28</code></td>
+<td class="txt"><code>BRAF #3</code>, <code>RAF1 #5</code></td>
+</tr>
+<tr>
+<td class="txt"><code>MEK1 S222</code> (Act. seg.)</td>
+<td class="txt">Noncanonical lit. (Xue 2017)</td>
+<td class="num"><code>#25</code></td>
+<td class="num"><code>#13</code></td>
+<td class="num"><code>#23</code></td>
+<td class="num"><code>#19</code></td>
+<td class="num"><code>#22</code></td>
+<td class="txt"><code>BRAF #1</code>, <code>RAF1 #3</code></td>
+</tr>
+<tr>
+<td class="txt"><code>ACLY S455</code> (Cytosolic)</td>
+<td class="txt">Noncanonical lit. (White 2018)</td>
+<td class="num"><code>#95</code></td>
+<td class="num"><code>#54</code></td>
+<td class="num"><code>#132</code></td>
+<td class="num"><code>#97</code></td>
+<td class="num"><code>#77</code></td>
+<td class="txt"><code>PDPK1 #18</code></td>
+</tr>
+<tr>
+<td class="txt"><code>PDHA1 S293</code> (Mito.)</td>
+<td class="txt">Canonical PDK1-4 substrate</td>
+<td class="num"><code>#19</code></td>
+<td class="num"><code>#11</code></td>
+<td class="num"><code>#10</code></td>
+<td class="num"><code>#8</code></td>
+<td class="num"><code>#9</code></td>
+<td class="txt"><code>PDPK1 #104</code></td>
+</tr>
+<tr>
+<td class="txt"><code>BCKDHA S337</code> / <code>S347</code> (Mito.)</td>
+<td class="txt">Canonical BCKDK substrate</td>
+<td class="num"><code>#45</code> / <code>#38</code></td>
+<td class="num"><code>#19</code> / <code>#28</code></td>
+<td class="num"><code>#50</code> / <code>#54</code></td>
+<td class="num"><code>#67</code> / <code>#50</code></td>
+<td class="num"><code>#44</code> / <code>#46</code></td>
+<td class="txt"><code>PDPK1 #171</code> / <code>#119</code></td>
+</tr>
+</tbody></table>
+<p>Two findings resolve the interpretation cleanly. First, AFK does not selectively recover noncanonical <code>BCKDK</code> biology: <code>BCKDK</code> falls well outside Top-10 on <code>AKT1 S473</code> (<code>#27</code>), <code>MEK1 S218/S222</code> (<code>#36/#25</code>), <code>ACLY S455</code> (<code>#95</code>), and even its own canonical mitochondrial substrate <code>BCKDHA</code> (<code>#38-#45</code>, best rank <code>#20</code> on <code>T338</code>). Second, co-ranking structure separates activation segments sharply from the rest of the proteome: across all <code>211,888</code> human sites, <code>65.04%</code> (<code>320/492</code>) of <code>BCKDK</code> Top-10 hits are <code>BCKDK</code>-solo (zero <code>PDK1-4</code> in Top-10), with <code>34.96%</code> (<code>172/492</code>) co-ranking with <code>&gt;=1</code> <code>PDK1-4</code> sibling. Inside kinase activation segments (<code>n=627</code>), however, <strong><code>96.05%</code> (<code>73/76</code>) of <code>BCKDK</code> Top-10 hits co-rank with <code>&gt;=1</code> <code>PDK1-4</code> sibling</strong>, <code>80.26%</code> (<code>61/76</code>) co-rank with <code>&gt;=2</code> siblings, and <code>55.26%</code> (<code>42/76</code>) co-rank with <strong>all four <code>PDK1-4</code> siblings simultaneously</strong> (only <code>3.95%</code>, <code>3/76</code>, are solo). Thus, while individual <code>BCKDK</code> predictions such as <code>AKT1 T308</code> (<code>#3</code>) align with emerging noncanonical evidence, AFK&#x27;s activation-segment enrichment operates as a family-wide PDHK fold cluster that routinely displaces canonical cytoplasmic upstream kinases (<code>PDPK1 #28</code> on <code>AKT1 T308</code>).</p>
+<h3>2.5 Global score normalization dominance and tie-breaking invariance</h3>
+<p>Because AFK&#x27;s <code>high+vh</code> predictions are concentrated among a subset of kinases (human Gini <code>0.8571</code>), we evaluated common global score normalizations on the bidirectionally cleaned OmniPath benchmark (<code>EXP-035</code>, <code>EXP-036</code>, <code>Figure 2A</code>). Relative to <code>Raw</code> scores (<code>Site Top-10: 75.89%</code>, <code>Pair Top-10: 58.09%</code>, <code>Macro Top-10: 44.12%</code>), <code>Z-score</code> (<code>61.26%</code> / <code>41.68%</code>), <code>Lift</code> (<code>58.18%</code> / <code>42.62%</code>), and per-kinase <code>Percentile</code> (<code>49.29%</code> / <code>38.14%</code>) were strictly dominated on both site-level and kinase-macro recall. Prior-shrunk <code>Logit</code> calibration yielded only small macro gains at low shrinkage (<code>lambda=0.10</code>: <code>75.55%</code> / <code>+0.61 pp [+0.12, +1.10]</code>; <code>lambda=0.25</code>: <code>74.72%</code> / <code>+0.76 pp [+0.02, +1.48]</code>; <code>lambda=0.50</code>: <code>72.81%</code> / <code>+1.09 pp [-0.04, +2.21]</code>, crossing zero). Finally, evaluating Basu et al. (2026, p. 22, Eq. 1) conservative worst-case tie-breaking (<span class="math"><i>r</i>(<i>k</i>, <i>s</i>) = 1 + &sum;<sub><i>k</i>&prime;&ne;<i>k</i></sub> &#120128;[&psi;(<i>k</i>&prime;, <i>s</i>) &ge; &psi;(<i>k</i>, <i>s</i>)]</span>) versus strict <code>&gt;</code> across all <code>211,888</code> human sites (<code>0.0019%</code> Top-1 ties, <code>0.0038%</code> Top-10 boundary ties; <code>EXP-039</code>) yielded <code>0</code> Top-10 flips across all <code>12,569</code> cleaned OmniPath pairs (<code>delta = 0.0000 pp</code> on Site/Pair/Macro Top-10 and all <code>Bucket B</code> metrics).</p>
+<h2>3. Discussion &amp; Practical Recommendations</h2>
+<p>Our audit does not suggest that AlphaFold Kinome is miscalibrated or improperly trained. On non-kinase substrates and after <code>Dual-Track</code> separation on kinase substrates, AFK substantially outperforms sequence-motif PSSMs across both <code>high+vh</code> and unconditioned <code>all_tiers</code> evaluations. Moreover, AFK explicitly models biochemical phosphorylation compatibility rather than subcellular localization, many self-assigned kinase sites may reflect genuine unannotated autophosphorylation, and emerging experimental literature confirms that <code>BCKDK</code> can operate outside mitochondria in specific disease contexts (Xue et al., 2017; White et al., 2018; Tian et al., 2025).</p>
+<p>Nevertheless, using AFK&#x27;s raw rankings unmodified to nominate upstream regulators in kinase-on-kinase signaling cascades (such as oncogenic PI3K-AKT-mTOR or MAPK pathways) introduces two avoidable, high-impact pitfalls. Based on our doubly dissociated findings and the <code>EXP-042</code> co-ranking audit, we recommend three zero-cost practitioner rules:</p>
+<ol>
+<li><strong>Retain raw AFK scores:</strong> Do not apply global <code>Z-score</code>, <code>Lift</code>, or per-kinase <code>Percentile</code> normalization, which strictly degrade ranking accuracy across both site-level and macro-averaged metrics.</li>
+<li><strong>Apply <code>Dual-Track</code> separation on all kinase substrates:</strong> Separate <code>k = substrate</code> into an autophosphorylation track and rank external candidates (<code>k != substrate</code>) independently. This preserves potential autophosphorylation hypotheses while raising external Top-1 recall from <code>19.06%</code> to <code>41.44%</code> (<code>+22.38 pp</code>) across both catalytic and non-catalytic regions.</li>
+<li><strong>Apply context-aware PDHK-family flagging (separate noncanonical track) on kinase-domain / activation-segment queries:</strong> Do <strong>not</strong> blindly discard <code>PDHK</code>/<code>BCKDK</code> predictions, as <code>BCKDK</code> has peer-reviewed cytosolic activity on targets such as <code>AKT1 T308</code> (Tian et al., 2025). Instead, because <code>96.05%</code> (<code>73/76</code>) of activation-segment <code>BCKDK</code> Top-10 hits co-rank as a multi-member <code>PDK1-4</code>/<code>BCKDK</code> cluster (<code>23.89%</code> family mean Top-10 vs. <code>0.71%</code> on kinase unannotated flexible regions), flag co-ranked PDHK-family clusters on a dedicated noncanonical metabolic-kinase track when querying kinase activation segments. This preserves genuine noncanonical <code>BCKDK</code> hypotheses while preventing family-wide fold co-ranking from displacing canonical cytoplasmic upstream kinases (<code>PDPK1</code>).</li>
+</ol>
+<h3>Limitations</h3>
+<ul>
+<li><strong>Training-set overlap:</strong> Human OmniPath pairs partially overlap with AFK&#x27;s supervised training corpus (GPS 6.0 and Sugiyama et al.; Basu et al., 2026); OmniPath metrics therefore quantify post-hoc ranking behavior rather than out-of-sample generalization.</li>
+<li><strong>Unannotated autophosphorylation:</strong> Absence of a UniProt autophosphorylation entry on a <code>Bucket B</code> site does not exclude true autophosphorylation; self-ranking is therefore reported neutrally as self-assignment rather than error.</li>
+<li><strong>Mechanistic non-identifiability:</strong> Because AFK&#x27;s training labels and weights are closed, both the underlying structural driver of PDHK-family activation-segment enrichment and the residual excess of <code>Q15118</code> over its clean PDHK siblings (<code>+17</code> to <code>+20 pp</code>) remain <code>Non-identifiable</code>.</li>
+<li><strong>Sequence-rule domain proxies:</strong> In <code>EXP-041</code>, activation segments were parsed via conserved DFG/APE sequence rules (<code>294/355</code> kinases with canonical <code>Protein kinase</code> domains resolved; the <code>61</code> unresolved kinases were isolated in a separate control stratum at <code>8.20%</code>), and unannotated regions serve as a domain-level proxy for flexibility rather than per-residue pLDDT or disorder scores.</li>
+<li><strong>Cross-species confounding:</strong> Across six species, candidate-set-adjusted residuals cannot separate phylogenetic lineage, kinome family composition, and species-specific ETD thresholds.</li>
+</ul>
+<h2>4. Methods</h2>
+<h3>Datasets &amp; Provenance</h3>
+<p>All analyses used the December 10, 2026 AFK release (<code>548,045</code> sites across six species) joined strictly on <code>(UniProt accession, TaxID, residue, position)</code> with full SHA-256 verification:</p>
+<ul>
+<li><strong>Human AFK score matrix</strong> (<code>afk_phosphosite_kinase_prediction_score.csv</code>, <code>211,888</code> rows, <code>372</code> kinases): <code>f7b338ef597e6fc941f8d48bb7584e94ca78eefe64c779556b62c9ceaa708d3f</code></li>
+<li><strong>AFK kinase metadata</strong> (<code>afk_predicted_kinase_metadata.csv</code>): <code>76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05</code></li>
+<li><strong>Human OmniPath enzyme-substrate table</strong> (<code>omnipath_human_enzsub.tsv</code>, <code>curation_effort &gt;= 1</code>, <code>S</code>/<code>T</code> phosphorylation): <code>46882375edc295a7ecceb8d689493e083bf6176bbcfc9a766da813f08ea98be0</code></li>
+<li><strong>UniProt reviewed human kinase <code>MOD_RES</code></strong> (<code>uniprot_human_kinases_mod_res.tsv</code>, <code>ECO:0000269</code> autocatalysis): <code>dc992f732f2f644d3c09d3cd3689bb2b3b72ab6496c51af6506b069ed8045db8</code></li>
+<li><strong>UniProt reviewed human kinase <code>Domain [FT]</code> &amp; canonical sequences</strong> (<code>uniprot_human_kinases_domains_and_seq.tsv</code>): <code>a55252e76531e087837a2dd7147d442f4deadfa6ce0bd43bb6da8232b309d55d</code></li>
+<li><strong>HGNC complete nomenclature table</strong> (<code>hgnc_complete_set.txt</code>): <code>806c55f9a3527fe220c9d99846677181534529f1231c76e97c015eaa51b96eed</code></li>
+<li><strong>Johnson et al. (2023) Supplementary Table 2</strong> (<code>ser_thr_all_norm_scaled_matrice</code>): <code>9f690bf4e8e9710a8354b1e5371653ad8dd1e318d16bdf2c15e5a92f9fefe059</code></li>
+</ul>
+<h3>Catalytic-Domain &amp; Activation-Segment Definitions</h3>
+<p>Two distinct structural annotation scopes were used to match each biological question:</p>
+<ul>
+<li><strong>Catalytic-domain stratification (<code>EXP-039</code>, <code>371/372</code> kinases):</strong> Any UniProt reviewed <code>Domain [FT]</code> entry matching one of six catalytic-domain note categories (<code>Alpha-type protein kinase</code>, <code>Histidine kinase</code>, <code>PI3K/PI4K catalytic</code>, <code>Protein kinase</code>, <code>Protein kinase 1</code>, <code>Protein kinase 2</code>). Only <code>Q14296</code> (<code>FASTK</code>, containing only a <code>RAP</code> domain) lacks an annotated catalytic domain.</li>
+<li><strong>Activation-segment parsing (<code>EXP-037</code>, <code>EXP-041</code>, <code>EXP-042</code>, <code>355</code> canonical protein kinases):</strong> Because conserved DFG and APE motifs exist only in canonical eukaryotic protein kinase folds, activation-segment sequence parsing was restricted to the <code>355</code> human AFK kinases carrying a <code>Protein kinase</code> family domain (<code>Protein kinase</code>, <code>Protein kinase 1</code>, or <code>Protein kinase 2</code>), excluding the <code>16</code> atypical/non-canonical catalytic kinases (<code>Alpha-type</code>, <code>Histidine</code>, <code>PI3K/PI4K</code>). Among these <code>355</code> kinases, <code>294</code> resolved a canonical DFG/APE activation segment (<code>627</code> AFK sites), while the <code>61</code> unresolved kinases (<code>305</code> sites) were isolated in a separate control stratum.</li>
+</ul>
+<h3>Dual-Track Ranking &amp; Statistical Inference</h3>
+<p>For any phosphosite <span class="math"><i>s</i></span> located on a substrate kinase <span class="math"><i>k</i><sub>self</sub>(<i>s</i>)</span> with AFK scores <span class="math">&psi;(<i>k</i>, <i>s</i>)</span> across candidate kinases <span class="math"><i>k</i> &isin; <i>K</i></span>, <code>Dual-Track</code> reports the self-score <span class="math">&psi;(<i>k</i><sub>self</sub>(<i>s</i>), <i>s</i>)</span> on a dedicated autophosphorylation track and ranks external candidates (<span class="math"><i>k</i> &ne; <i>k</i><sub>self</sub>(<i>s</i>)</span>) independently via:</p>
+<div class="eq-block">Ext-rank(<i>k</i>, <i>s</i>) = 1 + &sum;<sub><i>k</i>&prime; &ne; <i>k</i><sub>self</sub>(<i>s</i>), <i>k</i>&prime; &ne; <i>k</i></sub> &#120128;[&psi;(<i>k</i>&prime;, <i>s</i>) &gt; &psi;(<i>k</i>, <i>s</i>)]</div>
+<p>Evaluating conservative worst-case tie-breaking (<span class="math">&ge;</span> instead of <span class="math">&gt;</span>; Basu et al., 2026, Eq. 1) yielded <code>delta = 0.0000 pp</code> across all <code>Bucket B</code> metrics (<code>EXP-039</code>). For <code>EXP-040</code>, 9-flanking-position (<code>-5..-1</code>, <code>+1..+4</code>) PSSM <span class="math">log<sub>2</sub></span> scores were computed across all <code>10,029</code> AFK-scored human kinase sites to derive exact empirical per-kinase background percentiles.</p>
+<p>All confidence intervals for site-level rates, AUROCs, and paired differences were computed via substrate-protein-clustered bootstrap (<code>B=2,000</code>, <code>seed=42</code>) to prevent site-within-protein pseudoreplication; kinase-macro CIs used kinase-clustered bootstrap (<code>B=2,000</code>, <code>seed=42</code>). To ensure single-source reproducibility across scripts with distinct RNG streams, all reported <code>Bucket B</code> (<code>high+vh</code> and <code>all_tiers</code>) and domain-stratified CIs are anchored to <code>EXP-039</code>, all PDHK structural-class CIs to <code>EXP-041</code>, all PDHK sibling-control CIs to <code>EXP-037</code>, all noncanonical <code>BCKDK</code> site ranks and co-ranking fractions to <code>EXP-042</code>, and normalization/logit-shrinkage CIs to <code>EXP-035</code> (with bidirectionally cleaned point estimates from <code>EXP-036</code>). The <code>EXP-035</code> ETD Top-1 removal control operates directly on the full human AFK matrix (<code>n=2,167</code> <code>high+vh</code> <code>Self-Top-1</code> sites) and is independent of OmniPath cleaning.</p>
+<h2>Data &amp; Code Availability</h2>
+<p>All analysis scripts (<code>run_exp020</code> through <code>run_exp042</code>), aggregate JSON results, falsification logs, and portable zero-dependency SVG figure generators (<code>Figure 1</code> through <code>Figure 4</code>) are available in the GitHub repository <code>Sun16z/alphafold-kinome-audit</code> (MIT license). Raw per-site AFK score tables (<code>CC BY-NC 4.0</code>) and upstream OmniPath/UniProt/Kinase Library files are not redistributed and can be retrieved directly from their primary sources.</p>
+<div class="figures-section"><h2>Figures</h2>
+<figure class="pub-figure"><div class="svg-wrap"><svg class="pub-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 560">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111827; }</style>
+<rect width="1360" height="560" fill="#FFFFFF"/>
+<text x="75" y="42" font-size="16" font-weight="700">A. Six-Eukaryote Self-Assignment vs. Kinome Size Control (High/VH)</text>
+<line x1="75" y1="75" x2="75" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="75" y1="455" x2="750" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<text x="24" y="265.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 24 265.0)">Kinase Self-Top-1 Rate (%)</text>
+<text x="65" y="459.0" font-size="11" text-anchor="end">0%</text>
+<line x1="75" y1="379.0" x2="750" y2="379.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="383.0" font-size="11" text-anchor="end">20%</text>
+<line x1="75" y1="303.0" x2="750" y2="303.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="307.0" font-size="11" text-anchor="end">40%</text>
+<line x1="75" y1="227.0" x2="750" y2="227.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="231.0" font-size="11" text-anchor="end">60%</text>
+<line x1="75" y1="151.0" x2="750" y2="151.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="155.0" font-size="11" text-anchor="end">80%</text>
+<line x1="75" y1="75.0" x2="750" y2="75.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="79.0" font-size="11" text-anchor="end">100%</text>
+<rect x="99.2" y="212.4" width="64" height="242.6" fill="#2B5B84" stroke="#1F2937" stroke-width="1"/>
+<text x="131.2" y="190.4" font-size="11.5" font-weight="700" text-anchor="middle">63.9%</text>
+<text x="131.2" y="204.4" font-size="10" fill="#374151" text-anchor="middle">(4.59x Null 3)</text>
+<text x="131.2" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">H. sapiens</text>
+<text x="131.2" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(372, train)</text>
+<rect x="211.8" y="191.7" width="64" height="263.3" fill="#4A7FA7" stroke="#1F2937" stroke-width="1"/>
+<text x="243.8" y="169.7" font-size="11.5" font-weight="700" text-anchor="middle">69.3%</text>
+<text x="243.8" y="183.7" font-size="10" fill="#374151" text-anchor="middle">(4.74x Null 3)</text>
+<text x="243.8" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">M. musculus</text>
+<text x="243.8" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(338, train)</text>
+<rect x="324.2" y="233.8" width="64" height="221.2" fill="#7AA6A1" stroke="#1F2937" stroke-width="1"/>
+<text x="356.2" y="211.8" font-size="11.5" font-weight="700" text-anchor="middle">58.2%</text>
+<text x="356.2" y="225.8" font-size="10" fill="#374151" text-anchor="middle">(2.26x Null 3)</text>
+<text x="356.2" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">C. elegans</text>
+<text x="356.2" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(191, 0-shot)</text>
+<rect x="436.8" y="202.6" width="64" height="252.4" fill="#5E918B" stroke="#1F2937" stroke-width="1"/>
+<text x="468.8" y="180.6" font-size="11.5" font-weight="700" text-anchor="middle">66.4%</text>
+<text x="468.8" y="194.6" font-size="10" fill="#374151" text-anchor="middle">(2.37x Null 3)</text>
+<text x="468.8" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">D. melano.</text>
+<text x="468.8" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(166, 0-shot)</text>
+<rect x="549.2" y="159.0" width="64" height="296.0" fill="#D97736" stroke="#1F2937" stroke-width="1"/>
+<text x="581.2" y="137.0" font-size="11.5" font-weight="700" text-anchor="middle">77.9%</text>
+<text x="581.2" y="151.0" font-size="10" fill="#374151" text-anchor="middle">(3.15x Null 3)</text>
+<text x="581.2" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">S. cerevis.</text>
+<text x="581.2" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(127, 0-shot)</text>
+<rect x="661.8" y="123.3" width="64" height="331.7" fill="#B84A27" stroke="#1F2937" stroke-width="1"/>
+<text x="693.8" y="101.3" font-size="11.5" font-weight="700" text-anchor="middle">87.3%</text>
+<text x="693.8" y="115.3" font-size="10" fill="#374151" text-anchor="middle">(2.32x Null 3)</text>
+<text x="693.8" y="475" font-size="11.5" font-weight="700" font-style="italic" text-anchor="middle">S. pombe</text>
+<text x="693.8" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">(109, 0-shot)</text>
+<polyline points="131.2,212.4 243.8,210.2 356.2,196.6 468.8,193.1 581.2,186.6 693.8,183.0" fill="none" stroke="#111827" stroke-width="2.2" stroke-dasharray="6,4"/>
+<circle cx="131.2" cy="212.4" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="243.8" cy="210.2" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="356.2" cy="196.6" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="468.8" cy="193.1" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="581.2" cy="186.6" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="693.8" cy="183.0" r="4.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="445" y="405" width="295" height="42" rx="6" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1"/>
+<line x1="458" y1="426" x2="492" y2="426" stroke="#111827" stroke-width="2.2" stroke-dasharray="6,4"/>
+<circle cx="475" cy="426" r="4" fill="#111827"/>
+<text x="502" y="430" font-size="11" font-weight="600">Human size-matched curve (analytic)</text>
+<text x="845" y="42" font-size="15.5" font-weight="700">B. UniProt ECO:0000269 vs. Cleaned OmniPath</text>
+<line x1="845" y1="75" x2="845" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="845" y1="455" x2="1325" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<text x="798" y="265.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 798 265.0)">Self-Top-1 Rate, All Tiers (%)</text>
+<text x="835" y="459.0" font-size="11" text-anchor="end">0%</text>
+<line x1="845" y1="379.0" x2="1325" y2="379.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="383.0" font-size="11" text-anchor="end">20%</text>
+<line x1="845" y1="303.0" x2="1325" y2="303.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="307.0" font-size="11" text-anchor="end">40%</text>
+<line x1="845" y1="227.0" x2="1325" y2="227.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="231.0" font-size="11" text-anchor="end">60%</text>
+<line x1="845" y1="151.0" x2="1325" y2="151.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="155.0" font-size="11" text-anchor="end">80%</text>
+<line x1="845" y1="75.0" x2="1325" y2="75.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="79.0" font-size="11" text-anchor="end">100%</text>
+<rect x="874.0" y="138.8" width="62" height="316.2" fill="#1D4ED8" stroke="#1F2937" stroke-width="1"/>
+<text x="905.0" y="130.8" font-size="12" font-weight="700" text-anchor="middle">83.2%</text>
+<text x="905.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">A-only</text>
+<text x="905.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">ECO:269 Auto</text>
+<text x="905.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=149)</text>
+<rect x="994.0" y="149.6" width="62" height="305.4" fill="#6D28D9" stroke="#1F2937" stroke-width="1"/>
+<text x="1025.0" y="141.6" font-size="12" font-weight="700" text-anchor="middle">80.4%</text>
+<text x="1025.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">A∩B</text>
+<text x="1025.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Dual Evid.</text>
+<text x="1025.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=56)</text>
+<rect x="1114.0" y="196.9" width="62" height="258.1" fill="#DC2626" stroke="#1F2937" stroke-width="1"/>
+<text x="1145.0" y="188.9" font-size="12" font-weight="700" text-anchor="middle">67.9%</text>
+<text x="1145.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">B-only</text>
+<text x="1145.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">External</text>
+<text x="1145.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=564)</text>
+<rect x="1234.0" y="233.2" width="62" height="221.8" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/>
+<text x="1265.0" y="225.2" font-size="12" font-weight="700" text-anchor="middle">58.4%</text>
+<text x="1265.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">Unlabeled</text>
+<text x="1265.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Other Kinase</text>
+<text x="1265.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=9,260)</text>
+<rect x="975" y="84" width="342" height="92" rx="7" fill="#F8FAFC" stroke="#64748B" stroke-width="1.1"/>
+<text x="988" y="103" font-size="11" font-weight="700">A-only vs. B-only AUROC (Clustered 95% CI)</text>
+<text x="988" y="122" font-size="10.5">All tiers D(s): <tspan font-weight="700">0.629</tspan> [0.554, 0.711]</text>
+<text x="988" y="140" font-size="10.5">High/VH Self-Top-1 p_self: <tspan font-weight="700">0.550</tspan> [0.340, 0.697]</text>
+<text x="988" y="158" font-size="10.5" fill="#B91C1C">High/VH Self-Top-1 D(s): <tspan font-weight="700">0.500</tspan> [0.357, 0.597]</text>
+</svg></div><figcaption><strong>Figure 1.</strong> (A) Six-eukaryote kinase Self-Top-1 rates (high+vh tier, 548,045 sites across six species; EXP-033) compared against the analytic human kinome-size-matched curve. (B) Four-class evidence taxonomy (A-only strict UniProt ECO:0000269 autocatalysis vs. B-only bidirectionally cleaned OmniPath external regulators; EXP-035) and protein-clustered AUROCs.</figcaption></figure>
+<figure class="pub-figure"><div class="svg-wrap"><svg class="pub-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 560">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111827; }</style>
+<rect width="1360" height="560" fill="#FFFFFF"/>
+<text x="80" y="42" font-size="15.5" font-weight="700">A. Concentration-Recovery Trade-Off (6,131 Cleaned OmniPath Sites)</text>
+<line x1="80" y1="75" x2="80" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="80" y1="455" x2="740" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<text x="410.0" y="505" font-size="12.5" font-weight="700" text-anchor="middle">Proteome High/VH Concentration (Gini; lower = more balanced)</text>
+<text x="26" y="265.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 26 265.0)">Reference Top-10 Recall (%)</text>
+<line x1="100.6" y1="75" x2="100.6" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="100.6" y="475" font-size="11" text-anchor="middle">0.3</text>
+<line x1="203.8" y1="75" x2="203.8" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="203.8" y="475" font-size="11" text-anchor="middle">0.4</text>
+<line x1="306.9" y1="75" x2="306.9" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="306.9" y="475" font-size="11" text-anchor="middle">0.5</text>
+<line x1="410.0" y1="75" x2="410.0" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="410.0" y="475" font-size="11" text-anchor="middle">0.6</text>
+<line x1="513.1" y1="75" x2="513.1" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="513.1" y="475" font-size="11" text-anchor="middle">0.7</text>
+<line x1="616.2" y1="75" x2="616.2" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="616.2" y="475" font-size="11" text-anchor="middle">0.8</text>
+<line x1="719.4" y1="75" x2="719.4" y2="455" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="719.4" y="475" font-size="11" text-anchor="middle">0.9</text>
+<line x1="80" y1="433.1" x2="740" y2="433.1" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="437.1" font-size="11" text-anchor="end">35%</text>
+<line x1="80" y1="360.0" x2="740" y2="360.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="364.0" font-size="11" text-anchor="end">45%</text>
+<line x1="80" y1="286.9" x2="740" y2="286.9" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="290.9" font-size="11" text-anchor="end">55%</text>
+<line x1="80" y1="213.8" x2="740" y2="213.8" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="217.8" font-size="11" text-anchor="end">65%</text>
+<line x1="80" y1="140.8" x2="740" y2="140.8" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="144.8" font-size="11" text-anchor="end">75%</text>
+<line x1="80" y1="104.2" x2="740" y2="104.2" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="70" y="108.2" font-size="11" text-anchor="end">80%</text>
+<polyline points="675.1,134.3 612.8,142.8 574.1,156.8 559.1,176.0 556.0,199.8" fill="none" stroke="#1D4ED8" stroke-width="2.5"/>
+<polyline points="675.1,366.5 612.8,361.0 574.1,358.5 559.1,361.2 556.0,368.0" fill="none" stroke="#059669" stroke-width="2.5"/>
+<circle cx="675.1" cy="134.3" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="612.8" cy="142.8" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="574.1" cy="156.8" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="559.1" cy="176.0" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="556.0" cy="199.8" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="670.6" y="362.0" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="608.3" y="356.5" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="569.6" y="354.0" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="554.6" y="356.7" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="551.5" y="363.5" width="9" height="9" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="670.1" y="122.3" font-size="11" font-weight="700" fill="#1E3A8A" text-anchor="middle">Raw (λ=0)</text>
+<text x="612.8" y="130.8" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">λ=0.25</text>
+<text x="562.1" y="144.8" font-size="10.5" font-weight="700" fill="#1E3A8A" text-anchor="middle">λ=0.50</text>
+<text x="546.0" y="217.8" font-size="10" fill="#1E3A8A" text-anchor="middle">λ=1.00</text>
+<text x="556.1" y="340.5" font-size="10.8" font-weight="700" fill="#065F46" text-anchor="middle">Macro +1.09 pp (λ=0.50, CI spans 0)</text>
+<polygon points="264.6,235.2 258.6,246.2 270.6,246.2" fill="#DC2626" stroke="#111827" stroke-width="0.8"/>
+<polygon points="264.6,379.3 259.6,389.3 269.6,389.3" fill="#F59E0B" stroke="#111827" stroke-width="0.8"/>
+<text x="264.6" y="229.2" font-size="10.5" font-weight="700" fill="#991B1B" text-anchor="middle">Z-score (61.3%)</text>
+<polygon points="432.4,257.7 426.4,268.7 438.4,268.7" fill="#DC2626" stroke="#111827" stroke-width="0.8"/>
+<polygon points="432.4,372.4 427.4,382.4 437.4,382.4" fill="#F59E0B" stroke="#111827" stroke-width="0.8"/>
+<text x="432.4" y="251.7" font-size="10.5" font-weight="700" fill="#991B1B" text-anchor="middle">Lift (58.2%)</text>
+<polygon points="134.2,322.7 128.2,333.7 140.2,333.7" fill="#DC2626" stroke="#111827" stroke-width="0.8"/>
+<polygon points="134.2,405.1 129.2,415.1 139.2,415.1" fill="#F59E0B" stroke="#111827" stroke-width="0.8"/>
+<text x="134.2" y="316.7" font-size="10.5" font-weight="700" fill="#991B1B" text-anchor="middle">Percentile (49.3%)</text>
+<rect x="92" y="88" width="235" height="86" rx="6" fill="#FFFFFF" fill-opacity="0.93" stroke="#CBD5E1"/>
+<line x1="104" y1="106" x2="128" y2="106" stroke="#1D4ED8" stroke-width="2.5"/><text x="136" y="110" font-size="10.5">Logit λ grid: Site Top-10</text>
+<line x1="104" y1="126" x2="128" y2="126" stroke="#059669" stroke-width="2.5"/><text x="136" y="130" font-size="10.5">Logit λ grid: Macro Top-10</text>
+<polygon points="116,141 110,151 122,151" fill="#DC2626"/><text x="136" y="150" font-size="10.5">Global Norm (Z/Lift/Pct): Site</text>
+<polygon points="116,159 111,168 121,168" fill="#F59E0B"/><text x="136" y="167" font-size="10.5">Global Norm (Z/Lift/Pct): Macro</text>
+<text x="845" y="42" font-size="16" font-weight="700">B. Top-1 Removal ETD Control (Human, ETD ≥ 2.25)</text>
+<line x1="845" y1="75" x2="845" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="845" y1="455" x2="1325" y2="455" stroke="#1F2937" stroke-width="1.5"/>
+<text x="798" y="265.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 798 265.0)">Sites Crossing Below ETD = 2.25 (%)</text>
+<text x="835" y="459.0" font-size="11" text-anchor="end">0%</text>
+<line x1="845" y1="400.7" x2="1325" y2="400.7" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="404.7" font-size="11" text-anchor="end">10%</text>
+<line x1="845" y1="346.4" x2="1325" y2="346.4" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="350.4" font-size="11" text-anchor="end">20%</text>
+<line x1="845" y1="292.1" x2="1325" y2="292.1" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="296.1" font-size="11" text-anchor="end">30%</text>
+<line x1="845" y1="237.9" x2="1325" y2="237.9" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="241.9" font-size="11" text-anchor="end">40%</text>
+<line x1="845" y1="183.6" x2="1325" y2="183.6" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="187.6" font-size="11" text-anchor="end">50%</text>
+<line x1="845" y1="129.3" x2="1325" y2="129.3" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="133.3" font-size="11" text-anchor="end">60%</text>
+<line x1="845" y1="75.0" x2="1325" y2="75.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="835" y="79.0" font-size="11" text-anchor="end">70%</text>
+<rect x="873.0" y="184.4" width="64" height="270.6" fill="#B91C1C" stroke="#1F2937" stroke-width="1"/>
+<text x="905.0" y="176.4" font-size="12" font-weight="700" text-anchor="middle">49.8%</text>
+<text x="905.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">Kinase</text>
+<text x="905.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Self-Top-1</text>
+<text x="905.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=2,167)</text>
+<rect x="993.0" y="229.6" width="64" height="225.4" fill="#4B5563" stroke="#1F2937" stroke-width="1"/>
+<text x="1025.0" y="221.6" font-size="12" font-weight="700" text-anchor="middle">41.5%</text>
+<text x="1025.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">ETD-Matched</text>
+<text x="1025.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Non-Kinase</text>
+<text x="1025.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=2,167)</text>
+<rect x="1113.0" y="220.1" width="64" height="234.9" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/>
+<text x="1145.0" y="212.1" font-size="12" font-weight="700" text-anchor="middle">43.3%</text>
+<text x="1145.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">All Non-Kinase</text>
+<text x="1145.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">High/VH</text>
+<text x="1145.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=50,577)</text>
+<rect x="1233.0" y="247.1" width="64" height="207.9" fill="#2563EB" stroke="#1F2937" stroke-width="1"/>
+<text x="1265.0" y="239.1" font-size="12" font-weight="700" text-anchor="middle">38.3%</text>
+<text x="1265.0" y="475" font-size="11.5" font-weight="700" text-anchor="middle">Kinase</text>
+<text x="1265.0" y="490" font-size="10.5" fill="#4B5563" text-anchor="middle">Ext-Top-1</text>
+<text x="1265.0" y="504" font-size="10" fill="#6B7280" text-anchor="middle">(n=1,227)</text>
+<rect x="1030" y="92" width="285" height="54" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>
+<text x="1044" y="114" font-size="11.5" font-weight="700" fill="#991B1B">+8.31 pp excess drop vs. matched</text>
+<text x="1044" y="133" font-size="10.5" fill="#7F1D1D">non-kinase control (same 0.05 ETD bins)</text>
+</svg></div><figcaption><strong>Figure 2.</strong> (A) Global score normalization concentration-recovery trade-off on the bidirectionally cleaned 6,131-site OmniPath benchmark (Raw, Logit shrinkage grid, Z-score, Lift, Percentile; EXP-028 Gini paired with EXP-035 and EXP-036 cleaned recall). (B) Top-1 removal ETD threshold-fragility control (ETD &gt;= 2.25, 0.05 ETD bins; EXP-034, EXP-035).</figcaption></figure>
+<figure class="pub-figure"><div class="svg-wrap"><svg class="pub-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 580">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111827; }</style>
+<rect width="1360" height="580" fill="#FFFFFF"/>
+<text x="75" y="40" font-size="15.5" font-weight="700">A. Catalytic-Domain Stratification on Bucket B (High/VH, n=362)</text>
+<text x="75" y="60" font-size="11" fill="#4B5563">Protein-clustered 95% CIs (B=2,000); Inside: n=113 (80 prots) vs. Outside: n=249 (109 prots)</text>
+<line x1="75" y1="82" x2="75" y2="462" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="75" y1="462" x2="650" y2="462" stroke="#1F2937" stroke-width="1.5"/>
+<text x="24" y="272.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 24 272.0)">Top-1 Rate (%)</text>
+<text x="65" y="466.0" font-size="11" text-anchor="end">0%</text>
+<line x1="75" y1="386.0" x2="650" y2="386.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="390.0" font-size="11" text-anchor="end">20%</text>
+<line x1="75" y1="310.0" x2="650" y2="310.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="314.0" font-size="11" text-anchor="end">40%</text>
+<line x1="75" y1="234.0" x2="650" y2="234.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="238.0" font-size="11" text-anchor="end">60%</text>
+<line x1="75" y1="158.0" x2="650" y2="158.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="162.0" font-size="11" text-anchor="end">80%</text>
+<line x1="75" y1="82.0" x2="650" y2="82.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="65" y="86.0" font-size="11" text-anchor="end">100%</text>
+<rect x="122.8" y="270.3" width="56" height="191.7" fill="#B91C1C" stroke="#1F2937" stroke-width="1"/>
+<line x1="150.8" y1="229.4" x2="150.8" y2="311.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="145.8" y1="229.4" x2="155.8" y2="229.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="145.8" y1="311.4" x2="155.8" y2="311.4" stroke="#111827" stroke-width="1.6"/>
+<text x="150.8" y="221.4" font-size="11" font-weight="700" text-anchor="middle">50.4%</text>
+<rect x="190.8" y="334.2" width="56" height="127.8" fill="#64748B" stroke="#1F2937" stroke-width="1"/>
+<line x1="218.8" y1="296.4" x2="218.8" y2="368.6" stroke="#111827" stroke-width="1.6"/>
+<line x1="213.8" y1="296.4" x2="223.8" y2="296.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="213.8" y1="368.6" x2="223.8" y2="368.6" stroke="#111827" stroke-width="1.6"/>
+<text x="218.8" y="288.4" font-size="11" font-weight="700" text-anchor="middle">33.6%</text>
+<rect x="258.8" y="253.5" width="56" height="208.5" fill="#1D4ED8" stroke="#1F2937" stroke-width="1"/>
+<line x1="286.8" y1="211.4" x2="286.8" y2="292.7" stroke="#111827" stroke-width="1.6"/>
+<line x1="281.8" y1="211.4" x2="291.8" y2="211.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="281.8" y1="292.7" x2="291.8" y2="292.7" stroke="#111827" stroke-width="1.6"/>
+<text x="286.8" y="203.4" font-size="11" font-weight="700" text-anchor="middle">54.9%</text>
+<text x="218.8" y="484" font-size="12" font-weight="700" text-anchor="middle">Inside Catalytic Domain</text>
+<text x="218.8" y="500" font-size="10.5" fill="#4B5563" text-anchor="middle">n=113 (80 prots)</text>
+<rect x="410.2" y="194.9" width="56" height="267.1" fill="#B91C1C" stroke="#1F2937" stroke-width="1"/>
+<line x1="438.2" y1="162.6" x2="438.2" y2="231.5" stroke="#111827" stroke-width="1.6"/>
+<line x1="433.2" y1="162.6" x2="443.2" y2="162.6" stroke="#111827" stroke-width="1.6"/>
+<line x1="433.2" y1="231.5" x2="443.2" y2="231.5" stroke="#111827" stroke-width="1.6"/>
+<text x="438.2" y="154.6" font-size="11" font-weight="700" text-anchor="middle">70.3%</text>
+<rect x="478.2" y="414.7" width="56" height="47.3" fill="#64748B" stroke="#1F2937" stroke-width="1"/>
+<line x1="506.2" y1="389.6" x2="506.2" y2="434.5" stroke="#111827" stroke-width="1.6"/>
+<line x1="501.2" y1="389.6" x2="511.2" y2="389.6" stroke="#111827" stroke-width="1.6"/>
+<line x1="501.2" y1="434.5" x2="511.2" y2="434.5" stroke="#111827" stroke-width="1.6"/>
+<text x="506.2" y="381.6" font-size="11" font-weight="700" text-anchor="middle">12.4%</text>
+<rect x="546.2" y="327.7" width="56" height="134.3" fill="#1D4ED8" stroke="#1F2937" stroke-width="1"/>
+<line x1="574.2" y1="298.4" x2="574.2" y2="356.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="569.2" y1="298.4" x2="579.2" y2="298.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="569.2" y1="356.4" x2="579.2" y2="356.4" stroke="#111827" stroke-width="1.6"/>
+<text x="574.2" y="290.4" font-size="11" font-weight="700" text-anchor="middle">35.3%</text>
+<text x="506.2" y="484" font-size="12" font-weight="700" text-anchor="middle">Outside Catalytic Domain</text>
+<text x="506.2" y="500" font-size="10.5" fill="#4B5563" text-anchor="middle">n=249 (109 prots)</text>
+<rect x="88" y="92" width="166" height="72" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1"/>
+<rect x="98" y="101" width="12" height="12" fill="#B91C1C" stroke="#1F2937" stroke-width="0.7"/>
+<text x="116" y="111" font-size="10.5" font-weight="600">Self-Top-1</text>
+<rect x="98" y="121" width="12" height="12" fill="#64748B" stroke="#1F2937" stroke-width="0.7"/>
+<text x="116" y="131" font-size="10.5" font-weight="600">Raw Ext Top-1</text>
+<rect x="98" y="141" width="12" height="12" fill="#1D4ED8" stroke="#1F2937" stroke-width="0.7"/>
+<text x="116" y="151" font-size="10.5" font-weight="600">Dual-Track Ext</text>
+<rect x="370" y="92" width="268" height="48" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.1"/>
+<text x="382" y="112" font-size="10.8" font-weight="700" fill="#1E3A8A">Dual-Track Gain: Inside +21.24 pp</text>
+<text x="382" y="130" font-size="10.8" font-weight="700" fill="#1E3A8A">Outside +22.89 pp (stronger masking)</text>
+<text x="745" y="40" font-size="15.5" font-weight="700">B. AFK vs. Kinase Library PSSM (K_common=302, n=338)</text>
+<text x="745" y="60" font-size="11" fill="#4B5563">Identical 302-kinase overlap on Bucket B High/VH (140 prots); Johnson et al. (Nature 2023)</text>
+<line x1="745" y1="82" x2="745" y2="462" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="745" y1="462" x2="1325" y2="462" stroke="#1F2937" stroke-width="1.5"/>
+<text x="698" y="272.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 698 272.0)">Top-1 Rate (%)</text>
+<text x="735" y="466.0" font-size="11" text-anchor="end">0%</text>
+<line x1="745" y1="386.0" x2="1325" y2="386.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="735" y="390.0" font-size="11" text-anchor="end">20%</text>
+<line x1="745" y1="310.0" x2="1325" y2="310.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="735" y="314.0" font-size="11" text-anchor="end">40%</text>
+<line x1="745" y1="234.0" x2="1325" y2="234.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="735" y="238.0" font-size="11" text-anchor="end">60%</text>
+<line x1="745" y1="158.0" x2="1325" y2="158.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="735" y="162.0" font-size="11" text-anchor="end">80%</text>
+<line x1="745" y1="82.0" x2="1325" y2="82.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="735" y="86.0" font-size="11" text-anchor="end">100%</text>
+<rect x="767.7" y="214.7" width="44" height="247.3" fill="#B91C1C" stroke="#1F2937" stroke-width="1"/>
+<line x1="789.7" y1="187.0" x2="789.7" y2="245.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="785.7" y1="187.0" x2="793.7" y2="187.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="785.7" y1="245.0" x2="793.7" y2="245.0" stroke="#111827" stroke-width="1.6"/>
+<text x="789.7" y="179.0" font-size="10.5" font-weight="700" text-anchor="middle">65.1%</text>
+<rect x="819.7" y="393.4" width="44" height="68.6" fill="#64748B" stroke="#1F2937" stroke-width="1"/>
+<line x1="841.7" y1="373.4" x2="841.7" y2="412.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="837.7" y1="373.4" x2="845.7" y2="373.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="837.7" y1="412.4" x2="845.7" y2="412.4" stroke="#111827" stroke-width="1.6"/>
+<text x="841.7" y="365.4" font-size="10.5" font-weight="700" text-anchor="middle">18.1%</text>
+<rect x="871.7" y="301.2" width="44" height="160.8" fill="#1D4ED8" stroke="#1F2937" stroke-width="1"/>
+<line x1="893.7" y1="276.8" x2="893.7" y2="325.1" stroke="#111827" stroke-width="1.6"/>
+<line x1="889.7" y1="276.8" x2="897.7" y2="276.8" stroke="#111827" stroke-width="1.6"/>
+<line x1="889.7" y1="325.1" x2="897.7" y2="325.1" stroke="#111827" stroke-width="1.6"/>
+<text x="893.7" y="268.8" font-size="10.5" font-weight="700" text-anchor="middle">42.3%</text>
+<text x="841.7" y="484" font-size="12" font-weight="700" text-anchor="middle">AFK</text>
+<text x="841.7" y="500" font-size="10.5" fill="#4B5563" text-anchor="middle">(Structure)</text>
+<rect x="961.0" y="457.5" width="44" height="4.5" fill="#B91C1C" stroke="#1F2937" stroke-width="1"/>
+<line x1="983.0" y1="452.5" x2="983.0" y2="461.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="979.0" y1="452.5" x2="987.0" y2="452.5" stroke="#111827" stroke-width="1.6"/>
+<line x1="979.0" y1="461.0" x2="987.0" y2="461.0" stroke="#111827" stroke-width="1.6"/>
+<text x="983.0" y="444.5" font-size="10.5" font-weight="700" text-anchor="middle">1.2%</text>
+<rect x="1013.0" y="427.2" width="44" height="34.8" fill="#64748B" stroke="#1F2937" stroke-width="1"/>
+<line x1="1035.0" y1="412.1" x2="1035.0" y2="441.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="1031.0" y1="412.1" x2="1039.0" y2="412.1" stroke="#111827" stroke-width="1.6"/>
+<line x1="1031.0" y1="441.0" x2="1039.0" y2="441.0" stroke="#111827" stroke-width="1.6"/>
+<text x="1035.0" y="404.1" font-size="10.5" font-weight="700" text-anchor="middle">9.2%</text>
+<rect x="1065.0" y="426.0" width="44" height="36.0" fill="#1D4ED8" stroke="#1F2937" stroke-width="1"/>
+<line x1="1087.0" y1="410.8" x2="1087.0" y2="439.9" stroke="#111827" stroke-width="1.6"/>
+<line x1="1083.0" y1="410.8" x2="1091.0" y2="410.8" stroke="#111827" stroke-width="1.6"/>
+<line x1="1083.0" y1="439.9" x2="1091.0" y2="439.9" stroke="#111827" stroke-width="1.6"/>
+<text x="1087.0" y="402.8" font-size="10.5" font-weight="700" text-anchor="middle">9.5%</text>
+<text x="1035.0" y="484" font-size="12" font-weight="700" text-anchor="middle">PSSM Raw</text>
+<text x="1035.0" y="500" font-size="10.5" fill="#4B5563" text-anchor="middle">(log2 score)</text>
+<rect x="1154.3" y="457.5" width="44" height="4.5" fill="#B91C1C" stroke="#1F2937" stroke-width="1"/>
+<line x1="1176.3" y1="452.5" x2="1176.3" y2="461.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="1172.3" y1="452.5" x2="1180.3" y2="452.5" stroke="#111827" stroke-width="1.6"/>
+<line x1="1172.3" y1="461.0" x2="1180.3" y2="461.0" stroke="#111827" stroke-width="1.6"/>
+<text x="1176.3" y="444.5" font-size="10.5" font-weight="700" text-anchor="middle">1.2%</text>
+<rect x="1206.3" y="432.8" width="44" height="29.2" fill="#64748B" stroke="#1F2937" stroke-width="1"/>
+<line x1="1228.3" y1="420.4" x2="1228.3" y2="445.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="1224.3" y1="420.4" x2="1232.3" y2="420.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="1224.3" y1="445.0" x2="1232.3" y2="445.0" stroke="#111827" stroke-width="1.6"/>
+<text x="1228.3" y="412.4" font-size="10.5" font-weight="700" text-anchor="middle">7.7%</text>
+<rect x="1258.3" y="432.8" width="44" height="29.2" fill="#1D4ED8" stroke="#1F2937" stroke-width="1"/>
+<line x1="1280.3" y1="420.4" x2="1280.3" y2="445.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="1276.3" y1="420.4" x2="1284.3" y2="420.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="1276.3" y1="445.0" x2="1284.3" y2="445.0" stroke="#111827" stroke-width="1.6"/>
+<text x="1280.3" y="412.4" font-size="10.5" font-weight="700" text-anchor="middle">7.7%</text>
+<text x="1228.3" y="484" font-size="12" font-weight="700" text-anchor="middle">PSSM %ile</text>
+<text x="1228.3" y="500" font-size="10.5" fill="#4B5563" text-anchor="middle">(Kinase Lib)</text>
+<rect x="972" y="92" width="342" height="72" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>
+<text x="984" y="113" font-size="11" font-weight="700" fill="#991B1B">AFK vs. PSSM %ile Self-Top-1: +63.91 pp</text>
+<text x="984" y="131" font-size="10.3" fill="#7F1D1D">95% CI [+55.95, +71.43] (&gt;55x higher in AFK)</text>
+<text x="984" y="151" font-size="10.8" font-weight="700" fill="#1E3A8A">AFK Dual-Track vs. PSSM %ile Ext: +34.62 pp</text>
+</svg></div><figcaption><strong>Figure 3.</strong> (A) Catalytic-domain stratification of Bucket B (high+vh, n=362, 152 proteins; EXP-039), showing stronger external-regulator suppression outside catalytic domains (70.28% vs. 50.44%). (B) Head-to-head comparison of AFK vs. Johnson et al. (2023) Kinase Library Ser/Thr PSSMs on the exact K_common = 302 overlap (Bucket B high+vh, n=338; EXP-040; unconditioned all_tiers, n=577, reported in Table 1).</figcaption></figure>
+<figure class="pub-figure"><div class="svg-wrap"><svg class="pub-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 580">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; fill: #111827; }</style>
+<rect width="1360" height="580" fill="#FFFFFF"/>
+<text x="42" y="40" font-size="15.5" font-weight="700">A. PDHK-Family Enrichment by Structural Region (EXP-041 &amp; EXP-042)</text>
+<text x="42" y="60" font-size="11" fill="#4B5563">Mean Top-10 rate across PDK1-4 &amp; BCKDK on all 211,888 human sites (protein-clustered 95% CIs)</text>
+<line x1="235" y1="88" x2="235" y2="472" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="235" y1="472" x2="735" y2="472" stroke="#1F2937" stroke-width="1.5"/>
+<text x="485.0" y="515" font-size="12.5" font-weight="700" text-anchor="middle">PDHK-Family Mean Top-10 Rate (%)</text>
+<text x="235.0" y="492" font-size="11" text-anchor="middle">0%</text>
+<line x1="313.1" y1="88" x2="313.1" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="313.1" y="492" font-size="11" text-anchor="middle">5%</text>
+<line x1="391.2" y1="88" x2="391.2" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="391.2" y="492" font-size="11" text-anchor="middle">10%</text>
+<line x1="469.4" y1="88" x2="469.4" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="469.4" y="492" font-size="11" text-anchor="middle">15%</text>
+<line x1="547.5" y1="88" x2="547.5" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="547.5" y="492" font-size="11" text-anchor="middle">20%</text>
+<line x1="625.6" y1="88" x2="625.6" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="625.6" y="492" font-size="11" text-anchor="middle">25%</text>
+<line x1="703.8" y1="88" x2="703.8" y2="472" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="703.8" y="492" font-size="11" text-anchor="middle">30%</text>
+<rect x="235" y="103.0" width="373.3" height="34" fill="#B91C1C" stroke="#1F2937" stroke-width="1"/>
+<line x1="560.9" y1="120.0" x2="658.6" y2="120.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="560.9" y1="115.0" x2="560.9" y2="125.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="658.6" y1="115.0" x2="658.6" y2="125.0" stroke="#111827" stroke-width="1.6"/>
+<text x="666.6" y="124.0" font-size="11" font-weight="700">23.89%</text>
+<text x="225" y="119.0" font-size="11.5" font-weight="700" text-anchor="end">Activation segment</text>
+<text x="225" y="133.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=627 (294 kinases)</text>
+<rect x="235" y="167.0" width="128.1" height="34" fill="#D97706" stroke="#1F2937" stroke-width="1"/>
+<line x1="319.8" y1="184.0" x2="431.4" y2="184.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="319.8" y1="179.0" x2="319.8" y2="189.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="431.4" y1="179.0" x2="431.4" y2="189.0" stroke="#111827" stroke-width="1.6"/>
+<text x="439.4" y="188.0" font-size="11" font-weight="700">8.20%</text>
+<text x="225" y="183.0" font-size="11.5" font-weight="700" text-anchor="end">Kinase dom. (unres.)</text>
+<text x="225" y="197.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=305 (61 kinases)</text>
+<rect x="235" y="231.0" width="107.7" height="34" fill="#F59E0B" stroke="#1F2937" stroke-width="1"/>
+<line x1="324.5" y1="248.0" x2="361.9" y2="248.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="324.5" y1="243.0" x2="324.5" y2="253.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="361.9" y1="243.0" x2="361.9" y2="253.0" stroke="#111827" stroke-width="1.6"/>
+<text x="369.9" y="252.0" font-size="11" font-weight="700">6.89%</text>
+<text x="225" y="247.0" font-size="11.5" font-weight="700" text-anchor="end">Kinase dom. (other)</text>
+<text x="225" y="261.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=824 (218 kinases)</text>
+<rect x="235" y="295.0" width="72.7" height="34" fill="#64748B" stroke="#1F2937" stroke-width="1"/>
+<line x1="286.4" y1="312.0" x2="333.0" y2="312.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="286.4" y1="307.0" x2="286.4" y2="317.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="333.0" y1="307.0" x2="333.0" y2="317.0" stroke="#111827" stroke-width="1.6"/>
+<text x="341.0" y="316.0" font-size="11" font-weight="700">4.65%</text>
+<text x="225" y="311.0" font-size="11.5" font-weight="700" text-anchor="end">Other kinase domains</text>
+<text x="225" y="325.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=770 (PH, C-term)</text>
+<rect x="235" y="359.0" width="11.1" height="34" fill="#2563EB" stroke="#1F2937" stroke-width="1"/>
+<line x1="242.5" y1="376.0" x2="250.5" y2="376.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="242.5" y1="371.0" x2="242.5" y2="381.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="250.5" y1="371.0" x2="250.5" y2="381.0" stroke="#111827" stroke-width="1.6"/>
+<text x="258.5" y="380.0" font-size="11" font-weight="700">0.71%</text>
+<text x="225" y="375.0" font-size="11.5" font-weight="700" text-anchor="end">Unannotated flexible</text>
+<text x="225" y="389.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=7,503 (same kinases)</text>
+<rect x="235" y="423.0" width="6.7" height="34" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/>
+<line x1="241.4" y1="440.0" x2="242.2" y2="440.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="241.4" y1="435.0" x2="241.4" y2="445.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="242.2" y1="435.0" x2="242.2" y2="445.0" stroke="#111827" stroke-width="1.6"/>
+<text x="250.2" y="444.0" font-size="11" font-weight="700">0.43%</text>
+<text x="225" y="439.0" font-size="11.5" font-weight="700" text-anchor="end">Non-kinase substrates</text>
+<text x="225" y="453.0" font-size="9.8" fill="#4B5563" text-anchor="end">n=201,859 (12,587 prots)</text>
+<rect x="438" y="256" width="288" height="202" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>
+<text x="450" y="276" font-size="11.2" font-weight="700" fill="#991B1B">Example: AKT1 T308 (Activation Loop)</text>
+<text x="450" y="292" font-size="9.6" fill="#7F1D1D">Family co-ranking displaces canonical PDPK1:</text>
+<text x="454" y="311.0" font-size="10.2" font-weight="600" fill="#6D28D9">BCKDK (lit.: Tian et al. 2025)</text>
+<text x="714" y="311.0" font-size="10.2" font-weight="700" fill="#6D28D9" text-anchor="end">#3</text>
+<text x="454" y="329.5" font-size="10.2" font-weight="600" fill="#991B1B">PDK1 (Q15118)</text>
+<text x="714" y="329.5" font-size="10.2" font-weight="700" fill="#991B1B" text-anchor="end">#8</text>
+<text x="454" y="348.0" font-size="10.2" font-weight="600" fill="#991B1B">PDK4 (sibling)</text>
+<text x="714" y="348.0" font-size="10.2" font-weight="700" fill="#991B1B" text-anchor="end">#11</text>
+<text x="454" y="366.5" font-size="10.2" font-weight="600" fill="#991B1B">PDK3 (sibling)</text>
+<text x="714" y="366.5" font-size="10.2" font-weight="700" fill="#991B1B" text-anchor="end">#12</text>
+<text x="454" y="385.0" font-size="10.2" font-weight="600" fill="#991B1B">PDK2 (Q15119)</text>
+<text x="714" y="385.0" font-size="10.2" font-weight="700" fill="#991B1B" text-anchor="end">#14</text>
+<text x="454" y="403.5" font-size="10.2" font-weight="600" fill="#1D4ED8">PDPK1 (canonical upstream)</text>
+<text x="714" y="403.5" font-size="10.2" font-weight="700" fill="#1D4ED8" text-anchor="end">#28</text>
+<line x1="450" y1="416" x2="714" y2="416" stroke="#FCA5A5" stroke-width="0.9"/>
+<text x="450" y="432" font-size="9.5" font-weight="700" fill="#7F1D1D">EXP-042: 96.0% (73/76) of act.-seg. BCKDK</text>
+<text x="450" y="446" font-size="9.5" fill="#7F1D1D">Top-10 hits co-rank with ≥1 PDK1-4 sibling.</text>
+<text x="810" y="40" font-size="15.5" font-weight="700">B. Double Dissociation: Self-Assign vs. PDHK Surge</text>
+<text x="810" y="60" font-size="11" fill="#4B5563">Opposite anatomical patterns inside kinase domains vs. outside regions</text>
+<line x1="835" y1="88" x2="835" y2="472" stroke="#1F2937" stroke-width="1.5"/>
+<line x1="835" y1="472" x2="1320" y2="472" stroke="#1F2937" stroke-width="1.5"/>
+<text x="788" y="280.0" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 788 280.0)">Rate (%)</text>
+<text x="825" y="476.0" font-size="11" text-anchor="end">0%</text>
+<line x1="835" y1="386.7" x2="1320" y2="386.7" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="825" y="390.7" font-size="11" text-anchor="end">20%</text>
+<line x1="835" y1="301.3" x2="1320" y2="301.3" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="825" y="305.3" font-size="11" text-anchor="end">40%</text>
+<line x1="835" y1="216.0" x2="1320" y2="216.0" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="825" y="220.0" font-size="11" text-anchor="end">60%</text>
+<line x1="835" y1="130.7" x2="1320" y2="130.7" stroke="#E5E7EB" stroke-dasharray="3,3"/>
+<text x="825" y="134.7" font-size="11" text-anchor="end">80%</text>
+<text x="970.8" y="494" font-size="12" font-weight="700" text-anchor="middle">Inside Kinase Domain</text>
+<text x="970.8" y="510" font-size="10.2" fill="#4B5563" text-anchor="middle">(Catalytic / Act. Segment)</text>
+<text x="1184.2" y="494" font-size="12" font-weight="700" text-anchor="middle">Outside Kinase Domain</text>
+<text x="1184.2" y="510" font-size="10.2" fill="#4B5563" text-anchor="middle">(Non-Catalytic / Unannot. Flex.)</text>
+<line x1="970.8" y1="256.8" x2="1184.2" y2="172.1" stroke="#1D4ED8" stroke-width="3"/>
+<line x1="970.8" y1="210.8" x2="970.8" y2="303.0" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="965.8" y1="210.8" x2="975.8" y2="210.8" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="965.8" y1="303.0" x2="975.8" y2="303.0" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="1184.2" y1="135.9" x2="1184.2" y2="213.2" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="1179.2" y1="135.9" x2="1189.2" y2="135.9" stroke="#1D4ED8" stroke-width="2"/>
+<line x1="1179.2" y1="213.2" x2="1189.2" y2="213.2" stroke="#1D4ED8" stroke-width="2"/>
+<circle cx="970.8" cy="256.8" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1184.2" cy="172.1" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="958.8" y="246.8" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="end">50.44%</text>
+<text x="1196.2" y="166.1" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="start">70.28%</text>
+<text x="1077.5" y="196.5" font-size="10.8" font-weight="700" fill="#1D4ED8" text-anchor="middle">Self-Assignment (+19.84 pp outside)</text>
+<line x1="970.8" y1="370.1" x2="1184.2" y2="469.0" stroke="#B91C1C" stroke-width="3"/>
+<line x1="970.8" y1="356.3" x2="970.8" y2="383.0" stroke="#B91C1C" stroke-width="2"/>
+<line x1="965.8" y1="356.3" x2="975.8" y2="356.3" stroke="#B91C1C" stroke-width="2"/>
+<line x1="965.8" y1="383.0" x2="975.8" y2="383.0" stroke="#B91C1C" stroke-width="2"/>
+<line x1="1184.2" y1="467.8" x2="1184.2" y2="470.0" stroke="#B91C1C" stroke-width="2"/>
+<line x1="1179.2" y1="467.8" x2="1189.2" y2="467.8" stroke="#B91C1C" stroke-width="2"/>
+<line x1="1179.2" y1="470.0" x2="1189.2" y2="470.0" stroke="#B91C1C" stroke-width="2"/>
+<rect x="965.3" y="364.6" width="11" height="11" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="1178.7" y="463.5" width="11" height="11" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="958.8" y="374.1" font-size="11.5" font-weight="700" fill="#991B1B" text-anchor="end">23.89%</text>
+<text x="1196.2" y="465.0" font-size="11.5" font-weight="700" fill="#991B1B" text-anchor="start">0.71%</text>
+<text x="1077.5" y="401.5" font-size="10.8" font-weight="700" fill="#B91C1C" text-anchor="middle">PDHK Family (-23.18 pp outside)</text>
+<rect x="848" y="96" width="308" height="52" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1"/>
+<circle cx="864" cy="113" r="5" fill="#1D4ED8"/><text x="876" y="117" font-size="10.5" font-weight="600">Bucket B Self-Top-1 (EXP-039, High/VH)</text>
+<rect x="859" y="128" width="10" height="10" fill="#B91C1C"/><text x="876" y="137" font-size="10.5" font-weight="600">PDHK-Family Mean Top-10 (EXP-041, all sites)</text>
+</svg></div><figcaption><strong>Figure 4.</strong> (A) PDHK-family (PDK1-4, BCKDK) mean Top-10 rates with protein-clustered 95% CIs across all 211,888 human sites stratified into six structural regions (EXP-041), with an inset showing AKT1 T308 ranks (EXP-037, EXP-042: BCKDK #3 is supported by Tian et al. 2025, yet all four PDK1-4 siblings co-rank #8-#14 ahead of canonical PDPK1 #28; 96.05% [73/76] of activation-segment BCKDK Top-10 hits co-rank with &gt;=1 PDK1-4 sibling). (B) Double dissociation between Bucket B high+vh kinase self-assignment (n=362, EXP-039: 50.44% inside vs. 70.28% outside catalytic domains, arithmetic difference +19.84 pp, distinct from the +19.69 pp all-kinase high+vh contrast in Section 2.1) and PDHK-family enrichment (EXP-041: 23.89% in activation segments vs. 0.71% on unannotated flexible regions, -23.18 pp).</figcaption></figure>
+</div>
+<h2>References</h2>
+<ol>
+<li>Basu S et al. (2026). <em>Structure-based prediction of kinase signalling across evolution.</em> Google DeepMind &amp; EMBL-EBI AlphaFold Kinome preprint (released Dec 10, 2026; accessed Dec 10, 2026; published via the Google DeepMind AlphaFold Kinome release portal).</li>
+<li>Johnson JL, Yaron TM et al. (2023). An atlas of substrate specificities for the human serine/threonine kinome. <em>Nature</em> 613(7945):759-766. doi:10.1038/s41586-022-05575-3.</li>
+<li>Kociper B, Kastrin AN, Miš K, Garcia-Roves PM, Chibalin AV, Rustan AC, Gnaiger E, Dolinar K, Pollak S, Cestnik B, Kastrin A, Lavrač N, Koloski B, Pirkmajer S (2026). Ambiguity of protein abbreviation PDK1: Error categorization and propagation analysis. <em>bioRxiv</em> 2025.12.01.691077v2 (posted Aug 27, 2026; v1 posted Dec 3, 2025). doi:10.64898/2025.12.01.691077.</li>
+<li>Tian Q, Wang J, Li Q, Liu Y, Chen Y, Feng J, Lei ZN, Patel H, Cai CY, Xu Y, Quan C, Fei L, Xiao Z, Fang S, Lin T, Chen ZS, Liu Y, Zeng L, Pan Y (2025). Branched-Chain alpha Keto-Acid Dehydrogenase Kinase-Mediated AKT Phosphorylation Promotes RCC Tumorigenesis and Drug Resistance. <em>Advanced Science</em> 12(40):e11081. doi:10.1002/advs.202411081. PMID:40789057. PMCID:PMC12561327.</li>
+<li>White PJ, McGarrah RW, Grimsrud PA, Tso SC, Yang WH, Haldeman JM, Grenier-Larouche T, An J, Lapworth AL, Astapova I, Hannou SA, George T et al. (2018). The BCKDH Kinase and Phosphatase Integrate BCAA and Lipid Metabolism via Regulation of ATP-Citrate Lyase. <em>Cell Metabolism</em> 27(6):1281-1293.e7. doi:10.1016/j.cmet.2018.04.015. PMID:29779826. PMCID:PMC5990471.</li>
+<li>Xue P, Zeng F, Duan Q, Xiao J, Liu L, Yuan P, Fan L, Sun H, Malyarenko OS, Lu H, Xiu R, Liu S, Shao C, Zhang J, Yan W, Wang Z, Zheng J, Zhu F (2017). BCKDK of BCAA Catabolism Cross-talking With the MAPK Pathway Promotes Tumorigenesis of Colorectal Cancer. <em>EBioMedicine</em> 20:50-60. doi:10.1016/j.ebiom.2017.05.001. PMID:28501528. PMCID:PMC5478211.</li>
+</ol>
+  </article>
+</body>
+</html>

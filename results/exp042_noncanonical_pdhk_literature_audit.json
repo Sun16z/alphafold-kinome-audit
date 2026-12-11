@@ -1,0 +1,1216 @@
+{
+  "experiment": "EXP-042",
+  "question": "How does AFK rank all 5 PDHK family members (PDK1-4, BCKDK) on literature-supported noncanonical BCKDK substrates (AKT1 T308/S473, MEK1 S218/S222, ACLY S455) vs. canonical mitochondrial substrates (PDHA1, BCKDHA), and how often do BCKDK Top-10 hits co-rank with PDK1-4 across the proteome and inside kinase activation segments?",
+  "provenance": {
+    "afk_human_csv_sha256": "f7b338ef597e6fc941f8d48bb7584e94ca78eefe64c779556b62c9ceaa708d3f",
+    "afk_metadata_sha256": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
+    "uniprot_domains_and_seq_sha256": "a55252e76531e087837a2dd7147d442f4deadfa6ce0bd43bb6da8232b309d55d",
+    "n_human_sites_scanned": 211888,
+    "n_activation_segment_sites": 627,
+    "n_human_kinases": 372,
+    "elapsed_sec": 98.38
+  },
+  "literature_noncanonical_and_canonical_sites": [
+    {
+      "substrate": "P08559",
+      "gene": "PDHA1",
+      "site": "S232",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 23,
+        "PDK2": 58,
+        "PDK3": 42,
+        "PDK4": 41,
+        "BCKDK": 56,
+        "PDPK1": 136,
+        "RAF1": 72,
+        "BRAF": 78,
+        "AKT1": 27,
+        "MTOR": 19
+      },
+      "scores": {
+        "PDK1": 0.020304,
+        "PDK2": 0.00887,
+        "PDK3": 0.011598,
+        "PDK4": 0.012295,
+        "BCKDK": 0.009446,
+        "PDPK1": 0.004721,
+        "RAF1": 0.007228,
+        "BRAF": 0.006995,
+        "AKT1": 0.018391,
+        "MTOR": 0.027327
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P51955",
+          "score": 0.16253
+        },
+        {
+          "kinase": "Q8TD19",
+          "score": 0.14474
+        },
+        {
+          "kinase": "Q9HC98",
+          "score": 0.13149
+        },
+        {
+          "kinase": "P17252",
+          "score": 0.10641
+        },
+        {
+          "kinase": "Q8TDX7",
+          "score": 0.09386
+        }
+      ]
+    },
+    {
+      "substrate": "P08559",
+      "gene": "PDHA1",
+      "site": "S293",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 11,
+        "PDK2": 10,
+        "PDK3": 8,
+        "PDK4": 9,
+        "BCKDK": 19,
+        "PDPK1": 104,
+        "RAF1": 120,
+        "BRAF": 67,
+        "AKT1": 1,
+        "MTOR": 21
+      },
+      "scores": {
+        "PDK1": 0.117057,
+        "PDK2": 0.119363,
+        "PDK3": 0.147885,
+        "PDK4": 0.125959,
+        "BCKDK": 0.059139,
+        "PDPK1": 0.007772,
+        "RAF1": 0.00678,
+        "BRAF": 0.011392,
+        "AKT1": 0.401415,
+        "MTOR": 0.050419
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P31749",
+          "score": 0.40142
+        },
+        {
+          "kinase": "P31751",
+          "score": 0.3524
+        },
+        {
+          "kinase": "Q96BR1",
+          "score": 0.30257
+        },
+        {
+          "kinase": "O00141",
+          "score": 0.28392
+        },
+        {
+          "kinase": "O14965",
+          "score": 0.16614
+        }
+      ]
+    },
+    {
+      "substrate": "P08559",
+      "gene": "PDHA1",
+      "site": "S300",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 12,
+        "PDK2": 19,
+        "PDK3": 15,
+        "PDK4": 17,
+        "BCKDK": 43,
+        "PDPK1": 149,
+        "RAF1": 167,
+        "BRAF": 101,
+        "AKT1": 46,
+        "MTOR": 20
+      },
+      "scores": {
+        "PDK1": 0.065304,
+        "PDK2": 0.024854,
+        "PDK3": 0.046315,
+        "PDK4": 0.035078,
+        "BCKDK": 0.011229,
+        "PDPK1": 0.004434,
+        "RAF1": 0.004149,
+        "BRAF": 0.006145,
+        "AKT1": 0.010502,
+        "MTOR": 0.024054
+      },
+      "top5_kinases": [
+        {
+          "kinase": "Q05513",
+          "score": 0.39114
+        },
+        {
+          "kinase": "P41743",
+          "score": 0.37408
+        },
+        {
+          "kinase": "Q05655",
+          "score": 0.36098
+        },
+        {
+          "kinase": "Q02156",
+          "score": 0.35214
+        },
+        {
+          "kinase": "P17252",
+          "score": 0.35081
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S337",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 19,
+        "PDK2": 50,
+        "PDK3": 67,
+        "PDK4": 44,
+        "BCKDK": 45,
+        "PDPK1": 171,
+        "RAF1": 108,
+        "BRAF": 106,
+        "AKT1": 16,
+        "MTOR": 57
+      },
+      "scores": {
+        "PDK1": 0.063747,
+        "PDK2": 0.027906,
+        "PDK3": 0.019205,
+        "PDK4": 0.033309,
+        "BCKDK": 0.032038,
+        "PDPK1": 0.006325,
+        "RAF1": 0.009213,
+        "BRAF": 0.009939,
+        "AKT1": 0.073519,
+        "MTOR": 0.023972
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P68400",
+          "score": 0.27865
+        },
+        {
+          "kinase": "P19784",
+          "score": 0.24965
+        },
+        {
+          "kinase": "P11309",
+          "score": 0.24957
+        },
+        {
+          "kinase": "P51812",
+          "score": 0.23236
+        },
+        {
+          "kinase": "Q9P1W9",
+          "score": 0.16412
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S347",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 28,
+        "PDK2": 54,
+        "PDK3": 50,
+        "PDK4": 46,
+        "BCKDK": 38,
+        "PDPK1": 119,
+        "RAF1": 234,
+        "BRAF": 167,
+        "AKT1": 53,
+        "MTOR": 40
+      },
+      "scores": {
+        "PDK1": 0.020557,
+        "PDK2": 0.01027,
+        "PDK3": 0.011064,
+        "PDK4": 0.011989,
+        "BCKDK": 0.014912,
+        "PDPK1": 0.004718,
+        "RAF1": 0.003471,
+        "BRAF": 0.003881,
+        "AKT1": 0.010662,
+        "MTOR": 0.014888
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P68400",
+          "score": 0.16309
+        },
+        {
+          "kinase": "Q8NEV1",
+          "score": 0.09921
+        },
+        {
+          "kinase": "O43318",
+          "score": 0.08809
+        },
+        {
+          "kinase": "O14920",
+          "score": 0.08615
+        },
+        {
+          "kinase": "O15111",
+          "score": 0.08277
+        }
+      ]
+    },
+    {
+      "substrate": "P31749",
+      "gene": "AKT1",
+      "site": "T308",
+      "in_activation_segment": true,
+      "ranks": {
+        "PDK1": 8,
+        "PDK2": 14,
+        "PDK3": 12,
+        "PDK4": 11,
+        "BCKDK": 3,
+        "PDPK1": 28,
+        "RAF1": 35,
+        "BRAF": 10,
+        "AKT1": 1,
+        "MTOR": 25
+      },
+      "scores": {
+        "PDK1": 0.188641,
+        "PDK2": 0.15104,
+        "PDK3": 0.160859,
+        "PDK4": 0.162538,
+        "BCKDK": 0.231671,
+        "PDPK1": 0.086809,
+        "RAF1": 0.076811,
+        "BRAF": 0.186766,
+        "AKT1": 0.510261,
+        "MTOR": 0.092058
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P31749",
+          "score": 0.51026
+        },
+        {
+          "kinase": "P78527",
+          "score": 0.26716
+        },
+        {
+          "kinase": "O14874",
+          "score": 0.23167
+        },
+        {
+          "kinase": "Q7Z2Y5",
+          "score": 0.21997
+        },
+        {
+          "kinase": "Q13188",
+          "score": 0.21588
+        }
+      ]
+    },
+    {
+      "substrate": "P31749",
+      "gene": "AKT1",
+      "site": "S473",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 5,
+        "PDK2": 12,
+        "PDK3": 7,
+        "PDK4": 6,
+        "BCKDK": 27,
+        "PDPK1": 2,
+        "RAF1": 143,
+        "BRAF": 44,
+        "AKT1": 1,
+        "MTOR": 13
+      },
+      "scores": {
+        "PDK1": 0.306164,
+        "PDK2": 0.216669,
+        "PDK3": 0.256497,
+        "PDK4": 0.270061,
+        "BCKDK": 0.12507,
+        "PDPK1": 0.45153,
+        "RAF1": 0.016704,
+        "BRAF": 0.06812,
+        "AKT1": 0.469833,
+        "MTOR": 0.210343
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P31749",
+          "score": 0.46983
+        },
+        {
+          "kinase": "O15530",
+          "score": 0.45153
+        },
+        {
+          "kinase": "Q9Y243",
+          "score": 0.34505
+        },
+        {
+          "kinase": "P17252",
+          "score": 0.32072
+        },
+        {
+          "kinase": "Q15118",
+          "score": 0.30616
+        }
+      ]
+    },
+    {
+      "substrate": "P53396",
+      "gene": "ACLY",
+      "site": "S455",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 54,
+        "PDK2": 132,
+        "PDK3": 97,
+        "PDK4": 77,
+        "BCKDK": 95,
+        "PDPK1": 18,
+        "RAF1": 250,
+        "BRAF": 208,
+        "AKT1": 1,
+        "MTOR": 43
+      },
+      "scores": {
+        "PDK1": 0.030934,
+        "PDK2": 0.009981,
+        "PDK3": 0.015742,
+        "PDK4": 0.020703,
+        "BCKDK": 0.015979,
+        "PDPK1": 0.10558,
+        "RAF1": 0.005151,
+        "BRAF": 0.006319,
+        "AKT1": 0.394516,
+        "MTOR": 0.040779
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P31749",
+          "score": 0.39452
+        },
+        {
+          "kinase": "P22694",
+          "score": 0.39001
+        },
+        {
+          "kinase": "P31751",
+          "score": 0.35453
+        },
+        {
+          "kinase": "P17612",
+          "score": 0.34266
+        },
+        {
+          "kinase": "Q9UQM7",
+          "score": 0.30469
+        }
+      ]
+    },
+    {
+      "substrate": "Q02750",
+      "gene": "MAP2K1/MEK1",
+      "site": "S218",
+      "in_activation_segment": true,
+      "ranks": {
+        "PDK1": 19,
+        "PDK2": 33,
+        "PDK3": 27,
+        "PDK4": 28,
+        "BCKDK": 36,
+        "PDPK1": 30,
+        "RAF1": 5,
+        "BRAF": 3,
+        "AKT1": 126,
+        "MTOR": 45
+      },
+      "scores": {
+        "PDK1": 0.091116,
+        "PDK2": 0.043735,
+        "PDK3": 0.058665,
+        "PDK4": 0.05813,
+        "BCKDK": 0.031712,
+        "PDPK1": 0.050926,
+        "RAF1": 0.405339,
+        "BRAF": 0.471194,
+        "AKT1": 0.007445,
+        "MTOR": 0.025868
+      },
+      "top5_kinases": [
+        {
+          "kinase": "Q02750",
+          "score": 0.54439
+        },
+        {
+          "kinase": "P41279",
+          "score": 0.48323
+        },
+        {
+          "kinase": "P15056",
+          "score": 0.47119
+        },
+        {
+          "kinase": "P36507",
+          "score": 0.40619
+        },
+        {
+          "kinase": "P04049",
+          "score": 0.40534
+        }
+      ]
+    },
+    {
+      "substrate": "Q02750",
+      "gene": "MAP2K1/MEK1",
+      "site": "S222",
+      "in_activation_segment": true,
+      "ranks": {
+        "PDK1": 13,
+        "PDK2": 23,
+        "PDK3": 19,
+        "PDK4": 22,
+        "BCKDK": 25,
+        "PDPK1": 17,
+        "RAF1": 3,
+        "BRAF": 1,
+        "AKT1": 207,
+        "MTOR": 41
+      },
+      "scores": {
+        "PDK1": 0.208185,
+        "PDK2": 0.100413,
+        "PDK3": 0.132102,
+        "PDK4": 0.110273,
+        "BCKDK": 0.095047,
+        "PDPK1": 0.154019,
+        "RAF1": 0.499072,
+        "BRAF": 0.540693,
+        "AKT1": 0.007096,
+        "MTOR": 0.041112
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P15056",
+          "score": 0.54069
+        },
+        {
+          "kinase": "Q02750",
+          "score": 0.51047
+        },
+        {
+          "kinase": "P04049",
+          "score": 0.49907
+        },
+        {
+          "kinase": "P10398",
+          "score": 0.49201
+        },
+        {
+          "kinase": "Q13233",
+          "score": 0.4903
+        }
+      ]
+    }
+  ],
+  "bckdha_all_sites_in_afk": [
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S18",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 108,
+        "PDK2": 162,
+        "PDK3": 129,
+        "PDK4": 157,
+        "BCKDK": 169,
+        "PDPK1": 83,
+        "RAF1": 299,
+        "BRAF": 231,
+        "AKT1": 22,
+        "MTOR": 37
+      },
+      "scores": {
+        "PDK1": 0.008919,
+        "PDK2": 0.006381,
+        "PDK3": 0.007746,
+        "PDK4": 0.006535,
+        "BCKDK": 0.006231,
+        "PDPK1": 0.01154,
+        "RAF1": 0.003665,
+        "BRAF": 0.004465,
+        "AKT1": 0.051909,
+        "MTOR": 0.040288
+      },
+      "top5_kinases": [
+        {
+          "kinase": "O14757",
+          "score": 0.30044
+        },
+        {
+          "kinase": "P22694",
+          "score": 0.29752
+        },
+        {
+          "kinase": "P78527",
+          "score": 0.19467
+        },
+        {
+          "kinase": "P17612",
+          "score": 0.18883
+        },
+        {
+          "kinase": "Q13535",
+          "score": 0.18841
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S207",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 29,
+        "PDK2": 45,
+        "PDK3": 46,
+        "PDK4": 36,
+        "BCKDK": 50,
+        "PDPK1": 101,
+        "RAF1": 104,
+        "BRAF": 63,
+        "AKT1": 52,
+        "MTOR": 14
+      },
+      "scores": {
+        "PDK1": 0.021107,
+        "PDK2": 0.014464,
+        "PDK3": 0.014324,
+        "PDK4": 0.016021,
+        "BCKDK": 0.012917,
+        "PDPK1": 0.006534,
+        "RAF1": 0.006431,
+        "BRAF": 0.010795,
+        "AKT1": 0.012584,
+        "MTOR": 0.057796
+      },
+      "top5_kinases": [
+        {
+          "kinase": "O15264",
+          "score": 0.31488
+        },
+        {
+          "kinase": "P28482",
+          "score": 0.2624
+        },
+        {
+          "kinase": "P27361",
+          "score": 0.25902
+        },
+        {
+          "kinase": "P53778",
+          "score": 0.17135
+        },
+        {
+          "kinase": "P45984",
+          "score": 0.17103
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "T310",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 62,
+        "PDK2": 152,
+        "PDK3": 140,
+        "PDK4": 122,
+        "BCKDK": 126,
+        "PDPK1": 36,
+        "RAF1": 235,
+        "BRAF": 212,
+        "AKT1": 18,
+        "MTOR": 82
+      },
+      "scores": {
+        "PDK1": 0.015205,
+        "PDK2": 0.005243,
+        "PDK3": 0.005758,
+        "PDK4": 0.006634,
+        "BCKDK": 0.006287,
+        "PDPK1": 0.036187,
+        "RAF1": 0.003735,
+        "BRAF": 0.003996,
+        "AKT1": 0.063428,
+        "MTOR": 0.009911
+      },
+      "top5_kinases": [
+        {
+          "kinase": "Q9HC98",
+          "score": 0.23244
+        },
+        {
+          "kinase": "Q8TDX7",
+          "score": 0.20387
+        },
+        {
+          "kinase": "Q9BYT3",
+          "score": 0.18856
+        },
+        {
+          "kinase": "P51955",
+          "score": 0.18301
+        },
+        {
+          "kinase": "O14757",
+          "score": 0.17615
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S337",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 19,
+        "PDK2": 50,
+        "PDK3": 67,
+        "PDK4": 44,
+        "BCKDK": 45,
+        "PDPK1": 171,
+        "RAF1": 108,
+        "BRAF": 106,
+        "AKT1": 16,
+        "MTOR": 57
+      },
+      "scores": {
+        "PDK1": 0.063747,
+        "PDK2": 0.027906,
+        "PDK3": 0.019205,
+        "PDK4": 0.033309,
+        "BCKDK": 0.032038,
+        "PDPK1": 0.006325,
+        "RAF1": 0.009213,
+        "BRAF": 0.009939,
+        "AKT1": 0.073519,
+        "MTOR": 0.023972
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P68400",
+          "score": 0.27865
+        },
+        {
+          "kinase": "P19784",
+          "score": 0.24965
+        },
+        {
+          "kinase": "P11309",
+          "score": 0.24957
+        },
+        {
+          "kinase": "P51812",
+          "score": 0.23236
+        },
+        {
+          "kinase": "Q9P1W9",
+          "score": 0.16412
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "T338",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 10,
+        "PDK2": 30,
+        "PDK3": 55,
+        "PDK4": 47,
+        "BCKDK": 20,
+        "PDPK1": 40,
+        "RAF1": 140,
+        "BRAF": 94,
+        "AKT1": 27,
+        "MTOR": 45
+      },
+      "scores": {
+        "PDK1": 0.042565,
+        "PDK2": 0.022941,
+        "PDK3": 0.014837,
+        "PDK4": 0.017049,
+        "BCKDK": 0.033137,
+        "PDPK1": 0.019072,
+        "RAF1": 0.007279,
+        "BRAF": 0.010301,
+        "AKT1": 0.026288,
+        "MTOR": 0.017334
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P68400",
+          "score": 0.37804
+        },
+        {
+          "kinase": "P19784",
+          "score": 0.3144
+        },
+        {
+          "kinase": "Q8NEV1",
+          "score": 0.25283
+        },
+        {
+          "kinase": "O14976",
+          "score": 0.08402
+        },
+        {
+          "kinase": "P48730",
+          "score": 0.05927
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S339",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 25,
+        "PDK2": 51,
+        "PDK3": 83,
+        "PDK4": 54,
+        "BCKDK": 42,
+        "PDPK1": 67,
+        "RAF1": 85,
+        "BRAF": 81,
+        "AKT1": 50,
+        "MTOR": 40
+      },
+      "scores": {
+        "PDK1": 0.029522,
+        "PDK2": 0.01557,
+        "PDK3": 0.011488,
+        "PDK4": 0.015296,
+        "BCKDK": 0.019199,
+        "PDPK1": 0.012823,
+        "RAF1": 0.011302,
+        "BRAF": 0.011491,
+        "AKT1": 0.015755,
+        "MTOR": 0.019503
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P68400",
+          "score": 0.38892
+        },
+        {
+          "kinase": "P19784",
+          "score": 0.2193
+        },
+        {
+          "kinase": "Q8NEV1",
+          "score": 0.18795
+        },
+        {
+          "kinase": "P48730",
+          "score": 0.15979
+        },
+        {
+          "kinase": "P49674",
+          "score": 0.12311
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S342",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 52,
+        "PDK2": 73,
+        "PDK3": 87,
+        "PDK4": 42,
+        "BCKDK": 50,
+        "PDPK1": 165,
+        "RAF1": 130,
+        "BRAF": 127,
+        "AKT1": 86,
+        "MTOR": 22
+      },
+      "scores": {
+        "PDK1": 0.013249,
+        "PDK2": 0.009105,
+        "PDK3": 0.007458,
+        "PDK4": 0.014579,
+        "BCKDK": 0.01335,
+        "PDPK1": 0.004638,
+        "RAF1": 0.005445,
+        "BRAF": 0.005509,
+        "AKT1": 0.00748,
+        "MTOR": 0.027527
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P53350",
+          "score": 0.18709
+        },
+        {
+          "kinase": "Q05655",
+          "score": 0.11328
+        },
+        {
+          "kinase": "Q3MIX3",
+          "score": 0.10543
+        },
+        {
+          "kinase": "O00444",
+          "score": 0.09767
+        },
+        {
+          "kinase": "P49841",
+          "score": 0.08761
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S343",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 16,
+        "PDK2": 33,
+        "PDK3": 34,
+        "PDK4": 26,
+        "BCKDK": 28,
+        "PDPK1": 137,
+        "RAF1": 140,
+        "BRAF": 144,
+        "AKT1": 99,
+        "MTOR": 41
+      },
+      "scores": {
+        "PDK1": 0.028238,
+        "PDK2": 0.014085,
+        "PDK3": 0.013637,
+        "PDK4": 0.018362,
+        "BCKDK": 0.017497,
+        "PDPK1": 0.004145,
+        "RAF1": 0.004113,
+        "BRAF": 0.004085,
+        "AKT1": 0.004835,
+        "MTOR": 0.011582
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P53350",
+          "score": 0.16474
+        },
+        {
+          "kinase": "Q05655",
+          "score": 0.13492
+        },
+        {
+          "kinase": "Q05513",
+          "score": 0.13017
+        },
+        {
+          "kinase": "P24723",
+          "score": 0.11793
+        },
+        {
+          "kinase": "Q02156",
+          "score": 0.11039
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S347",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 28,
+        "PDK2": 54,
+        "PDK3": 50,
+        "PDK4": 46,
+        "BCKDK": 38,
+        "PDPK1": 119,
+        "RAF1": 234,
+        "BRAF": 167,
+        "AKT1": 53,
+        "MTOR": 40
+      },
+      "scores": {
+        "PDK1": 0.020557,
+        "PDK2": 0.01027,
+        "PDK3": 0.011064,
+        "PDK4": 0.011989,
+        "BCKDK": 0.014912,
+        "PDPK1": 0.004718,
+        "RAF1": 0.003471,
+        "BRAF": 0.003881,
+        "AKT1": 0.010662,
+        "MTOR": 0.014888
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P68400",
+          "score": 0.16309
+        },
+        {
+          "kinase": "Q8NEV1",
+          "score": 0.09921
+        },
+        {
+          "kinase": "O43318",
+          "score": 0.08809
+        },
+        {
+          "kinase": "O14920",
+          "score": 0.08615
+        },
+        {
+          "kinase": "O15111",
+          "score": 0.08277
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S46",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 42,
+        "PDK2": 150,
+        "PDK3": 141,
+        "PDK4": 107,
+        "BCKDK": 106,
+        "PDPK1": 104,
+        "RAF1": 260,
+        "BRAF": 203,
+        "AKT1": 11,
+        "MTOR": 45
+      },
+      "scores": {
+        "PDK1": 0.031921,
+        "PDK2": 0.00764,
+        "PDK3": 0.008188,
+        "PDK4": 0.010619,
+        "BCKDK": 0.011059,
+        "PDPK1": 0.011204,
+        "RAF1": 0.004216,
+        "BRAF": 0.005343,
+        "AKT1": 0.127073,
+        "MTOR": 0.030151
+      },
+      "top5_kinases": [
+        {
+          "kinase": "P68400",
+          "score": 0.35281
+        },
+        {
+          "kinase": "P11309",
+          "score": 0.33268
+        },
+        {
+          "kinase": "Q9UQM7",
+          "score": 0.25223
+        },
+        {
+          "kinase": "P53350",
+          "score": 0.16926
+        },
+        {
+          "kinase": "Q8NEV1",
+          "score": 0.15992
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S47",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 67,
+        "PDK2": 189,
+        "PDK3": 192,
+        "PDK4": 170,
+        "BCKDK": 90,
+        "PDPK1": 24,
+        "RAF1": 278,
+        "BRAF": 120,
+        "AKT1": 19,
+        "MTOR": 9
+      },
+      "scores": {
+        "PDK1": 0.009271,
+        "PDK2": 0.004364,
+        "PDK3": 0.004319,
+        "PDK4": 0.004548,
+        "BCKDK": 0.007218,
+        "PDPK1": 0.022712,
+        "RAF1": 0.003639,
+        "BRAF": 0.005435,
+        "AKT1": 0.0299,
+        "MTOR": 0.097035
+      },
+      "top5_kinases": [
+        {
+          "kinase": "O15111",
+          "score": 0.38201
+        },
+        {
+          "kinase": "Q9UHD2",
+          "score": 0.34537
+        },
+        {
+          "kinase": "O14920",
+          "score": 0.34046
+        },
+        {
+          "kinase": "Q14164",
+          "score": 0.31883
+        },
+        {
+          "kinase": "Q9UQM7",
+          "score": 0.17995
+        }
+      ]
+    },
+    {
+      "substrate": "P12694",
+      "gene": "BCKDHA",
+      "site": "S58",
+      "in_activation_segment": false,
+      "ranks": {
+        "PDK1": 27,
+        "PDK2": 87,
+        "PDK3": 95,
+        "PDK4": 79,
+        "BCKDK": 77,
+        "PDPK1": 125,
+        "RAF1": 339,
+        "BRAF": 235,
+        "AKT1": 18,
+        "MTOR": 11
+      },
+      "scores": {
+        "PDK1": 0.032608,
+        "PDK2": 0.010869,
+        "PDK3": 0.009281,
+        "PDK4": 0.01262,
+        "BCKDK": 0.013129,
+        "PDPK1": 0.006816,
+        "RAF1": 0.003268,
+        "BRAF": 0.003952,
+        "AKT1": 0.04022,
+        "MTOR": 0.055573
+      },
+      "top5_kinases": [
+        {
+          "kinase": "O14757",
+          "score": 0.26963
+        },
+        {
+          "kinase": "Q9UHD2",
+          "score": 0.23689
+        },
+        {
+          "kinase": "Q9UQM7",
+          "score": 0.12757
+        },
+        {
+          "kinase": "P78527",
+          "score": 0.10577
+        },
+        {
+          "kinase": "Q14164",
+          "score": 0.10298
+        }
+      ]
+    }
+  ],
+  "acly_bckdk_top25_sites": [
+    {
+      "site": "S343",
+      "BCKDK_rank": 5,
+      "PDK1_rank": 1
+    },
+    {
+      "site": "T348",
+      "BCKDK_rank": 13,
+      "PDK1_rank": 6
+    },
+    {
+      "site": "T842",
+      "BCKDK_rank": 20,
+      "PDK1_rank": 8
+    }
+  ],
+  "proteome_wide_bckdk_pdk14_coranking": {
+    "bckdk_top10_total": 492,
+    "bckdk_top10_with_ge1_pdk14_top10": 172,
+    "bckdk_top10_with_ge2_pdk14_top10": 122,
+    "bckdk_top10_with_all4_pdk14_top10": 72,
+    "bckdk_top10_solo_no_pdk14_top10": 320,
+    "pdk1_top10_total": 3017,
+    "pdk1_top10_with_bckdk_top10": 161,
+    "any_pdhk_top10_total": 3802,
+    "ge2_pdhk_top10_total": 1228,
+    "all5_pdhk_top10_total": 72,
+    "bckdk_top10_with_ge1_pdk14_pct": 34.96,
+    "bckdk_top10_with_ge2_pdk14_pct": 24.8,
+    "bckdk_top10_with_all4_pdk14_pct": 14.63,
+    "bckdk_top10_solo_pct": 65.04,
+    "pdk1_top10_with_bckdk_pct": 5.34,
+    "ge2_among_any_pdhk_top10_pct": 32.3,
+    "all5_among_any_pdhk_top10_pct": 1.89
+  },
+  "activation_segment_bckdk_pdk14_coranking": {
+    "bckdk_top10_total": 76,
+    "bckdk_top10_with_ge1_pdk14_top10": 73,
+    "bckdk_top10_with_ge2_pdk14_top10": 61,
+    "bckdk_top10_with_all4_pdk14_top10": 42,
+    "bckdk_top10_solo_no_pdk14_top10": 3,
+    "pdk1_top10_total": 256,
+    "pdk1_top10_with_bckdk_top10": 70,
+    "any_pdhk_top10_total": 295,
+    "ge2_pdhk_top10_total": 201,
+    "all5_pdhk_top10_total": 42,
+    "bckdk_top10_with_ge1_pdk14_pct": 96.05,
+    "bckdk_top10_with_ge2_pdk14_pct": 80.26,
+    "bckdk_top10_with_all4_pdk14_pct": 55.26,
+    "bckdk_top10_solo_pct": 3.95,
+    "pdk1_top10_with_bckdk_pct": 27.34,
+    "ge2_among_any_pdhk_top10_pct": 68.14,
+    "all5_among_any_pdhk_top10_pct": 14.24
+  }
+}
