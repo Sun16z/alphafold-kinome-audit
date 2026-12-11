@@ -4,18 +4,18 @@
   "hypothesis_tested": "H-036: AFK inherited OmniPath's PDK1 alias confusion from its supervised training labels (predicts no Q15118 displacement on alias-free PDPK1 sites).",
   "provenance": {
     "afk_human_csv": {
-      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv",
+      "path": "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv",
       "bytes": 1587501608,
       "sha256": "f7b338ef597e6fc941f8d48bb7584e94ca78eefe64c779556b62c9ceaa708d3f",
       "rows_scanned": 211888
     },
     "afk_metadata": {
-      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/alphafold_kinome/afk_predicted_kinase_metadata.csv",
+      "path": "data/alphafold_kinome/afk_predicted_kinase_metadata.csv",
       "sha256": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
       "n_human_kinases": 372
     },
     "omnipath_tsv": {
-      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/external/omnipath_human_enzsub.tsv",
+      "path": "data/external/omnipath_human_enzsub.tsv",
       "sha256": "46882375edc295a7ecceb8d689493e083bf6176bbcfc9a766da813f08ea98be0"
     },
     "numpy": "2.5.5",

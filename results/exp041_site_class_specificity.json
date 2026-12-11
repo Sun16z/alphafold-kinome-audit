@@ -750,5 +750,43 @@
       }
     }
   },
-  "elapsed_sec": 32.29
+  "paired_within_protein_contrasts_vs_act_segment": {
+    "paired_act_segment_minus_unannotated_region": {
+      "n_shared_substrate_proteins": 204,
+      "n_act_segment_sites": 599,
+      "n_comparator_sites": 4869,
+      "act_segment_pdhk_mean_pct": 23.34,
+      "comparator_pdhk_mean_pct": 0.47,
+      "pdhk_family_mean_diff_pp": 22.87,
+      "paired_cluster_boot_ci95": [
+        19.77,
+        25.8
+      ]
+    },
+    "paired_act_segment_minus_pk_domain_other": {
+      "n_shared_substrate_proteins": 181,
+      "n_act_segment_sites": 528,
+      "n_comparator_sites": 712,
+      "act_segment_pdhk_mean_pct": 24.43,
+      "comparator_pdhk_mean_pct": 6.94,
+      "pdhk_family_mean_diff_pp": 17.49,
+      "paired_cluster_boot_ci95": [
+        14.29,
+        21.02
+      ]
+    },
+    "paired_act_segment_minus_other_domain": {
+      "n_shared_substrate_proteins": 76,
+      "n_act_segment_sites": 233,
+      "n_comparator_sites": 460,
+      "act_segment_pdhk_mean_pct": 28.24,
+      "comparator_pdhk_mean_pct": 5.91,
+      "pdhk_family_mean_diff_pp": 22.33,
+      "paired_cluster_boot_ci95": [
+        16.53,
+        27.83
+      ]
+    }
+  },
+  "elapsed_sec": 94.57
 }

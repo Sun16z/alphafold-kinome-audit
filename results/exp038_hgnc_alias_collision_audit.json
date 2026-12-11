@@ -3,20 +3,20 @@
   "elapsed_sec": 2.82,
   "provenance": {
     "afk_metadata": {
-      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/alphafold_kinome/afk_predicted_kinase_metadata.csv",
+      "path": "data/alphafold_kinome/afk_predicted_kinase_metadata.csv",
       "sha256": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
       "n_human_kinases": 372
     },
     "hgnc_complete_set": {
-      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/external/hgnc_complete_set.txt",
+      "path": "data/external/hgnc_complete_set.txt",
       "sha256": "806c55f9a3527fe220c9d99846677181534529f1231c76e97c015eaa51b96eed"
     },
     "uniprot_mod_res": {
-      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/external/uniprot_human_kinases_mod_res.tsv",
+      "path": "data/external/uniprot_human_kinases_mod_res.tsv",
       "sha256": "dc992f732f2f644d3c09d3cd3689bb2b3b72ab6496c51af6506b069ed8045db8"
     },
     "omnipath_tsv": {
-      "path": "/Users/justin/Desktop/Cancer-Discovery-Lab/data/external/omnipath_human_enzsub.tsv",
+      "path": "data/external/omnipath_human_enzsub.tsv",
       "sha256": "46882375edc295a7ecceb8d689493e083bf6176bbcfc9a766da813f08ea98be0"
     }
   },

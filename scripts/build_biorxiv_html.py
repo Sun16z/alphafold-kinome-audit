@@ -18,7 +18,7 @@ FIGURES = [
     (
         "Figure 1",
         "Figure1_SixSpecies_and_Autophospho.svg",
-        "(A) Six-eukaryote kinase Self-Top-1 rates (high+vh tier, 548,045 sites across six species; EXP-033) compared against the analytic human kinome-size-matched curve. (B) Four-class evidence taxonomy (A-only strict UniProt ECO:0000269 autocatalysis vs. B-only bidirectionally cleaned OmniPath external regulators; EXP-035) and protein-clustered AUROCs.",
+        "(A) Six-eukaryote kinase Self-Top-1 rates (high+vh tier, 548,045 sites across six species; EXP-033) compared against the analytic human kinome-size-matched curve. (B) Four-class evidence taxonomy (A-only strict UniProt ECO:0000269 autocatalysis vs. B-only forward-cleaned OmniPath external regulators; EXP-035, noting that reverse PDHA1 cleaning affects only a non-kinase substrate and leaves all kinase-substrate strata identical) and protein-clustered AUROCs.",
     ),
     (
         "Figure 2",
@@ -33,7 +33,7 @@ FIGURES = [
     (
         "Figure 4",
         "Figure4_PDHK_Family_and_Double_Dissociation.svg",
-        "(A) PDHK-family (PDK1-4, BCKDK) mean Top-10 rates with protein-clustered 95% CIs across all 211,888 human sites stratified into six structural regions (EXP-041), with an inset showing AKT1 T308 ranks (EXP-037, EXP-042: BCKDK #3 is supported by Tian et al. 2025, yet all four PDK1-4 siblings co-rank #8-#14 ahead of canonical PDPK1 #28; 96.05% [73/76] of activation-segment BCKDK Top-10 hits co-rank with >=1 PDK1-4 sibling). (B) Double dissociation between Bucket B high+vh kinase self-assignment (n=362, EXP-039: 50.44% inside vs. 70.28% outside catalytic domains, arithmetic difference +19.84 pp, distinct from the +19.69 pp all-kinase high+vh contrast in Section 2.1) and PDHK-family enrichment (EXP-041: 23.89% in activation segments vs. 0.71% on unannotated flexible regions, -23.18 pp).",
+        "(A) PDHK-family (PDK1-4, BCKDK) mean Top-10 rates with protein-clustered 95% CIs across all 211,888 human sites stratified into six structural regions (EXP-041; exact substrate protein counts shown for each stratum), with an inset showing AKT1 T308 ranks (EXP-037, EXP-042: BCKDK #3 is supported by Tian et al. 2025, yet all four PDK1-4 siblings co-rank #8-#14 ahead of canonical PDPK1 #28; 96.05% [73/76] of activation-segment BCKDK Top-10 hits co-rank with >=1 PDK1-4 sibling vs. 23.80% [99/416] outside activation segments). (B) Contrasting regional ranking patterns across two distinct evaluation subsets: Bucket B high+vh kinase self-assignment (n=362, EXP-039: 50.44% inside vs. 70.28% outside catalytic domains, +19.84 pp, noting all_tiers is nearly uniform at 68.23% vs. 69.39%) versus PDHK-family enrichment across all human sites (EXP-041: 23.89% in activation segments vs. 0.71% on unannotated flexible regions, -23.18 pp overall and -22.87 pp paired across 204 shared proteins).",
     ),
 ]
 

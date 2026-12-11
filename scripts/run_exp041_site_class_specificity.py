@@ -290,6 +290,38 @@ def main():
             }
         out["contrasts_vs_act_segment"] = contrasts
 
+        # Paired within-protein clustered bootstrap restricted to kinases present in BOTH classes
+        paired_contrasts = {}
+        rng_pair = np.random.default_rng(SEED)
+        for c in ("unannotated_region", "pk_domain_other", "other_domain"):
+            shared_prots = sorted(set(agg["act_segment"]) & set(agg[c]))
+            if not shared_prots:
+                continue
+            h_a = np.vstack([agg["act_segment"][p][0] for p in shared_prots]).astype(np.float64)
+            n_a = np.array([agg["act_segment"][p][1] for p in shared_prots], dtype=np.float64)
+            h_c = np.vstack([agg[c][p][0] for p in shared_prots]).astype(np.float64)
+            n_c = np.array([agg[c][p][1] for p in shared_prots], dtype=np.float64)
+            obs_a = 100.0 * h_a.sum(axis=0) / n_a.sum()
+            obs_c = 100.0 * h_c.sum(axis=0) / n_c.sum()
+            n_sh = len(shared_prots)
+            b_diff = np.empty((N_BOOT, len(FOCAL)))
+            for b in range(N_BOOT):
+                ii = rng_pair.integers(0, n_sh, n_sh)
+                ra = 100.0 * h_a[ii].sum(axis=0) / n_a[ii].sum()
+                rc = 100.0 * h_c[ii].sum(axis=0) / n_c[ii].sum()
+                b_diff[b] = ra - rc
+            d_fam_p = b_diff[:, pdhk_idx].mean(axis=1)
+            paired_contrasts[f"paired_act_segment_minus_{c}"] = {
+                "n_shared_substrate_proteins": n_sh,
+                "n_act_segment_sites": int(n_a.sum()),
+                "n_comparator_sites": int(n_c.sum()),
+                "act_segment_pdhk_mean_pct": round(float(obs_a[pdhk_idx].mean()), 2),
+                "comparator_pdhk_mean_pct": round(float(obs_c[pdhk_idx].mean()), 2),
+                "pdhk_family_mean_diff_pp": round(float(obs_a[pdhk_idx].mean() - obs_c[pdhk_idx].mean()), 2),
+                "paired_cluster_boot_ci95": ci(d_fam_p),
+            }
+        out["paired_within_protein_contrasts_vs_act_segment"] = paired_contrasts
+
     out["elapsed_sec"] = round(time.time() - t0, 2)
     txt = json.dumps(out, indent=2, ensure_ascii=False)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)

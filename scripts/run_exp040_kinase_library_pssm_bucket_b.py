@@ -385,6 +385,8 @@ def eval_paired_bucket_b(recs, seed=SEED):
             "afk_minus_pssm_raw_ext_top1": diff_block(2, 6),
             "afk_minus_pssm_pct_ext_top1": diff_block(2, 10),
             "afk_dual_minus_pssm_pct_raw_ext_top1": diff_block(3, 10),
+            "afk_dual_minus_pssm_pct_dual_ext_top1": diff_block(3, 11),
+            "afk_dual_minus_pssm_raw_dual_ext_top1": diff_block(3, 7),
         },
     }
 
@@ -442,27 +444,36 @@ def main():
     n_ksites = len(kin_site_rows)
     n_kc = len(common_accs)
     raw_pssm_mat = np.empty((n_ksites, n_kc), dtype=np.float64)
+    res_match_mask = np.zeros(n_ksites, dtype=bool)
     n_res_match = 0
     n_res_mismatch = 0
+    mismatch_samples = []
     for idx_r, (sub_acc, site, pos_int, res, tier, vec) in enumerate(kin_site_rows):
         seq = seqs[sub_acc]
         if 1 <= pos_int <= len(seq) and seq[pos_int - 1] == res:
             n_res_match += 1
+            res_match_mask[idx_r] = True
         else:
             n_res_mismatch += 1
+            if len(mismatch_samples) < 15:
+                obs_aa = seq[pos_int - 1] if 1 <= pos_int <= len(seq) else "OUT_OF_RANGE"
+                mismatch_samples.append({"substrate": sub_acc, "site": site, "uniprot_len": len(seq), "uniprot_aa_at_pos": obs_aa})
         raw_pssm_mat[idx_r] = score_site_pssm(seq, pos_int, pssm_tensor)
 
-    # Compute empirical percentile per kinase column across all n_ksites human kinase phosphosites
-    # Using mid-rank percentile (100 * (rank - 0.5) / N) so ties are handled cleanly
-    pct_pssm_mat = np.empty_like(raw_pssm_mat)
-    for k in range(n_kc):
-        col = raw_pssm_mat[:, k]
-        order = np.argsort(col, kind="mergesort")
-        s_col = col[order]
-        # compute average rank for ties
-        left = np.searchsorted(s_col, col, side="left")
-        right = np.searchsorted(s_col, col, side="right")
-        pct_pssm_mat[:, k] = 100.0 * (0.5 * (left + right)) / n_ksites
+    def build_pct_mat(mat, valid_mask=None):
+        pct = np.empty_like(mat)
+        ref = mat[valid_mask] if valid_mask is not None else mat
+        n_ref = ref.shape[0]
+        for k in range(mat.shape[1]):
+            col_ref = np.sort(ref[:, k], kind="mergesort")
+            col = mat[:, k]
+            left = np.searchsorted(col_ref, col, side="left")
+            right = np.searchsorted(col_ref, col, side="right")
+            pct[:, k] = 100.0 * (0.5 * (left + right)) / n_ref
+        return pct
+
+    pct_pssm_mat = build_pct_mat(raw_pssm_mat)
+    pct_pssm_mat_exact = build_pct_mat(raw_pssm_mat, valid_mask=res_match_mask)
 
     def is_in_cat(acc, pos_int):
         for s, e in doms.get(acc, ()):
@@ -481,10 +492,11 @@ def main():
         dual_e1 = 1 if any(int(np.sum(v_ext > v_ext[ti])) + 1 == 1 for ti in tset) else 0
         return self_t1, self_t10, raw_e1, dual_e1
 
-    # Collect head-to-head Bucket B records (high+vh and all_tiers)
-    def collect_records(hvh_only=True):
+    # Collect head-to-head Bucket B records (high+vh and all_tiers), plus mismatch counts & exact-only sensitivity
+    def collect_records(hvh_only=True, exact_only=False, pct_mat=pct_pssm_mat):
         all_recs, in_recs, out_recs = [], [], []
         n_total_bb = 0
+        n_mismatch_in_bb = 0
         for idx_r, (sub_acc, site, pos_int, res, tier, vec_full) in enumerate(kin_site_rows):
             if hvh_only and tier not in ("high", "very high"):
                 continue
@@ -500,12 +512,16 @@ def main():
             ext_common = [k for k in ext_true if k in common_idx]
             if not ext_common:
                 continue
+            if not res_match_mask[idx_r]:
+                n_mismatch_in_bb += 1
+                if exact_only:
+                    continue
 
             si = common_idx[sub_acc]
             tset = set(common_idx[k] for k in ext_common)
             afk_v = vec_full[common_afk_indices].astype(np.float64)
             pr_v = raw_pssm_mat[idx_r]
-            pp_v = pct_pssm_mat[idx_r]
+            pp_v = pct_mat[idx_r]
 
             a_s1, a_s10, a_r1, a_d1 = eval_vec(afk_v, si, tset)
             r_s1, r_s10, r_r1, r_d1 = eval_vec(pr_v, si, tset)
@@ -523,10 +539,58 @@ def main():
                 in_recs.append(rec)
             else:
                 out_recs.append(rec)
-        return n_total_bb, all_recs, in_recs, out_recs
+        return n_total_bb, n_mismatch_in_bb, all_recs, in_recs, out_recs
 
-    n_bb_hvh_tot, hvh_all, hvh_in, hvh_out = collect_records(hvh_only=True)
-    n_bb_all_tot, all_all, all_in, all_out = collect_records(hvh_only=False)
+    n_bb_hvh_tot, n_mis_hvh, hvh_all, hvh_in, hvh_out = collect_records(hvh_only=True, exact_only=False, pct_mat=pct_pssm_mat)
+    n_bb_all_tot, n_mis_all, all_all, all_in, all_out = collect_records(hvh_only=False, exact_only=False, pct_mat=pct_pssm_mat)
+    _, _, hvh_exact, _, _ = collect_records(hvh_only=True, exact_only=True, pct_mat=pct_pssm_mat_exact)
+    _, _, all_exact, _, _ = collect_records(hvh_only=False, exact_only=True, pct_mat=pct_pssm_mat_exact)
+
+    # Equal-budget comparison on full 372-kinase cleaned Bucket B (Raw Top-1, Dual-Track Ext Top-1, Raw Top-2)
+    def eval_equal_budget(hvh_only=True):
+        by_prot = defaultdict(list)
+        for sub_acc, site, pos_int, res, tier, vec_full in kin_site_rows:
+            if hvh_only and tier not in ("high", "very high"):
+                continue
+            enz_dict = clean_omni.get((sub_acc, site))
+            if not enz_dict:
+                continue
+            ext_true = [k for k in enz_dict if k != sub_acc]
+            if not ext_true:
+                continue
+            vec = vec_full.astype(np.float64)
+            si = kin_idx[sub_acc]
+            tset = [kin_idx[k] for k in ext_true]
+            raw_t1 = 1 if any(int(np.sum(vec > vec[ti])) + 1 == 1 for ti in tset) else 0
+            raw_t2 = 1 if any(int(np.sum(vec > vec[ti])) + 1 <= 2 for ti in tset) else 0
+            v_ext = vec.copy()
+            v_ext[si] = -1e18
+            dual_t1 = 1 if any(int(np.sum(v_ext > v_ext[ti])) + 1 == 1 for ti in tset) else 0
+            by_prot[sub_acc].append([raw_t1, dual_t1, raw_t2])
+        arrs = [np.array(v, dtype=np.float64) for v in by_prot.values()]
+        full = np.vstack(arrs)
+        obs = np.mean(full, axis=0) * 100.0
+        n_p = len(arrs)
+        rng = np.random.default_rng(SEED)
+        bm = np.empty((N_BOOT, 3), dtype=np.float64)
+        for b in range(N_BOOT):
+            bm[b] = np.mean(np.vstack([arrs[i] for i in rng.integers(0, n_p, size=n_p)]), axis=0) * 100.0
+        d_raw2_minus_dual1 = bm[:, 2] - bm[:, 1]
+        return {
+            "n_sites": int(full.shape[0]),
+            "n_prots": n_p,
+            "raw_top1_ext_pct": round(float(obs[0]), 2),
+            "raw_top1_ext_ci95": [round(float(np.percentile(bm[:, 0], 2.5)), 2), round(float(np.percentile(bm[:, 0], 97.5)), 2)],
+            "dual_track_ext_top1_pct": round(float(obs[1]), 2),
+            "dual_track_ext_top1_ci95": [round(float(np.percentile(bm[:, 1], 2.5)), 2), round(float(np.percentile(bm[:, 1], 97.5)), 2)],
+            "raw_top2_ext_pct": round(float(obs[2]), 2),
+            "raw_top2_ext_ci95": [round(float(np.percentile(bm[:, 2], 2.5)), 2), round(float(np.percentile(bm[:, 2], 97.5)), 2)],
+            "raw_top2_minus_dual_top1_pp": round(float(obs[2] - obs[1]), 2),
+            "raw_top2_minus_dual_top1_ci95": [round(float(np.percentile(d_raw2_minus_dual1, 2.5)), 2), round(float(np.percentile(d_raw2_minus_dual1, 97.5)), 2)],
+        }
+
+    eq_budget_hvh = eval_equal_budget(hvh_only=True)
+    eq_budget_all = eval_equal_budget(hvh_only=False)
 
     # Also compute all-human-kinase-sites Self-Top-1 for AFK vs PSSM on K_common
     all_k_hvh_afk_s1, all_k_hvh_pr_s1, all_k_hvh_pp_s1 = defaultdict(list), defaultdict(list), defaultdict(list)
@@ -558,6 +622,9 @@ def main():
             "background_human_kinase_sites_scored_for_percentiles": n_ksites,
             "central_residue_exact_matches": n_res_match,
             "central_residue_mismatches": n_res_mismatch,
+            "central_residue_mismatches_in_bucket_b_hvh": n_mis_hvh,
+            "central_residue_mismatches_in_bucket_b_all_tiers": n_mis_all,
+            "central_residue_mismatch_samples": mismatch_samples,
             "inputs_sha256": {
                 "johnson2023_supp_table2_xlsx": sha256_file(JOHNSON_XLSX),
                 "uniprot_human_kinases_domains_and_seq_tsv": sha256_file(UNIPROT_DOM_TSV),
@@ -578,6 +645,7 @@ def main():
             "overall": eval_paired_bucket_b(hvh_all),
             "inside_catalytic_domain": eval_paired_bucket_b(hvh_in),
             "outside_catalytic_domain": eval_paired_bucket_b(hvh_out),
+            "exact_central_residue_match_only_sensitivity": eval_paired_bucket_b(hvh_exact),
         },
         "bucket_b_all_tiers": {
             "total_bucket_b_sites_in_afk_372": n_bb_all_tot,
@@ -585,6 +653,11 @@ def main():
             "overall": eval_paired_bucket_b(all_all),
             "inside_catalytic_domain": eval_paired_bucket_b(all_in),
             "outside_catalytic_domain": eval_paired_bucket_b(all_out),
+            "exact_central_residue_match_only_sensitivity": eval_paired_bucket_b(all_exact),
+        },
+        "equal_budget_cleaned_afk_372": {
+            "bucket_b_high_plus_vh": eq_budget_hvh,
+            "bucket_b_all_tiers": eq_budget_all,
         },
     }
 
@@ -592,18 +665,16 @@ def main():
     OUT_JSON.write_text(txt)
     OUT_JSON_MAIN.write_text(txt)
     print(f"DONE in {elapsed}s -> {OUT_JSON}")
-    print(json.dumps({
-        "coverage": {
-            "k_common": len(common_accs),
-            "unmapped_johnson": unmapped_j,
-            "central_res_match": n_res_match,
-            "central_res_mismatch": n_res_mismatch,
-        },
-        "all_hvh_kinase_sites": out["all_high_plus_vh_human_kinase_sites_on_k_common"],
-        "bucket_b_hvh_overall": out["bucket_b_high_plus_vh"]["overall"],
-        "bucket_b_hvh_inside": out["bucket_b_high_plus_vh"]["inside_catalytic_domain"],
-        "bucket_b_hvh_outside": out["bucket_b_high_plus_vh"]["outside_catalytic_domain"],
-    }, indent=2))
+    print("MISMATCHES:", n_res_mismatch, "in hvh:", n_mis_hvh, "in all_tiers:", n_mis_all)
+    print("EQUAL_BUDGET_HVH:", json.dumps(eq_budget_hvh))
+    print("EXACT_ONLY_HVH_AFK_VS_PSSM_DUAL:", json.dumps(out["bucket_b_high_plus_vh"]["exact_central_residue_match_only_sensitivity"]["paired_differences"]["afk_dual_minus_pssm_pct_dual_ext_top1"]))
+    print("ALL_TIERS_AFK_VS_PSSM_DUAL:", json.dumps(out["bucket_b_all_tiers"]["overall"]["paired_differences"]["afk_dual_minus_pssm_pct_dual_ext_top1"]))
+    print("EXACT_ONLY_ALL_TIERS:", json.dumps({
+        "n_sites": out["bucket_b_all_tiers"]["exact_central_residue_match_only_sensitivity"]["n_sites"],
+        "afk_self1": out["bucket_b_all_tiers"]["exact_central_residue_match_only_sensitivity"]["afk_on_k_common"]["self_top1_pct"],
+        "pssm_pct_self1": out["bucket_b_all_tiers"]["exact_central_residue_match_only_sensitivity"]["pssm_percentile_on_k_common"]["self_top1_pct"],
+        "afk_dual_vs_pssm_dual": out["bucket_b_all_tiers"]["exact_central_residue_match_only_sensitivity"]["paired_differences"]["afk_dual_minus_pssm_pct_dual_ext_top1"],
+    }))
 
 
 if __name__ == "__main__":

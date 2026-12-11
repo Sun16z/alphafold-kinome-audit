@@ -4,13 +4,13 @@ EXP-042: Literature-supported noncanonical PDHK/BCKDK substrates & family co-ran
 Checks AFK rankings of all 5 PDHK family members (PDK1-4, BCKDK) and canonical controls on:
   1. Literature-supported noncanonical BCKDK substrates:
      - AKT1 (P31749): T308, S473 (Tian et al., Adv. Sci. 2025, PMID 40789057)
-     - MEK1/MAP2K1 (Q02750): S218, S221, S222 (Xue et al., EBioMedicine 2017, PMID 28501528)
-     - ACLY (P53396): S454, S455 (White et al., Cell Metab. 2018, PMID 29779826)
+     - MEK1/MAP2K1 (Q02750): S218 (comparator), S222 (canonical UniProt S222; Xue et al. 2017 CST #2338 Ser221)
+     - ACLY (P53396): S455 (human S455 / rat S454; White et al., Cell Metab. 2018, PMID 29779826)
   2. Canonical mitochondrial PDHK/BCKDK substrates:
      - PDHA1 (P08559): S232, S293, S300
-     - BCKDHA (P12694): all S/T sites present in AFK (canonical S337/S347 or mature S293/S303)
-  3. Proteome-wide and activation-segment co-ranking analysis across all 211,888 human S/T sites:
-     - How often BCKDK Top-10 hits are co-ranked by PDK1-4 siblings vs. BCKDK-specific.
+     - BCKDHA (P12694): S337 (primary regulatory site, mature S293) and S347 (secondary site, mature S303)
+  3. Disjoint co-ranking comparison (activation segments vs. non-activation-segment proteome)
+     with substrate-protein-clustered bootstrap 95% CIs (B=2,000, seed=42).
 """
 import csv
 import hashlib
@@ -18,6 +18,7 @@ import json
 import os
 import re
 import time
+from collections import defaultdict
 from pathlib import Path
 import numpy as np
 
@@ -55,6 +56,9 @@ TARGET_PROTS = {
 DOMAIN_RE = re.compile(r'DOMAIN (\d+)\.\.(\d+); /note="([^"]+)"')
 DFG_RE = re.compile(r"D[FLWYIM]G")
 APE_RE = re.compile(r"[ASP]PE")
+
+N_BOOT = 2000
+SEED = 42
 
 
 def sha256_file(path: Path) -> str:
@@ -107,6 +111,49 @@ def is_act_seg(act_map, acc, pos):
     return any(s <= pos <= e for s, e in segs)
 
 
+def cluster_boot_corank(by_prot_a, by_prot_b, seed=SEED, n_boot=N_BOOT):
+    """Two-sample substrate-protein-clustered bootstrap for disjoint co-ranking rates & contrast."""
+    def pack(d):
+        prots = sorted(d.keys())
+        hits = np.array([sum(d[p]) for p in prots], dtype=np.float64)
+        tot = np.array([len(d[p]) for p in prots], dtype=np.float64)
+        return len(prots), int(tot.sum()), hits, tot
+
+    npa, nsa, ha, ta = pack(by_prot_a)
+    npb, nsb, hb, tb = pack(by_prot_b)
+    obs_a = 100.0 * ha.sum() / ta.sum()
+    obs_b = 100.0 * hb.sum() / tb.sum()
+
+    rng = np.random.default_rng(seed)
+    ba = np.empty(n_boot)
+    bb = np.empty(n_boot)
+    for b in range(n_boot):
+        ia = rng.integers(0, npa, npa)
+        ib = rng.integers(0, npb, npb)
+        ba[b] = 100.0 * ha[ia].sum() / ta[ia].sum()
+        bb[b] = 100.0 * hb[ib].sum() / tb[ib].sum()
+    diff = ba - bb
+    ratio = ba / np.maximum(bb, 1e-9)
+
+    def ci(arr):
+        return [round(float(np.percentile(arr, 2.5)), 2), round(float(np.percentile(arr, 97.5)), 2)]
+
+    return {
+        "act_segment_bckdk_top10_n_sites": nsa,
+        "act_segment_bckdk_top10_n_prots": npa,
+        "act_segment_ge1_pdk14_pct": round(float(obs_a), 2),
+        "act_segment_ge1_pdk14_ci95": ci(ba),
+        "non_act_segment_bckdk_top10_n_sites": nsb,
+        "non_act_segment_bckdk_top10_n_prots": npb,
+        "non_act_segment_ge1_pdk14_pct": round(float(obs_b), 2),
+        "non_act_segment_ge1_pdk14_ci95": ci(bb),
+        "diff_act_minus_non_act_pp": round(float(obs_a - obs_b), 2),
+        "diff_act_minus_non_act_ci95": ci(diff),
+        "relative_ratio_act_over_non_act": round(float(obs_a / obs_b), 2),
+        "relative_ratio_ci95": ci(ratio),
+    }
+
+
 def main():
     kin_order = load_human_kinases()
     idx = {k: i for i, k in enumerate(kin_order)}
@@ -139,11 +186,15 @@ def main():
 
     prot_stats = init_bucket()
     act_stats = init_bucket()
+    non_act_stats = init_bucket()
+
+    act_bckdk_by_prot = defaultdict(list)
+    non_act_bckdk_by_prot = defaultdict(list)
 
     csv.field_size_limit(1 << 30)
     with AFK_CSV.open("r", newline="") as f:
         rd = csv.reader(f)
-        header = next(rd)
+        next(rd)
         for row in rd:
             if row[6] not in ("S", "T"):
                 continue
@@ -165,7 +216,14 @@ def main():
             n_pdk14_top10 = sum(1 for r in pdk14_ranks if r <= 10)
             n_all5_top10 = n_pdk14_top10 + (1 if bckdk_rank <= 10 else 0)
 
-            targets_to_update = [prot_stats, act_stats] if in_act else [prot_stats]
+            if bckdk_rank <= 10:
+                flag_ge1 = 1 if n_pdk14_top10 >= 1 else 0
+                if in_act:
+                    act_bckdk_by_prot[acc].append(flag_ge1)
+                else:
+                    non_act_bckdk_by_prot[acc].append(flag_ge1)
+
+            targets_to_update = [prot_stats, act_stats] if in_act else [prot_stats, non_act_stats]
             for st in targets_to_update:
                 if n_all5_top10 >= 1:
                     st["any_pdhk_top10_total"] += 1
@@ -240,9 +298,11 @@ def main():
             "all5_among_any_pdhk_top10_pct": round(100.0 * st["all5_pdhk_top10_total"] / at, 2),
         }
 
+    disjoint_boot = cluster_boot_corank(act_bckdk_by_prot, non_act_bckdk_by_prot)
+
     result = {
         "experiment": "EXP-042",
-        "question": "How does AFK rank all 5 PDHK family members (PDK1-4, BCKDK) on literature-supported noncanonical BCKDK substrates (AKT1 T308/S473, MEK1 S218/S222, ACLY S455) vs. canonical mitochondrial substrates (PDHA1, BCKDHA), and how often do BCKDK Top-10 hits co-rank with PDK1-4 across the proteome and inside kinase activation segments?",
+        "question": "How does AFK rank all 5 PDHK family members (PDK1-4, BCKDK) on literature-supported noncanonical BCKDK substrates vs. canonical mitochondrial substrates, and how does BCKDK/PDK1-4 co-ranking differ between kinase activation segments and the disjoint non-activation-segment proteome?",
         "provenance": {
             "afk_human_csv_sha256": sha256_file(AFK_CSV),
             "afk_metadata_sha256": sha256_file(META_CSV),
@@ -250,6 +310,8 @@ def main():
             "n_human_sites_scanned": n_total,
             "n_activation_segment_sites": n_act_seg,
             "n_human_kinases": len(kin_order),
+            "seed": SEED,
+            "n_boot": N_BOOT,
             "elapsed_sec": round(time.time() - t0, 2),
         },
         "literature_noncanonical_and_canonical_sites": target_records,
@@ -257,6 +319,8 @@ def main():
         "acly_bckdk_top25_sites": acly_top_bckdk,
         "proteome_wide_bckdk_pdk14_coranking": finalize_bucket(prot_stats),
         "activation_segment_bckdk_pdk14_coranking": finalize_bucket(act_stats),
+        "non_activation_segment_bckdk_pdk14_coranking": finalize_bucket(non_act_stats),
+        "disjoint_coranking_contrast_cluster_boot": disjoint_boot,
     }
 
     txt = json.dumps(result, indent=2, ensure_ascii=False)
@@ -265,18 +329,8 @@ def main():
     OUT_MAIN.write_text(txt)
     OUT_AUDIT.write_text(txt)
 
-    print("=== PROTEOME-WIDE CO-RANKING ===")
-    print(json.dumps(result["proteome_wide_bckdk_pdk14_coranking"], indent=2))
-    print("=== ACTIVATION-SEGMENT CO-RANKING ===")
-    print(json.dumps(result["activation_segment_bckdk_pdk14_coranking"], indent=2))
-    print("=== TARGET SITES ===")
-    for r in target_records:
-        rk = r["ranks"]
-        print(f"{r['gene']} {r['site']} (act_seg={r['in_activation_segment']}): BCKDK=#{rk['BCKDK']} PDK1=#{rk['PDK1']} PDK2=#{rk['PDK2']} PDK3=#{rk['PDK3']} PDK4=#{rk['PDK4']} | PDPK1=#{rk['PDPK1']} RAF1=#{rk['RAF1']} BRAF=#{rk['BRAF']} MTOR=#{rk['MTOR']}")
-    print("=== BCKDHA ALL SITES ===")
-    for r in bckdha_all:
-        rk = r["ranks"]
-        print(f"BCKDHA {r['site']}: BCKDK=#{rk['BCKDK']} PDK1=#{rk['PDK1']} PDK2=#{rk['PDK2']} PDK3=#{rk['PDK3']} PDK4=#{rk['PDK4']}")
+    print("=== DISJOINT CO-RANKING CONTRAST (CLUSTER BOOT) ===")
+    print(json.dumps(disjoint_boot, indent=2))
 
 
 if __name__ == "__main__":

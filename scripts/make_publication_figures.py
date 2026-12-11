@@ -98,7 +98,7 @@ def build_figure1():
         ("B-only", "External", f"n={cls['B_only']['n_sites']}", cls["B_only"]["self_top1_pct"], "#DC2626"),
         ("Unlabeled", "Other Kinase", f"n={cls['Unlabeled']['n_sites']:,}", cls["Unlabeled"]["self_top1_pct"], "#9CA3AF"),
     ]
-    parts.append(f'<text x="{ax2_x0}" y="42" font-size="15.5" font-weight="700">B. UniProt ECO:0000269 vs. Cleaned OmniPath</text>')
+    parts.append(f'<text x="{ax2_x0}" y="42" font-size="15.5" font-weight="700">B. UniProt ECO:0000269 vs. OmniPath (EXP-035)</text>')
     parts.append(f'<line x1="{ax2_x0}" y1="{ax2_y0}" x2="{ax2_x0}" y2="{ax2_y1}" stroke="#1F2937" stroke-width="1.5"/>')
     parts.append(f'<line x1="{ax2_x0}" y1="{ax2_y1}" x2="{ax2_x1}" y2="{ax2_y1}" stroke="#1F2937" stroke-width="1.5"/>')
     parts.append(f'<text x="798" y="{(ax2_y0+ax2_y1)/2}" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 798 {(ax2_y0+ax2_y1)/2})">Self-Top-1 Rate, All Tiers (%)</text>')
@@ -378,6 +378,7 @@ def build_figure4():
     bb_in = exp039["part_a2_bucket_b_by_domain"]["high_plus_vh"]["inside_catalytic_domain"]
     bb_out = exp039["part_a2_bucket_b_by_domain"]["high_plus_vh"]["outside_catalytic_domain"]
     act_co = exp042["activation_segment_bckdk_pdk14_coranking"]
+    non_act_co = exp042["non_activation_segment_bckdk_pdk14_coranking"]
 
     akt1_t308 = next(
         r for r in exp037["agc_site_ranks"]
@@ -409,12 +410,12 @@ def build_figure4():
         parts.append(f'<text x="{xx:.1f}" y="{ax1_y1+20}" font-size="11" text-anchor="middle">{tick}%</text>')
 
     rows_4a = [
-        ("Activation segment", "n=627 (294 kinases)", cls41["act_segment"], "#B91C1C"),
-        ("Kinase dom. (unres.)", "n=305 (61 kinases)", cls41["pk_domain_act_unresolved"], "#D97706"),
-        ("Kinase dom. (other)", "n=824 (218 kinases)", cls41["pk_domain_other"], "#F59E0B"),
-        ("Other kinase domains", "n=770 (PH, C-term)", cls41["other_domain"], "#64748B"),
-        ("Unannotated flexible", "n=7,503 (same kinases)", cls41["unannotated_region"], "#2563EB"),
-        ("Non-kinase substrates", "n=201,859 (12,587 prots)", cls41["nonkinase_substrate"], "#9CA3AF"),
+        ("Activation segment", f"n={cls41['act_segment']['n_sites']:,} ({cls41['act_segment']['n_substrate_proteins']} prots)", cls41["act_segment"], "#B91C1C"),
+        ("Kinase dom. (unres.)", f"n={cls41['pk_domain_act_unresolved']['n_sites']:,} ({cls41['pk_domain_act_unresolved']['n_substrate_proteins']} prots)", cls41["pk_domain_act_unresolved"], "#D97706"),
+        ("Kinase dom. (other)", f"n={cls41['pk_domain_other']['n_sites']:,} ({cls41['pk_domain_other']['n_substrate_proteins']} prots)", cls41["pk_domain_other"], "#F59E0B"),
+        ("Other kinase domains", f"n={cls41['other_domain']['n_sites']:,} ({cls41['other_domain']['n_substrate_proteins']} prots)", cls41["other_domain"], "#64748B"),
+        ("Unannotated flexible", f"n={cls41['unannotated_region']['n_sites']:,} ({cls41['unannotated_region']['n_substrate_proteins']} prots)", cls41["unannotated_region"], "#2563EB"),
+        ("Non-kinase substrates", f"n={cls41['nonkinase_substrate']['n_sites']:,} ({cls41['nonkinase_substrate']['n_substrate_proteins']:,} prots)", cls41["nonkinase_substrate"], "#9CA3AF"),
     ]
     row_step = (ax1_y1 - ax1_y0) / len(rows_4a)
     bh = 34
@@ -448,17 +449,17 @@ def build_figure4():
         parts.append(f'<text x="454" y="{ry_pos:.1f}" font-size="10.2" font-weight="600" fill="{kcol}">{esc(kname)}</text>')
         parts.append(f'<text x="714" y="{ry_pos:.1f}" font-size="10.2" font-weight="700" fill="{kcol}" text-anchor="end">{rstr}</text>')
     parts.append('<line x1="450" y1="416" x2="714" y2="416" stroke="#FCA5A5" stroke-width="0.9"/>')
-    parts.append(f'<text x="450" y="432" font-size="9.5" font-weight="700" fill="#7F1D1D">EXP-042: {act_co["bckdk_top10_with_ge1_pdk14_pct"]:.1f}% ({act_co["bckdk_top10_with_ge1_pdk14_top10"]}/{act_co["bckdk_top10_total"]}) of act.-seg. BCKDK</text>')
-    parts.append('<text x="450" y="446" font-size="9.5" fill="#7F1D1D">Top-10 hits co-rank with ≥1 PDK1-4 sibling.</text>')
+    parts.append(f'<text x="450" y="432" font-size="9.4" font-weight="700" fill="#7F1D1D">EXP-042: {act_co["bckdk_top10_with_ge1_pdk14_pct"]:.2f}% ({act_co["bckdk_top10_with_ge1_pdk14_top10"]}/{act_co["bckdk_top10_total"]}) act.-seg. BCKDK Top-10</text>')
+    parts.append(f'<text x="450" y="446" font-size="9.4" fill="#7F1D1D">co-rank with ≥1 PDK1-4 (vs. {non_act_co["bckdk_top10_with_ge1_pdk14_pct"]:.2f}% outside).</text>')
 
-    # ===== Panel B: Double Dissociation (EXP-039 vs EXP-041) =====
+    # ===== Panel B: Contrasting Regional Ranking Patterns (EXP-039 vs EXP-041) =====
     ax2_x0, ax2_x1, ax2_y0, ax2_y1 = 835, 1320, 88, 472
     def y2(pct):
         return ax2_y1 - (pct / 90.0) * (ax2_y1 - ax2_y0)
 
     parts.extend([
-        f'<text x="{ax2_x0-25}" y="40" font-size="15.5" font-weight="700">B. Double Dissociation: Self-Assign vs. PDHK Surge</text>',
-        f'<text x="{ax2_x0-25}" y="60" font-size="11" fill="#4B5563">Opposite anatomical patterns inside kinase domains vs. outside regions</text>',
+        f'<text x="{ax2_x0-25}" y="40" font-size="15.5" font-weight="700">B. Contrasting Regional Ranking Patterns</text>',
+        f'<text x="{ax2_x0-25}" y="60" font-size="11" fill="#4B5563">Distinct subsets: Bucket B High/VH (n=362) vs. all human sites (EXP-041)</text>',
         f'<line x1="{ax2_x0}" y1="{ax2_y0}" x2="{ax2_x0}" y2="{ax2_y1}" stroke="#1F2937" stroke-width="1.5"/>',
         f'<line x1="{ax2_x0}" y1="{ax2_y1}" x2="{ax2_x1}" y2="{ax2_y1}" stroke="#1F2937" stroke-width="1.5"/>',
         f'<text x="788" y="{(ax2_y0+ax2_y1)/2}" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 788 {(ax2_y0+ax2_y1)/2})">Rate (%)</text>',

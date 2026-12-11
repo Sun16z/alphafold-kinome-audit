@@ -1,6 +1,6 @@
 {
   "experiment": "EXP-042",
-  "question": "How does AFK rank all 5 PDHK family members (PDK1-4, BCKDK) on literature-supported noncanonical BCKDK substrates (AKT1 T308/S473, MEK1 S218/S222, ACLY S455) vs. canonical mitochondrial substrates (PDHA1, BCKDHA), and how often do BCKDK Top-10 hits co-rank with PDK1-4 across the proteome and inside kinase activation segments?",
+  "question": "How does AFK rank all 5 PDHK family members (PDK1-4, BCKDK) on literature-supported noncanonical BCKDK substrates vs. canonical mitochondrial substrates, and how does BCKDK/PDK1-4 co-ranking differ between kinase activation segments and the disjoint non-activation-segment proteome?",
   "provenance": {
     "afk_human_csv_sha256": "f7b338ef597e6fc941f8d48bb7584e94ca78eefe64c779556b62c9ceaa708d3f",
     "afk_metadata_sha256": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
@@ -8,7 +8,9 @@
     "n_human_sites_scanned": 211888,
     "n_activation_segment_sites": 627,
     "n_human_kinases": 372,
-    "elapsed_sec": 98.38
+    "seed": 42,
+    "n_boot": 2000,
+    "elapsed_sec": 92.11
   },
   "literature_noncanonical_and_canonical_sites": [
     {
@@ -1212,5 +1214,50 @@
     "pdk1_top10_with_bckdk_pct": 27.34,
     "ge2_among_any_pdhk_top10_pct": 68.14,
     "all5_among_any_pdhk_top10_pct": 14.24
+  },
+  "non_activation_segment_bckdk_pdk14_coranking": {
+    "bckdk_top10_total": 416,
+    "bckdk_top10_with_ge1_pdk14_top10": 99,
+    "bckdk_top10_with_ge2_pdk14_top10": 61,
+    "bckdk_top10_with_all4_pdk14_top10": 30,
+    "bckdk_top10_solo_no_pdk14_top10": 317,
+    "pdk1_top10_total": 2761,
+    "pdk1_top10_with_bckdk_top10": 91,
+    "any_pdhk_top10_total": 3507,
+    "ge2_pdhk_top10_total": 1027,
+    "all5_pdhk_top10_total": 30,
+    "bckdk_top10_with_ge1_pdk14_pct": 23.8,
+    "bckdk_top10_with_ge2_pdk14_pct": 14.66,
+    "bckdk_top10_with_all4_pdk14_pct": 7.21,
+    "bckdk_top10_solo_pct": 76.2,
+    "pdk1_top10_with_bckdk_pct": 3.3,
+    "ge2_among_any_pdhk_top10_pct": 29.28,
+    "all5_among_any_pdhk_top10_pct": 0.86
+  },
+  "disjoint_coranking_contrast_cluster_boot": {
+    "act_segment_bckdk_top10_n_sites": 76,
+    "act_segment_bckdk_top10_n_prots": 63,
+    "act_segment_ge1_pdk14_pct": 96.05,
+    "act_segment_ge1_pdk14_ci95": [
+      91.43,
+      100.0
+    ],
+    "non_act_segment_bckdk_top10_n_sites": 416,
+    "non_act_segment_bckdk_top10_n_prots": 252,
+    "non_act_segment_ge1_pdk14_pct": 23.8,
+    "non_act_segment_ge1_pdk14_ci95": [
+      19.06,
+      30.19
+    ],
+    "diff_act_minus_non_act_pp": 72.25,
+    "diff_act_minus_non_act_ci95": [
+      64.43,
+      78.69
+    ],
+    "relative_ratio_act_over_non_act": 4.04,
+    "relative_ratio_ci95": [
+      3.17,
+      5.07
+    ]
   }
 }
