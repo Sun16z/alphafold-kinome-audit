@@ -1,0 +1,166 @@
+{
+  "version": "CDL-006 v2.2",
+  "timestamp_utc": "2026-12-11T10:14:56Z",
+  "verdict": "PASS - Ready for bioRxiv submission",
+  "gates_passed": 8,
+  "gates_total": 8,
+  "gates": [
+    {
+      "gate": "Gate 1: Data Provenance & Manifest Integrity",
+      "passed": true,
+      "n_manifest_files": 17,
+      "preflight_exit_code": 0,
+      "preflight_summary": [
+        "  [OK]   external/johnson2023_ser_thr_pssm_supp_table2.xlsx (1,604,728 bytes, SHA-256 verified)",
+        "",
+        "PREFLIGHT STATUS: PASS"
+      ]
+    },
+    {
+      "gate": "Gate 2: v2.1 Regression Benchmarks & EXP-041 Breakdown",
+      "passed": true,
+      "checks": {
+        "exp042_act_corank_96_05": true,
+        "exp042_nonact_corank_23_80": true,
+        "exp042_diff_72_25": true,
+        "exp042_ratio_4_04": true,
+        "exp039_all_tiers_domain_uniform": true,
+        "exp040_zero_mismatches_bucket_b": true,
+        "exp040_equal_dual_hvh_34_62": true,
+        "exp040_equal_dual_all_25_13": true,
+        "exp040_raw_top2_45_86_and_36_13": true,
+        "exp041_paired_204_22_87": true,
+        "exp041_paired_181_17_49": true,
+        "exp041_other_domain_710_60": true
+      }
+    },
+    {
+      "gate": "Gate 3: EXP-043 Official Kinase Library v1.2.0 Audit",
+      "passed": true,
+      "checks": {
+        "verified_exact": true,
+        "zero_log2_diff": true,
+        "zero_ochoa_pct_diff": true,
+        "k_official_310": true,
+        "zero_bucket_b_mismatches": true,
+        "hvh_afk_self_65_09": true,
+        "hvh_kl_raw_self_0_59": true,
+        "hvh_diff_64_50": true,
+        "hvh_equal_dual_raw_31_66": true,
+        "hvh_equal_dual_ochoa_36_98": true,
+        "all_diff_68_98": true,
+        "all_equal_dual_raw_21_66": true,
+        "all_equal_dual_ochoa_25_48": true
+      }
+    },
+    {
+      "gate": "Gate 4: Script Portability & Hygiene",
+      "passed": true,
+      "n_scripts_checked": 20,
+      "compile_errors": [],
+      "personal_path_hits": [],
+      "out_json_main_hits": [],
+      "agents_md_hits": []
+    },
+    {
+      "gate": "Gate 5: Manuscript, HTML, README & Figure Consistency",
+      "passed": true,
+      "checks": {
+        "md_v22": true,
+        "readme_v22": true,
+        "future_research_exists": true,
+        "no_personal_path_in_docs": true,
+        "no_em_dash_in_docs": true,
+        "html_4_inline_svgs": true,
+        "html_no_raw_latex": true,
+        "new_fig4_exists": true,
+        "old_fig4_removed": true,
+        "etd_43_27_synced": true
+      }
+    },
+    {
+      "gate": "Gate 6: SVG Geometric Collision QA",
+      "passed": true,
+      "figures": {
+        "Figure1_SixSpecies_and_Autophospho.svg": {
+          "oob": 0,
+          "box_bar_overlaps": 0,
+          "dot_text_overlaps": 0,
+          "passed": true
+        },
+        "Figure2_Normalization_Pareto_and_Controls.svg": {
+          "oob": 0,
+          "box_bar_overlaps": 0,
+          "dot_text_overlaps": 0,
+          "passed": true
+        },
+        "Figure3_Domain_Stratification_and_CrossModel_PSSM.svg": {
+          "oob": 0,
+          "box_bar_overlaps": 0,
+          "dot_text_overlaps": 0,
+          "passed": true
+        },
+        "Figure4_PDHK_Family_and_Regional_Patterns.svg": {
+          "oob": 0,
+          "box_bar_overlaps": 0,
+          "dot_text_overlaps": 0,
+          "passed": true
+        }
+      }
+    },
+    {
+      "gate": "Gate 7: Headless PDF Quality & Text-Layer Audit",
+      "passed": true,
+      "n_pages": 17,
+      "pdf_bytes": 435638,
+      "pdf_sha256": "050998e0dfa4fbab784a0e5cec8fb37fa2af035dac0db3ed67df2420c3924465",
+      "checks": {
+        "pdf_repo_exists": true,
+        "pdf_desk_exists": true,
+        "pdf_sha_identical": true,
+        "no_users_justin": true,
+        "no_file_url": true,
+        "no_em_dash": true,
+        "has_v22": true,
+        "has_exp043": true,
+        "has_64_50": true,
+        "has_31_66": true,
+        "has_36_98": true,
+        "has_43_27": true,
+        "has_96_05": true,
+        "has_crick": true
+      }
+    },
+    {
+      "gate": "Gate 8: Fresh-Clone Renamed-Directory Byte-for-Byte Reproducibility",
+      "passed": true,
+      "exit_codes": {
+        "preflight": 0,
+        "figures": 0,
+        "html": 0
+      },
+      "artifact_matches": {
+        "figures/Figure1_SixSpecies_and_Autophospho.svg": {
+          "sha256": "ca2b5478f830005be3334bb8baaec0d635874ed9a863032853cb650cbc4e3c67",
+          "byte_identical": true
+        },
+        "figures/Figure2_Normalization_Pareto_and_Controls.svg": {
+          "sha256": "93575baefe85b149555d055431bad7f9496599f5bc49a3b02b2bddb9fb1acaa4",
+          "byte_identical": true
+        },
+        "figures/Figure3_Domain_Stratification_and_CrossModel_PSSM.svg": {
+          "sha256": "bdca33134db77c5235082870fede7dba772d0ef2fa0e8b194cc20d3b25b5b5ed",
+          "byte_identical": true
+        },
+        "figures/Figure4_PDHK_Family_and_Regional_Patterns.svg": {
+          "sha256": "3f710dd6c0c26565d011b2913e7e7fbeff7822c3980a41b1f0ccb2d11453ec4f",
+          "byte_identical": true
+        },
+        "manuscript/CDL006_AFK_Audit_bioRxiv_v1.html": {
+          "sha256": "6f6d53eb904dfd69a3b1d7d9ee0808793e9001174fbb88522bd634f7fe8a8905",
+          "byte_identical": true
+        }
+      }
+    }
+  ]
+}

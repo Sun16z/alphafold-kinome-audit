@@ -21,11 +21,15 @@ import tempfile
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 import numpy as np
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
 EXP028_JSON = BASE / "results/exp028_to_030_reconciliation_size_and_nulls.json"
-OUT_JSON = BASE / "results/exp033_six_species_complete.json"
+OUT_JSON = pc.RESULTS_ROOT / "exp033_six_species_complete.json"
 
 NEW_SPECIES = [
     ("fruit_fly", "D. melanogaster", 1.25),

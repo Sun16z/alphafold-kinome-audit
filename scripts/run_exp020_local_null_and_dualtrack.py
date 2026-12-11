@@ -19,12 +19,16 @@ import tempfile
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 import numpy as np
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
-AFK_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
-META_CSV = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
-OUT_JSON = BASE / "results/exp020a_local_null_and_dualtrack.json"
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
+AFK_CSV = DATA_ROOT / "alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
+META_CSV = DATA_ROOT / "alphafold_kinome/afk_predicted_kinase_metadata.csv"
+OUT_JSON = pc.RESULTS_ROOT / "exp020a_local_null_and_dualtrack.json"
 
 TIERS = ["very low", "low", "medium", "high", "very high"]
 

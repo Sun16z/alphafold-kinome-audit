@@ -20,15 +20,19 @@ import tempfile
 import time
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 import numpy as np
 from scipy.stats import mannwhitneyu
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
-HUMAN_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
-HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
-OMNIPATH_TSV = BASE / "data/external/omnipath_human_enzsub.tsv"
-UNIPROT_TSV = BASE / "data/external/uniprot_human_kinases_mod_res.tsv"
-OUT_JSON = BASE / "results/exp032_bucket_a_autophospho.json"
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
+HUMAN_CSV = DATA_ROOT / "alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
+HUMAN_META = DATA_ROOT / "alphafold_kinome/afk_predicted_kinase_metadata.csv"
+OMNIPATH_TSV = DATA_ROOT / "external/omnipath_human_enzsub.tsv"
+UNIPROT_TSV = DATA_ROOT / "external/uniprot_human_kinases_mod_res.tsv"
+OUT_JSON = pc.RESULTS_ROOT / "exp032_bucket_a_autophospho.json"
 
 
 def load_human_kinases():

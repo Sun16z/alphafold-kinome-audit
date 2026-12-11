@@ -30,18 +30,21 @@ import zipfile
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 import numpy as np
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
-HUMAN_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
-HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
-OMNIPATH_TSV = BASE / "data/external/omnipath_human_enzsub.tsv"
-UNIPROT_DOM_TSV = BASE / "data/external/uniprot_human_kinases_domains_and_seq.tsv"
-HGNC_TSV = BASE / "data/external/hgnc_complete_set.txt"
-JOHNSON_XLSX = BASE / "data/external/johnson2023_ser_thr_pssm_supp_table2.xlsx"
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
+HUMAN_CSV = DATA_ROOT / "alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
+HUMAN_META = DATA_ROOT / "alphafold_kinome/afk_predicted_kinase_metadata.csv"
+OMNIPATH_TSV = DATA_ROOT / "external/omnipath_human_enzsub.tsv"
+UNIPROT_DOM_TSV = DATA_ROOT / "external/uniprot_human_kinases_domains_and_seq.tsv"
+HGNC_TSV = DATA_ROOT / "external/hgnc_complete_set.txt"
+JOHNSON_XLSX = DATA_ROOT / "external/johnson2023_ser_thr_pssm_supp_table2.xlsx"
 
-OUT_JSON = BASE / "alphafold-kinome-audit/results/exp040_kinase_library_pssm_bucket_b.json"
-OUT_JSON_MAIN = BASE / "results/exp040_kinase_library_pssm_bucket_b.json"
+OUT_JSON = pc.RESULTS_ROOT / "exp040_kinase_library_pssm_bucket_b.json"
 
 MITO_PDK_ACCS = {"Q15118", "Q15119", "Q15120", "Q16654"}
 MITO_TRUE_SUBS = {"P08559", "P29803", "P11177"}
@@ -663,7 +666,6 @@ def main():
 
     txt = json.dumps(out, indent=2, ensure_ascii=False)
     OUT_JSON.write_text(txt)
-    OUT_JSON_MAIN.write_text(txt)
     print(f"DONE in {elapsed}s -> {OUT_JSON}")
     print("MISMATCHES:", n_res_mismatch, "in hvh:", n_mis_hvh, "in all_tiers:", n_mis_all)
     print("EQUAL_BUDGET_HVH:", json.dumps(eq_budget_hvh))

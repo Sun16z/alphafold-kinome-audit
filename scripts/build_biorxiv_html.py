@@ -7,11 +7,15 @@ into a single self-contained, print-to-PDF ready HTML file.
 import html
 import os
 import re
+import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("AFK_AUDIT_ROOT", Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
+
+ROOT = pc.AUDIT_ROOT
 MD_PATH = ROOT / "manuscript" / "CDL006_AFK_Audit_bioRxiv_v1.md"
-FIG_DIR = ROOT / "figures"
+FIG_DIR = pc.FIGURES_ROOT
 OUT_HTML = ROOT / "manuscript" / "CDL006_AFK_Audit_bioRxiv_v1.html"
 
 FIGURES = [
@@ -23,17 +27,17 @@ FIGURES = [
     (
         "Figure 2",
         "Figure2_Normalization_Pareto_and_Controls.svg",
-        "(A) Global score normalization concentration-recovery trade-off on the bidirectionally cleaned 6,131-site OmniPath benchmark (Raw, Logit shrinkage grid, Z-score, Lift, Percentile; EXP-028 Gini paired with EXP-035 and EXP-036 cleaned recall). (B) Top-1 removal ETD threshold-fragility control (ETD >= 2.25, 0.05 ETD bins; EXP-034, EXP-035).",
+        "(A) Global score normalization concentration-recovery trade-off on the bidirectionally cleaned 6,131-site OmniPath benchmark (Raw, Logit shrinkage grid, Z-score, Lift, Percentile; EXP-028 Gini paired with EXP-035 and EXP-036 cleaned recall). (B) Top-1 removal ETD threshold-fragility controls (ETD >= 2.25, 0.05 ETD bins; EXP-034, EXP-035), comparing Kinase Self-Top-1 (49.84%) against ETD-bin-matched Non-Kinase (41.53%), ETD-bin-matched Kinase Ext-Top-1 (41.94%), and unmatched Non-Kinase (43.27%).",
     ),
     (
         "Figure 3",
         "Figure3_Domain_Stratification_and_CrossModel_PSSM.svg",
-        "(A) Catalytic-domain stratification of Bucket B (high+vh, n=362, 152 proteins; EXP-039), showing stronger external-regulator suppression outside catalytic domains (70.28% vs. 50.44%). (B) Head-to-head comparison of AFK vs. Johnson et al. (2023) Kinase Library Ser/Thr PSSMs on the exact K_common = 302 overlap (Bucket B high+vh, n=338; EXP-040; unconditioned all_tiers, n=577, reported in Table 1).",
+        "(A) Catalytic-domain stratification of Bucket B (high+vh, n=362, 152 proteins; EXP-039), showing stronger external-regulator suppression outside catalytic domains (70.28% vs. 50.44%). (B) Head-to-head comparison of AFK vs. the official Kinase Library v1.2.0 Ser/Thr PSSM baseline (+S/T favourability factor, K_official = 310 exact overlap, Ochoa 82,735-site percentiles; Bucket B high+vh, n=338; EXP-043; unconditioned all_tiers, n=577, and K_common = 302 sensitivity in Table 1).",
     ),
     (
         "Figure 4",
-        "Figure4_PDHK_Family_and_Double_Dissociation.svg",
-        "(A) PDHK-family (PDK1-4, BCKDK) mean Top-10 rates with protein-clustered 95% CIs across all 211,888 human sites stratified into six structural regions (EXP-041; exact substrate protein counts shown for each stratum), with an inset showing AKT1 T308 ranks (EXP-037, EXP-042: BCKDK #3 is supported by Tian et al. 2025, yet all four PDK1-4 siblings co-rank #8-#14 ahead of canonical PDPK1 #28; 96.05% [73/76] of activation-segment BCKDK Top-10 hits co-rank with >=1 PDK1-4 sibling vs. 23.80% [99/416] outside activation segments). (B) Contrasting regional ranking patterns across two distinct evaluation subsets: Bucket B high+vh kinase self-assignment (n=362, EXP-039: 50.44% inside vs. 70.28% outside catalytic domains, +19.84 pp, noting all_tiers is nearly uniform at 68.23% vs. 69.39%) versus PDHK-family enrichment across all human sites (EXP-041: 23.89% in activation segments vs. 0.71% on unannotated flexible regions, -23.18 pp overall and -22.87 pp paired across 204 shared proteins).",
+        "Figure4_PDHK_Family_and_Regional_Patterns.svg",
+        "(A) PDHK-family (PDK1-4, BCKDK) mean Top-10 rates with protein-clustered 95% CIs across all 211,888 human sites stratified into six structural regions (EXP-041; exact substrate protein counts shown, with Other annotated domains comprising 710 accessory-domain sites at 4.28% and 60 atypical catalytic-domain sites at 9.00%), with an inset showing AKT1 T308 ranks (EXP-037, EXP-042: BCKDK #3 is supported by Tian et al. 2025 in RCC, yet all four PDK1-4 siblings co-rank #8-#14 ahead of canonical PDPK1 #28; 96.05% [73/76] of activation-segment BCKDK Top-10 hits co-rank with >=1 PDK1-4 sibling vs. 23.80% [99/416] outside activation segments). (B) Contrasting regional ranking patterns across two distinct evaluation subsets: Bucket B high+vh kinase self-assignment (n=362, EXP-039: 50.44% inside vs. 70.28% outside catalytic domains, +19.84 pp, noting all_tiers is nearly uniform at 68.23% vs. 69.39%) versus PDHK-family enrichment across all human sites (EXP-041: 23.89% in activation segments vs. 0.71% on unannotated flexible regions, -23.18 pp overall and -22.87 pp paired across 204 shared proteins).",
     ),
 ]
 
@@ -90,7 +94,7 @@ def format_inline(raw: str) -> str:
     s = re.sub(r"`([^`]+)`", stash_code, s)
     s = html.escape(s)
     # Bold and italic
-    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
 
     for idx, tok in enumerate(code_tokens):
@@ -210,7 +214,11 @@ def parse_markdown_body(lines):
                 break
             para.append(nxt)
             i += 1
-        out.append(f"<p>{format_inline(' '.join(para))}</p>")
+        joined_p = ' '.join(para)
+        if joined_p.startswith("**Table "):
+            out.append(f'<p class="table-caption">{format_inline(joined_p)}</p>')
+        else:
+            out.append(f"<p>{format_inline(joined_p)}</p>")
 
     if in_abstract:
         out.append("</div>")
@@ -256,6 +264,12 @@ def main():
     @page {
       size: letter;
       margin: 0.78in 0.8in 0.82in 0.8in;
+      @bottom-center {
+        content: counter(page);
+        font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
     }
     * { box-sizing: border-box; }
     body {
@@ -373,7 +387,7 @@ def main():
     }
     li {
       margin-bottom: 6px;
-      text-align: justify;
+      text-align: left;
     }
     code {
       font-family: "SFMono-Regular", Menlo, Consolas, monospace;
@@ -395,6 +409,11 @@ def main():
       padding: 8px 12px;
       background: #f8fafc;
       border-radius: 4px;
+    }
+    .table-caption {
+      break-after: avoid;
+      page-break-after: avoid;
+      margin-bottom: 6px;
     }
     table {
       width: 100%;

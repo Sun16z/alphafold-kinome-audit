@@ -24,7 +24,7 @@ Design (read-only; 8-worker parallel scan; no upstream data modified or redistri
      - `clean_o15530_only_excl_pdh`: `O15530` row only, excluding PDH substrates (control)
      - `clean_o15530_only_excl_pdh_and_mapt`: same control excluding `MAPT` (`P10636`)
      - `true_pdh_mito_substrates`: mito PDK1-4 rows on `PDHA1`/`PDHA2`/`PDHB`
-2. Statistics follow `AGENTS.md` v2.1 rules 3, 9, and 13:
+2. Statistical and provenance standards:
    - SHA-256 checksums, software versions, fixed seed (`42`), and `B=2,000` draws.
    - Substrate-protein-clustered bootstrap 95% CIs (`B=2,000`) drive inference.
    - Site-level Fisher and Mann-Whitney tests are explicitly marked as pseudoreplicated
@@ -38,7 +38,7 @@ Design (read-only; 8-worker parallel scan; no upstream data modified or redistri
 Usage
 -----
     python scripts/run_exp036_pdk_alias_audit.py
-    CDL_BASE=/path/to/Cancer-Discovery-Lab python scripts/run_exp036_pdk_alias_audit.py
+    AFK_DATA_ROOT=/path/to/data python scripts/run_exp036_pdk_alias_audit.py
 """
 import csv
 import hashlib
@@ -51,17 +51,20 @@ import tempfile
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 
 import numpy as np
 import scipy
 from scipy.stats import fisher_exact, mannwhitneyu
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
-HUMAN_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
-HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
-OMNIPATH_TSV = BASE / "data/external/omnipath_human_enzsub.tsv"
-OUT_JSON = BASE / "alphafold-kinome-audit/results/exp036_pdk_alias_audit.json"
-OUT_JSON_MAIN = BASE / "results/exp036_pdk_alias_audit.json"
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
+HUMAN_CSV = DATA_ROOT / "alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
+HUMAN_META = DATA_ROOT / "alphafold_kinome/afk_predicted_kinase_metadata.csv"
+OMNIPATH_TSV = DATA_ROOT / "external/omnipath_human_enzsub.tsv"
+OUT_JSON = pc.RESULTS_ROOT / "exp036_pdk_alias_audit.json"
 
 PDK1_MITO = "Q15118"   # PDHK1, mitochondrial pyruvate dehydrogenase kinase 1
 PDK2_MITO = "Q15119"   # PDHK2
@@ -283,7 +286,7 @@ def main():
      fwd_rem, rev_rem, mapt_pdpk1, low_support_pdpk1) = load_omnipath_bidirectional(valid_set)
     target_keys = set(raw_omni.keys())
 
-    # Compute SHA-256 checksums for full provenance (AGENTS.md rule 3)
+    # Compute SHA-256 checksums for full provenance
     sha_csv = sha256(HUMAN_CSV)
     sha_meta = sha256(HUMAN_META)
     sha_omni = sha256(OMNIPATH_TSV)
@@ -555,7 +558,7 @@ def main():
                 "warning": (
                     "Sites cluster within substrates (MAPT contributes 13 control sites); "
                     "these p-values are anti-conservative and are reported for comparability "
-                    "only. Inference rests on the protein-clustered CI above (AGENTS.md rule 9)."
+                    "only. Inference rests on the protein-clustered CI above."
                 ),
                 "fisher_table_[hit,miss]_alias_then_control": table,
                 "fisher_odds_ratio": round(float(odds), 4),
@@ -571,7 +574,7 @@ def main():
                     f"{ctrl_rate['rate_pct']}% (95% CI {ctrl_rate['cluster_boot_ci95']}) vs {bg_best_rate:.2f}% "
                     f"proteome-wide background, contradicting H-036 as stated. The substrate-protein-clustered "
                     f"alias-vs-control difference is {diff_ci['diff_pp']:+.2f} pp (95% CI {diff_ci['cluster_boot_ci95']}), "
-                    f"which spans zero and is inconclusive rather than proof of exact zero (AGENTS.md rule 13). "
+                    f"which spans zero and is inconclusive rather than proof of exact zero. "
                     f"Without AFK's supervised training labels, label contamination cannot be distinguished from "
                     f"structural non-discrimination between Q15118 and O15530 (Non-identifiable)."
                 ),
@@ -591,9 +594,7 @@ def main():
 
     txt = json.dumps(out, indent=2, ensure_ascii=False)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON_MAIN.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(txt)
-    OUT_JSON_MAIN.write_text(txt)
 
     print(f"DONE in {elapsed}s -> {OUT_JSON}")
     print(json.dumps({

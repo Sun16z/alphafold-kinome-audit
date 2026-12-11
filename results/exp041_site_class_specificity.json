@@ -17,7 +17,7 @@
     },
     "afk_metadata_sha256": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
     "uniprot_domains_and_seq_sha256": "a55252e76531e087837a2dd7147d442f4deadfa6ce0bd43bb6da8232b309d55d",
-    "numpy": "2.5.5",
+    "numpy": "1.26.4",
     "seed": 42,
     "n_boot": 2000,
     "top_k": 10,
@@ -27,6 +27,7 @@
     "kinases_in_tsv": 372,
     "with_pk_domain": 355,
     "act_resolved": 294,
+    "with_atypical_catalytic_domain": 16,
     "n_act_unresolved": 61,
     "act_unresolved": [
       "O95835",
@@ -788,5 +789,113 @@
       ]
     }
   },
-  "elapsed_sec": 94.57
+  "other_domain_supplementary_breakdown": {
+    "other_domain_accessory": {
+      "n_sites": 710,
+      "n_substrate_proteins": 112,
+      "pdhk_family_mean_top10_pct": 4.28,
+      "pdhk_family_mean_cluster_boot_ci95": [
+        3.01,
+        5.88
+      ],
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 9.72,
+          "cluster_boot_ci95": [
+            7.05,
+            13.16
+          ]
+        },
+        "Q15119": {
+          "top10_pct": 1.55,
+          "cluster_boot_ci95": [
+            0.65,
+            2.75
+          ]
+        },
+        "Q15120": {
+          "top10_pct": 4.51,
+          "cluster_boot_ci95": [
+            2.85,
+            6.61
+          ]
+        },
+        "Q16654": {
+          "top10_pct": 4.79,
+          "cluster_boot_ci95": [
+            3.21,
+            6.71
+          ]
+        },
+        "O14874": {
+          "top10_pct": 0.85,
+          "cluster_boot_ci95": [
+            0.16,
+            1.68
+          ]
+        },
+        "O15530": {
+          "top10_pct": 9.15,
+          "cluster_boot_ci95": [
+            5.72,
+            13.25
+          ]
+        }
+      }
+    },
+    "other_domain_atypical_catalytic": {
+      "n_sites": 60,
+      "n_substrate_proteins": 13,
+      "pdhk_family_mean_top10_pct": 9.0,
+      "pdhk_family_mean_cluster_boot_ci95": [
+        3.66,
+        20.01
+      ],
+      "per_kinase": {
+        "Q15118": {
+          "top10_pct": 16.67,
+          "cluster_boot_ci95": [
+            7.58,
+            28.57
+          ]
+        },
+        "Q15119": {
+          "top10_pct": 5.0,
+          "cluster_boot_ci95": [
+            0.0,
+            18.18
+          ]
+        },
+        "Q15120": {
+          "top10_pct": 6.67,
+          "cluster_boot_ci95": [
+            0.0,
+            20.45
+          ]
+        },
+        "Q16654": {
+          "top10_pct": 6.67,
+          "cluster_boot_ci95": [
+            0.0,
+            20.45
+          ]
+        },
+        "O14874": {
+          "top10_pct": 10.0,
+          "cluster_boot_ci95": [
+            0.0,
+            35.31
+          ]
+        },
+        "O15530": {
+          "top10_pct": 5.0,
+          "cluster_boot_ci95": [
+            0.0,
+            14.63
+          ]
+        }
+      }
+    }
+  },
+  "elapsed_sec": 100.6
 }

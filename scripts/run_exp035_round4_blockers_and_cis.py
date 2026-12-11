@@ -21,16 +21,19 @@ import tempfile
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 import numpy as np
 from scipy.stats import spearmanr, pearsonr
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
-HUMAN_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
-HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
-OMNIPATH_TSV = BASE / "data/external/omnipath_human_enzsub.tsv"
-UNIPROT_TSV = BASE / "data/external/uniprot_human_kinases_mod_res.tsv"
-OUT_JSON = BASE / "alphafold-kinome-audit/results/exp035_round4_blockers_and_cis.json"
-OUT_JSON_MAIN = BASE / "results/exp035_round4_blockers_and_cis.json"
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
+HUMAN_CSV = DATA_ROOT / "alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
+HUMAN_META = DATA_ROOT / "alphafold_kinome/afk_predicted_kinase_metadata.csv"
+OMNIPATH_TSV = DATA_ROOT / "external/omnipath_human_enzsub.tsv"
+UNIPROT_TSV = DATA_ROOT / "external/uniprot_human_kinases_mod_res.tsv"
+OUT_JSON = pc.RESULTS_ROOT / "exp035_round4_blockers_and_cis.json"
 
 MITO_PDK_ACCS = {"Q15118", "Q15119", "Q15120", "Q16654"}
 MITO_TRUE_SUBS = {"P08559", "P29803", "P11177"}
@@ -597,7 +600,6 @@ def main():
     }
     txt = json.dumps(out, indent=2, ensure_ascii=False)
     OUT_JSON.write_text(txt)
-    OUT_JSON_MAIN.write_text(txt)
     print(f"DONE in {elapsed}s -> {OUT_JSON}")
     print(txt)
 

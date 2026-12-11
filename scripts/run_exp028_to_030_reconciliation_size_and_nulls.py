@@ -24,17 +24,21 @@ import tempfile
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 import numpy as np
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
-HUMAN_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
-HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
-OMNIPATH_TSV = BASE / "data/external/omnipath_human_enzsub.tsv"
-FYEAST_CSV = BASE / "data/alphafold_kinome/fyeast/afk_phosphosite_kinase_prediction_score.csv"
-FYEAST_META = BASE / "data/alphafold_kinome/fyeast/afk_predicted_kinase_metadata.csv"
-BYEAST_CSV = BASE / "data/alphafold_kinome/byeast/afk_phosphosite_kinase_prediction_score.csv"
-BYEAST_META = BASE / "data/alphafold_kinome/byeast/afk_predicted_kinase_metadata.csv"
-OUT_JSON = BASE / "results/exp028_to_030_reconciliation_size_and_nulls.json"
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
+HUMAN_CSV = DATA_ROOT / "alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
+HUMAN_META = DATA_ROOT / "alphafold_kinome/afk_predicted_kinase_metadata.csv"
+OMNIPATH_TSV = DATA_ROOT / "external/omnipath_human_enzsub.tsv"
+FYEAST_CSV = DATA_ROOT / "alphafold_kinome/fyeast/afk_phosphosite_kinase_prediction_score.csv"
+FYEAST_META = DATA_ROOT / "alphafold_kinome/fyeast/afk_predicted_kinase_metadata.csv"
+BYEAST_CSV = DATA_ROOT / "alphafold_kinome/byeast/afk_phosphosite_kinase_prediction_score.csv"
+BYEAST_META = DATA_ROOT / "alphafold_kinome/byeast/afk_predicted_kinase_metadata.csv"
+OUT_JSON = pc.RESULTS_ROOT / "exp028_to_030_reconciliation_size_and_nulls.json"
 
 LAMBDAS = [0.0, 0.25, 0.5, 0.75, 1.0, 1.25]
 

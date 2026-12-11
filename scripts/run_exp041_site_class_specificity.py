@@ -39,15 +39,15 @@ Reading
   - `act_segment` ~ `pk_domain_other`      -> the effect is kinase-domain-wide, not loop-specific.
 
 Top-10 definition matches `EXP-036`/`EXP-037`: `rank = 1 + #{strictly greater} <= 10`.
-Statistics follow `AGENTS.md` v2.1 rule 9: every rate carries a substrate-protein-clustered
-bootstrap 95% CI (`B=2,000`, seed `42`) on the ratio estimator (total hits / total sites over
-resampled proteins); cross-class contrasts resample both classes' proteins independently, so they
-are unpaired (different sites) unlike `EXP-037`'s within-site contrasts.
+Every rate carries a substrate-protein-clustered bootstrap 95% CI (`B=2,000`, seed `42`) on the
+ratio estimator (total hits / total sites over resampled proteins); cross-class contrasts resample
+both classes' proteins independently, and paired within-protein contrasts resample shared
+substrate proteins jointly across both compared regions.
 
 Usage
 -----
     python scripts/run_exp041_site_class_specificity.py
-    CDL_BASE=/path/to/Cancer-Discovery-Lab python scripts/run_exp041_site_class_specificity.py
+    AFK_DATA_ROOT=/path/to/data python scripts/run_exp041_site_class_specificity.py
 """
 import csv
 import hashlib
@@ -61,12 +61,13 @@ from pathlib import Path
 
 import numpy as np
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
-HUMAN_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
-HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
-UNIPROT_DOM_TSV = BASE / "data/external/uniprot_human_kinases_domains_and_seq.tsv"
-OUT_JSON = BASE / "alphafold-kinome-audit/results/exp041_site_class_specificity.json"
-OUT_JSON_MAIN = BASE / "results/exp041_site_class_specificity.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
+
+HUMAN_CSV = pc.SPECIES_PATHS["human"]["scores"]
+HUMAN_META = pc.SPECIES_PATHS["human"]["metadata"]
+UNIPROT_DOM_TSV = pc.resolve_external_file("uniprot_human_kinases_domains_and_seq.tsv")
+OUT_JSON = pc.RESULTS_ROOT / "exp041_site_class_specificity.json"
 
 PDHK_FAMILY = ["Q15118", "Q15119", "Q15120", "Q16654", "O14874"]
 FOCAL = PDHK_FAMILY + ["O15530"]
@@ -109,10 +110,14 @@ def load_meta():
     return group
 
 
+ATYPICAL_CATALYTIC_NOTES = {"Alpha-type protein kinase", "Histidine kinase", "PI3K/PI4K catalytic"}
+
+
 def build_region_map(kin_set):
-    """{acc: (act_ranges, pk_ranges, other_ranges)} as half-open 1-based intervals."""
+    """{acc: (act_ranges, pk_ranges, other_ranges, atypical_cat_ranges)} as 1-based inclusive intervals."""
     regions = {}
-    audit = {"kinases_in_tsv": 0, "with_pk_domain": 0, "act_resolved": 0, "act_unresolved": []}
+    audit = {"kinases_in_tsv": 0, "with_pk_domain": 0, "act_resolved": 0, "act_unresolved": [],
+             "with_atypical_catalytic_domain": 0}
     csv.field_size_limit(1 << 30)
     with open(UNIPROT_DOM_TSV, newline="") as f:
         for r in csv.DictReader(f, delimiter="\t"):
@@ -123,6 +128,9 @@ def build_region_map(kin_set):
             doms = [(int(s), int(e), note) for s, e, note in DOMAIN_RE.findall(r["Domain [FT]"])]
             pk = [(s, e) for s, e, note in doms if note.startswith("Protein kinase")]
             other = [(s, e) for s, e, note in doms if not note.startswith("Protein kinase")]
+            atypical_cat = [(s, e) for s, e, note in doms if note in ATYPICAL_CATALYTIC_NOTES]
+            if atypical_cat:
+                audit["with_atypical_catalytic_domain"] += 1
             act = []
             if pk:
                 audit["with_pk_domain"] += 1
@@ -140,24 +148,23 @@ def build_region_map(kin_set):
                     audit["act_resolved"] += 1
                 else:
                     audit["act_unresolved"].append(acc)
-            regions[acc] = (act, pk, other)
+            regions[acc] = (act, pk, other, atypical_cat)
     return regions, audit
 
 
 def classify(regions, acc, pos):
     reg = regions.get(acc)
     if reg is None:
-        return "nonkinase_substrate"
-    act, pk, other = reg
+        return "nonkinase_substrate", None
+    act, pk, other, atypical_cat = reg
     if any(s <= pos <= e for s, e in act):
-        return "act_segment"
+        return "act_segment", None
     if any(s <= pos <= e for s, e in pk):
-        # Kinases whose activation segment could not be resolved keep their (unknown) loop
-        # sites out of the structured-core comparator.
-        return "pk_domain_other" if act else "pk_domain_act_unresolved"
+        return ("pk_domain_other" if act else "pk_domain_act_unresolved"), None
     if any(s <= pos <= e for s, e in other):
-        return "other_domain"
-    return "unannotated_region"
+        sub = "other_domain_atypical_catalytic" if any(s <= pos <= e for s, e in atypical_cat) else "other_domain_accessory"
+        return "other_domain", sub
+    return "unannotated_region", None
 
 
 def scan(kin_order, regions):
@@ -165,6 +172,10 @@ def scan(kin_order, regions):
     f_idx = np.array([idx[k] for k in FOCAL])
     # per class: {protein: [hit_counts(6), n_sites]}
     agg = {c: defaultdict(lambda: [np.zeros(len(FOCAL), dtype=np.int64), 0]) for c in CLASSES}
+    agg_other_sub = {
+        "other_domain_accessory": defaultdict(lambda: [np.zeros(len(FOCAL), dtype=np.int64), 0]),
+        "other_domain_atypical_catalytic": defaultdict(lambda: [np.zeros(len(FOCAL), dtype=np.int64), 0]),
+    }
     bg_hits = np.zeros(len(FOCAL), dtype=np.int64)
     n_rows = 0
     examples = []
@@ -184,15 +195,19 @@ def scan(kin_order, regions):
             bg_hits += flags
             n_rows += 1
             acc, pos = row[2], int(row[5])
-            cls = classify(regions, acc, pos)
+            cls, sub_cls = classify(regions, acc, pos)
             slot = agg[cls][acc]
             slot[0] += flags
             slot[1] += 1
+            if sub_cls is not None:
+                s2 = agg_other_sub[sub_cls][acc]
+                s2[0] += flags
+                s2[1] += 1
             if (acc, pos) in SANITY_EXPECT:
                 examples.append({"substrate": acc, "site": f"{row[6]}{pos}", "assigned": cls,
                                  "expected": SANITY_EXPECT[(acc, pos)],
                                  "ok": cls == SANITY_EXPECT[(acc, pos)]})
-    return n_rows, bg_hits, agg, examples
+    return n_rows, bg_hits, agg, agg_other_sub, examples
 
 
 def class_rates(agg_cls, rng):
@@ -221,7 +236,7 @@ def main():
         if a not in group:
             sys.exit(f"{a} missing from AFK human metadata")
     regions, region_audit = build_region_map(set(kin_order))
-    n_rows, bg_hits, agg, examples = scan(kin_order, regions)
+    n_rows, bg_hits, agg, agg_other_sub, examples = scan(kin_order, regions)
     rng = np.random.default_rng(SEED)
 
     bg_rate = 100.0 * bg_hits / n_rows
@@ -322,12 +337,30 @@ def main():
             }
         out["paired_within_protein_contrasts_vs_act_segment"] = paired_contrasts
 
+    # Supplementary breakdown of other_domain (separate RNG stream to preserve v2.1 regression benchmarks)
+    rng_supp = np.random.default_rng(SEED)
+    pdhk_idx = [FOCAL.index(a) for a in PDHK_FAMILY]
+    other_supp = {}
+    for sc in ("other_domain_accessory", "other_domain_atypical_catalytic"):
+        obs_s, boots_s, n_prot_s, n_site_s = class_rates(agg_other_sub[sc], rng_supp)
+        fam_obs_s = float(obs_s[pdhk_idx].mean())
+        fam_boot_s = boots_s[:, pdhk_idx].mean(axis=1)
+        other_supp[sc] = {
+            "n_sites": n_site_s,
+            "n_substrate_proteins": n_prot_s,
+            "pdhk_family_mean_top10_pct": round(fam_obs_s, 2),
+            "pdhk_family_mean_cluster_boot_ci95": ci(fam_boot_s),
+            "per_kinase": {
+                a: {"top10_pct": round(float(obs_s[j]), 2),
+                    "cluster_boot_ci95": ci(boots_s[:, j])}
+                for j, a in enumerate(FOCAL)},
+        }
+    out["other_domain_supplementary_breakdown"] = other_supp
+
     out["elapsed_sec"] = round(time.time() - t0, 2)
     txt = json.dumps(out, indent=2, ensure_ascii=False)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON_MAIN.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(txt)
-    OUT_JSON_MAIN.write_text(txt)
     print(f"EXP-041 -> {OUT_JSON}")
     print(txt)
 

@@ -29,17 +29,20 @@ import tempfile
 import time
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 import numpy as np
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
-HUMAN_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
-HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
-OMNIPATH_TSV = BASE / "data/external/omnipath_human_enzsub.tsv"
-UNIPROT_MOD_TSV = BASE / "data/external/uniprot_human_kinases_mod_res.tsv"
-UNIPROT_DOM_TSV = BASE / "data/external/uniprot_human_kinases_domains_and_seq.tsv"
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
+HUMAN_CSV = DATA_ROOT / "alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
+HUMAN_META = DATA_ROOT / "alphafold_kinome/afk_predicted_kinase_metadata.csv"
+OMNIPATH_TSV = DATA_ROOT / "external/omnipath_human_enzsub.tsv"
+UNIPROT_MOD_TSV = DATA_ROOT / "external/uniprot_human_kinases_mod_res.tsv"
+UNIPROT_DOM_TSV = DATA_ROOT / "external/uniprot_human_kinases_domains_and_seq.tsv"
 
-OUT_JSON = BASE / "alphafold-kinome-audit/results/exp039_domain_stratification_and_tie_invariance.json"
-OUT_JSON_MAIN = BASE / "results/exp039_domain_stratification_and_tie_invariance.json"
+OUT_JSON = pc.RESULTS_ROOT / "exp039_domain_stratification_and_tie_invariance.json"
 
 MITO_PDK_ACCS = {"Q15118", "Q15119", "Q15120", "Q16654"}
 MITO_TRUE_SUBS = {"P08559", "P29803", "P11177"}
@@ -641,7 +644,6 @@ def main():
 
     txt = json.dumps(out, indent=2, ensure_ascii=False)
     OUT_JSON.write_text(txt)
-    OUT_JSON_MAIN.write_text(txt)
     print(f"DONE in {elapsed}s -> {OUT_JSON}")
     print(json.dumps({
         "part_a1_high_plus_vh": out["part_a1_all_human_kinase_sites_by_domain"]["high_plus_vh"],

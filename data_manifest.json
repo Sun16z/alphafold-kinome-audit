@@ -1,0 +1,245 @@
+{
+  "manifest_version": "2.2",
+  "project": "CDL-006",
+  "repository": "Sun16z/alphafold-kinome-audit",
+  "generated_date": "2026-12-11",
+  "notes": "Raw per-site AlphaFold Kinome score tables and external upstream reference files are not redistributed in this repository. Download from primary portals and verify SHA-256 digests with `python3 scripts/preflight_check.py`.",
+  "files": [
+    {
+      "id": "afk_human_scores",
+      "relative_path": "alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv",
+      "species": "Homo sapiens",
+      "taxid": 9606,
+      "bytes": 1587501608,
+      "sha256": "f7b338ef597e6fc941f8d48bb7584e94ca78eefe64c779556b62c9ceaa708d3f",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026; Google DeepMind / EMBL-EBI AFDB)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-020", "EXP-020b", "EXP-028", "EXP-032", "EXP-033", "EXP-034", "EXP-035", "EXP-036", "EXP-037", "EXP-039", "EXP-040", "EXP-041", "EXP-042", "EXP-043"]
+    },
+    {
+      "id": "afk_human_metadata",
+      "relative_path": "alphafold_kinome/afk_predicted_kinase_metadata.csv",
+      "species": "Homo sapiens",
+      "taxid": 9606,
+      "bytes": 25017,
+      "sha256": "76980048378cde939db7d5692abaa4514c2084b6ce0504aaad06313326b3df05",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-020", "EXP-028", "EXP-032", "EXP-033", "EXP-034", "EXP-035", "EXP-036", "EXP-037", "EXP-038", "EXP-039", "EXP-040", "EXP-041", "EXP-042", "EXP-043"]
+    },
+    {
+      "id": "afk_mouse_scores",
+      "relative_path": "alphafold_kinome/mouse/afk_phosphosite_kinase_prediction_score.csv",
+      "species": "Mus musculus",
+      "taxid": 10090,
+      "bytes": 996963980,
+      "sha256": "e85f285cd1f1b5a90a6877151d3a9346ddc027f73a4e43ecbf3b24056c97f4c0",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-033"]
+    },
+    {
+      "id": "afk_mouse_metadata",
+      "relative_path": "alphafold_kinome/mouse/afk_predicted_kinase_metadata.csv",
+      "species": "Mus musculus",
+      "taxid": 10090,
+      "bytes": 22966,
+      "sha256": "7749aaa61584d78f193767a6f42a243c221030ec0c7b637f94ecf898ad41c9ed",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-033"]
+    },
+    {
+      "id": "afk_worm_scores",
+      "relative_path": "alphafold_kinome/worm/afk_phosphosite_kinase_prediction_score.csv",
+      "species": "Caenorhabditis elegans",
+      "taxid": 6239,
+      "bytes": 91120566,
+      "sha256": "37710fe8e27c0ca9340c329e0f2a3251a408a8d95f16fa3853759c476ae9f6df",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-033"]
+    },
+    {
+      "id": "afk_worm_metadata",
+      "relative_path": "alphafold_kinome/worm/afk_predicted_kinase_metadata.csv",
+      "species": "Caenorhabditis elegans",
+      "taxid": 6239,
+      "bytes": 13015,
+      "sha256": "b4f0cd8bc681ceda29366cce4e50e106232b190065d4777e2748cb8290663de4",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-033"]
+    },
+    {
+      "id": "afk_fruit_fly_scores",
+      "relative_path": "alphafold_kinome/fruit_fly/afk_phosphosite_kinase_prediction_score.csv",
+      "species": "Drosophila melanogaster",
+      "taxid": 7227,
+      "bytes": 125980063,
+      "sha256": "33e200ad99a1ca11a800caf97eb61ebbf17aff35600d782aaae0359e47d746d1",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-033"]
+    },
+    {
+      "id": "afk_fruit_fly_metadata",
+      "relative_path": "alphafold_kinome/fruit_fly/afk_predicted_kinase_metadata.csv",
+      "species": "Drosophila melanogaster",
+      "taxid": 7227,
+      "bytes": 11143,
+      "sha256": "6f6f842dcdb52c7acd062b44217c53b53d053ccfc551613ee89ac071887af746",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-033"]
+    },
+    {
+      "id": "afk_byeast_scores",
+      "relative_path": "alphafold_kinome/byeast/afk_phosphosite_kinase_prediction_score.csv",
+      "species": "Saccharomyces cerevisiae",
+      "taxid": 559292,
+      "bytes": 251497334,
+      "sha256": "ce7b234209727d8cea5ec88ea66fcf52250bb66a3153a8d65d94de3914180bd9",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-020b", "EXP-028", "EXP-033"]
+    },
+    {
+      "id": "afk_byeast_metadata",
+      "relative_path": "alphafold_kinome/byeast/afk_predicted_kinase_metadata.csv",
+      "species": "Saccharomyces cerevisiae",
+      "taxid": 559292,
+      "bytes": 8795,
+      "sha256": "0152b034e819757afca6cb6a0fae05bd6a45f7019904cbcc428eae59318e2501",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-020b", "EXP-028", "EXP-033"]
+    },
+    {
+      "id": "afk_fyeast_scores",
+      "relative_path": "alphafold_kinome/fyeast/afk_phosphosite_kinase_prediction_score.csv",
+      "species": "Schizosaccharomyces pombe",
+      "taxid": 284812,
+      "bytes": 77041833,
+      "sha256": "a2459a9d5b27dff3d8bce37e8a95590b9a884bde620f37c7488d04547c87c75f",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-033"]
+    },
+    {
+      "id": "afk_fyeast_metadata",
+      "relative_path": "alphafold_kinome/fyeast/afk_predicted_kinase_metadata.csv",
+      "species": "Schizosaccharomyces pombe",
+      "taxid": 284812,
+      "bytes": 7644,
+      "sha256": "196752ad4d561036a4a7fb2cbfa13b87ab898e86e39c0fd9181f9ba464499bf6",
+      "source": "AlphaFold Kinome Dec 10, 2026 release (Basu et al., 2026)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY-NC 4.0",
+      "used_by": ["EXP-033"]
+    },
+    {
+      "id": "omnipath_human_enzsub",
+      "relative_path": "external/omnipath_human_enzsub.tsv",
+      "species": "Homo sapiens",
+      "taxid": 9606,
+      "bytes": 4575626,
+      "sha256": "46882375edc295a7ecceb8d689493e083bf6176bbcfc9a766da813f08ea98be0",
+      "source": "OmniPath enzsub REST API (human phosphorylation, curation_effort >= 1)",
+      "retrieved_date": "2026-12-10",
+      "license": "Upstream source licenses (includes CC BY-NC-SA for PhosphoSitePlus)",
+      "used_by": ["EXP-020b", "EXP-028", "EXP-032", "EXP-034", "EXP-035", "EXP-036", "EXP-038", "EXP-039", "EXP-040", "EXP-043"]
+    },
+    {
+      "id": "uniprot_human_kinases_mod_res",
+      "relative_path": "external/uniprot_human_kinases_mod_res.tsv",
+      "species": "Homo sapiens",
+      "taxid": 9606,
+      "bytes": 430823,
+      "sha256": "dc992f732f2f644d3c09d3cd3689bb2b3b72ab6496c51af6506b069ed8045db8",
+      "source": "UniProtKB reviewed human kinases MOD_RES (ECO:0000269 autocatalysis)",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY 4.0",
+      "used_by": ["EXP-032", "EXP-035", "EXP-039"]
+    },
+    {
+      "id": "uniprot_human_kinases_domains_and_seq",
+      "relative_path": "external/uniprot_human_kinases_domains_and_seq.tsv",
+      "species": "Homo sapiens",
+      "taxid": 9606,
+      "bytes": 363677,
+      "sha256": "a55252e76531e087837a2dd7147d442f4deadfa6ce0bd43bb6da8232b309d55d",
+      "source": "UniProtKB reviewed human kinases Domain [FT] and canonical sequences",
+      "retrieved_date": "2026-12-10",
+      "license": "CC BY 4.0",
+      "used_by": ["EXP-037", "EXP-039", "EXP-040", "EXP-041", "EXP-042", "EXP-043"]
+    },
+    {
+      "id": "hgnc_complete_set",
+      "relative_path": "external/hgnc_complete_set.txt",
+      "species": "Homo sapiens",
+      "taxid": 9606,
+      "bytes": 17074053,
+      "sha256": "806c55f9a3527fe220c9d99846677181534529f1231c76e97c015eaa51b96eed",
+      "source": "HGNC complete gene nomenclature dataset",
+      "retrieved_date": "2026-12-10",
+      "license": "Public Domain (CC0)",
+      "used_by": ["EXP-038", "EXP-040", "EXP-043"]
+    },
+    {
+      "id": "johnson2023_supp_table2",
+      "relative_path": "external/johnson2023_ser_thr_pssm_supp_table2.xlsx",
+      "species": "Homo sapiens",
+      "taxid": 9606,
+      "bytes": 1604728,
+      "sha256": "9f690bf4e8e9710a8354b1e5371653ad8dd1e318d16bdf2c15e5a92f9fefe059",
+      "source": "Johnson et al. (Nature 2023, doi:10.1038/s41586-022-05575-3) Supplementary Table 2",
+      "retrieved_date": "2026-12-10",
+      "license": "Nature Springer / CC BY 4.0 (article open-access supplementary table)",
+      "used_by": ["EXP-040", "EXP-043"]
+    }
+  ],
+  "optional_packages": [
+    {
+      "package": "kinase-library",
+      "version": "1.2.0",
+      "release_date": "2025-04-16",
+      "source": "PyPI (TheKinaseLibrary/kinase-library)",
+      "license": "CC BY-NC-SA 3.0 Unported",
+      "used_by": ["EXP-043"],
+      "bundled_assets": [
+        {
+          "relative_path": "databases/matrices/ser_thr/ser_thr_all_log2_matrices.tsv",
+          "bytes": 486394,
+          "sha256": "bccce2d94c1f341a9957b4cc3030c24a471c29b4601f269bb92b7166ba997098"
+        },
+        {
+          "relative_path": "databases/matrices/ser_thr/st_favorability.tsv",
+          "bytes": 5102,
+          "sha256": "a4f2f560693f92019e8f12eb4cfe0e20642110b4fb4fb5f45e83fbe426930015"
+        },
+        {
+          "relative_path": "databases/kinase_data/kinome_information.tsv",
+          "bytes": 31220,
+          "sha256": "f38b5c7d2d1fe96928d8f3c89badaa344ca01ad674fade65496a4081ed421e34"
+        },
+        {
+          "relative_path": "databases/substrates/ochoa/scored_phosprots/ser_thr_phosphoproteome_scored.parquet",
+          "bytes": 62873449,
+          "sha256": "c3aea34ad02fabbadffce0d75af22f1abbcd56458b35eed626cec9d3f4ceb532"
+        }
+      ]
+    }
+  ]
+}

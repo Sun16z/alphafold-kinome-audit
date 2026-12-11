@@ -18,7 +18,7 @@ collision audit across:
      intra-AFK colliding pair: row counts, unique sites, overlapping substrates/sites,
      curation effort, source provenance, and specific audit of high-risk pairs.
 
-Provenance & Standards (`AGENTS.md` v2.1)
+Provenance & Statistical Standards
 -----------------------------------------
 - Read-only; no upstream data modified or redistributed.
 - Logs SHA-256 checksums of all 4 input files.
@@ -30,14 +30,17 @@ import os
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
-HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
-HGNC_TSV = BASE / "data/external/hgnc_complete_set.txt"
-UNIPROT_TSV = BASE / "data/external/uniprot_human_kinases_mod_res.tsv"
-OMNIPATH_TSV = BASE / "data/external/omnipath_human_enzsub.tsv"
-OUT_JSON = BASE / "alphafold-kinome-audit/results/exp038_hgnc_alias_collision_audit.json"
-OUT_JSON_MAIN = BASE / "results/exp038_hgnc_alias_collision_audit.json"
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
+HUMAN_META = DATA_ROOT / "alphafold_kinome/afk_predicted_kinase_metadata.csv"
+HGNC_TSV = DATA_ROOT / "external/hgnc_complete_set.txt"
+UNIPROT_TSV = DATA_ROOT / "external/uniprot_human_kinases_mod_res.tsv"
+OMNIPATH_TSV = DATA_ROOT / "external/omnipath_human_enzsub.tsv"
+OUT_JSON = pc.RESULTS_ROOT / "exp038_hgnc_alias_collision_audit.json"
 
 
 def sha256(path: Path, chunk: int = 1 << 22) -> str:
@@ -358,9 +361,7 @@ def main():
 
     txt = json.dumps(out, indent=2, ensure_ascii=False)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON_MAIN.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(txt)
-    OUT_JSON_MAIN.write_text(txt)
 
     print(f"DONE in {elapsed}s -> {OUT_JSON}")
     print(json.dumps({

@@ -20,10 +20,14 @@ import re
 import time
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 import numpy as np
 
 t0 = time.time()
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
 AFK_CSV = BASE / "data" / "alphafold_kinome" / "afk_phosphosite_kinase_prediction_score.csv"
 META_CSV = BASE / "data" / "alphafold_kinome" / "afk_predicted_kinase_metadata.csv"
 UNIPROT_DOM_TSV = BASE / "data" / "external" / "uniprot_human_kinases_domains_and_seq.tsv"

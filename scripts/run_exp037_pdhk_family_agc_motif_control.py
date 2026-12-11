@@ -32,7 +32,7 @@ Group assignment comes from AFK's own `kinase_group` metadata.
 Top-10 definition: `rank = 1 + #{kinases with strictly greater score} <= 10`, identical to EXP-036
 (equivalently `score >= 10th-largest score`, ties included).
 
-Statistics follow `AGENTS.md` v2.1 rule 9: Top-10 rates on class sites carry substrate-protein-
+Top-10 rates on class sites carry substrate-protein-
 clustered bootstrap 95% CIs (`B=2,000`, seed `42`); the headline Q15118-minus-sibling contrasts are
 PAIRED (same sites, same protein resamples). Results are written to the repository's `results/`
 directories and are not committed by this script.
@@ -40,7 +40,7 @@ directories and are not committed by this script.
 Usage
 -----
     python scripts/run_exp037_pdhk_family_agc_motif_control.py
-    CDL_BASE=/path/to/Cancer-Discovery-Lab python scripts/run_exp037_pdhk_family_agc_motif_control.py
+    AFK_DATA_ROOT=/path/to/data python scripts/run_exp037_pdhk_family_agc_motif_control.py
 """
 import csv
 import hashlib
@@ -51,15 +51,18 @@ import sys
 import time
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths_config as pc
 
 import numpy as np
 
-BASE = Path(os.environ.get("CDL_BASE", Path(__file__).resolve().parent.parent.parent))
-HUMAN_CSV = BASE / "data/alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
-HUMAN_META = BASE / "data/alphafold_kinome/afk_predicted_kinase_metadata.csv"
-UNIPROT_DOM_TSV = BASE / "data/external/uniprot_human_kinases_domains_and_seq.tsv"
-OUT_JSON = BASE / "alphafold-kinome-audit/results/exp037_pdhk_family_agc_motif_control.json"
-OUT_JSON_MAIN = BASE / "results/exp037_pdhk_family_agc_motif_control.json"
+DATA_ROOT = pc.DATA_ROOT
+BASE = pc.DATA_ROOT.parent
+HUMAN_CSV = DATA_ROOT / "alphafold_kinome/afk_phosphosite_kinase_prediction_score.csv"
+HUMAN_META = DATA_ROOT / "alphafold_kinome/afk_predicted_kinase_metadata.csv"
+UNIPROT_DOM_TSV = DATA_ROOT / "external/uniprot_human_kinases_domains_and_seq.tsv"
+OUT_JSON = pc.RESULTS_ROOT / "exp037_pdhk_family_agc_motif_control.json"
 
 FOCAL = {
     "Q15118": "PDK1 / PDHK1 (focal; alias-exposed, 43 ambiguous rows)",
@@ -303,9 +306,7 @@ def main():
 
     txt = json.dumps(out, indent=2, ensure_ascii=False)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON_MAIN.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(txt)
-    OUT_JSON_MAIN.write_text(txt)
     print(f"EXP-037 -> {OUT_JSON}")
     print(json.dumps({k: v for k, v in out.items() if k != "agc_site_ranks"}, indent=1,
                      ensure_ascii=False))
