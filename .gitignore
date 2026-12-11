@@ -3,6 +3,7 @@ data/
 *.csv
 *.tsv
 *.pdf
+!manuscript/CDL006_AFK_Audit_bioRxiv_v2.2.pdf
 *.pkl
 *.gz
 

@@ -2,7 +2,7 @@
 
 **Chi Hsien Hsieh**
 Independent Researcher (ORCID: `0009-0008-2077-3920`)
-*Target Preprint Server:* bioRxiv (Bioinformatics / Systems Biology)
+*Preprint Server:* Zenodo (Bioinformatics / Systems Biology)
 *Repository:* `Sun16z/alphafold-kinome-audit` (`CDL-006`, `v2.2`)
 
 ## Abstract
@@ -157,14 +157,14 @@ All confidence intervals for site-level rates, AUROCs, and paired differences we
 
 ## Data & Code Availability
 
-All portable analysis scripts (`run_exp020` through `run_exp043`, configured via `scripts/paths_config.py` and verified by `scripts/preflight_check.py`), machine-readable provenance manifest (`data_manifest.json`, recording SHA-256 digests for all 17 raw input files and all 4 bundled `kinase-library==1.2.0` assets), aggregate JSON results (with structured `falsification_verdict` in `EXP-036`), follow-up research scope (`docs/FUTURE_RESEARCH.md`), and zero-dependency SVG figure generators (`Figure 1` through `Figure 4`) are maintained in the GitHub repository `Sun16z/alphafold-kinome-audit` (MIT license; to be made public and archived with a versioned Zenodo DOI upon bioRxiv posting). Raw per-site AFK score tables (`CC BY-NC 4.0`, Dec 10, 2026 release) and upstream reference files (OmniPath human enzsub, UniProt reviewed human kinases, HGNC complete set, Johnson et al., 2023 Supplementary Table 2, and `kinase-library==1.2.0` under `CC BY-NC-SA 3.0 Unported`) are not redistributed and can be retrieved directly from their primary portals and verified against `data_manifest.json`.
+All portable analysis scripts (`run_exp020` through `run_exp043`, configured via `scripts/paths_config.py` and verified by `scripts/preflight_check.py`), machine-readable provenance manifest (`data_manifest.json`, recording SHA-256 digests for all 17 raw input files and all 4 bundled `kinase-library==1.2.0` assets), aggregate JSON results (with structured `falsification_verdict` in `EXP-036`), follow-up research scope (`docs/FUTURE_RESEARCH.md`), and zero-dependency SVG figure generators (`Figure 1` through `Figure 4`) are maintained in the GitHub repository `Sun16z/alphafold-kinome-audit` (MIT license; publicly available and archived with a versioned Zenodo DOI). Raw per-site AFK score tables (`CC BY-NC 4.0`, Dec 10, 2026 release) and upstream reference files (OmniPath human enzsub, UniProt reviewed human kinases, HGNC complete set, Johnson et al., 2023 Supplementary Table 2, and `kinase-library==1.2.0` under `CC BY-NC-SA 3.0 Unported`) are not redistributed and can be retrieved directly from their primary portals and verified against `data_manifest.json`.
 
 ## Declarations
 
 - **Author Contributions:** C.H.H. initiated the audit, selected which AI-proposed analytical directions, statistical controls, and red-team revisions to adopt or reject, coordinated cross-model verification, reviewed the outputs and manuscript, and approved the final version.
 - **Competing Interests:** The author declares no competing financial or non-financial interests.
 - **Funding:** This work received no external funding.
-- **AI-Assisted Workflow Disclosure:** In accordance with bioRxiv policy on AI-assisted research and writing, large language model assistants (Gemini, Claude, and ChatGPT) were extensively used throughout this work, including proposing analytical directions, formulating statistical controls and falsification tests, drafting Python analysis scripts (including Claude for `EXP-036`, `EXP-037`, and `EXP-041`, and Gemini for pipeline integration, figure generation, `EXP-042`, `EXP-043`, and release-gate validation), conducting independent cross-model red-team audits, and drafting and editing manuscript text. The author set the overall scope, decided which AI-proposed analyses and revisions to adopt or reject, and oversaw reproducible execution against SHA-256-verified primary datasets and locked JSON outputs. The author takes full responsibility for the integrity, accuracy, and conclusions of the manuscript.
+- **AI-Assisted Workflow Disclosure:** In accordance with open-science best practices on AI-assisted research and writing, large language model assistants (Gemini, Claude, and ChatGPT) were extensively used throughout this work, including proposing analytical directions, formulating statistical controls and falsification tests, drafting Python analysis scripts (including Claude for `EXP-036`, `EXP-037`, and `EXP-041`, and Gemini for pipeline integration, figure generation, `EXP-042`, `EXP-043`, and release-gate validation), conducting independent cross-model red-team audits, and drafting and editing manuscript text. The author set the overall scope, decided which AI-proposed analyses and revisions to adopt or reject, and oversaw reproducible execution against SHA-256-verified primary datasets and locked JSON outputs. The author takes full responsibility for the integrity, accuracy, and conclusions of the manuscript.
 
 ## Figure Legends
 

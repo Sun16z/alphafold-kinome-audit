@@ -492,11 +492,11 @@ def main():
 </head>
 <body>
   <div class="print-bar">
-    <span><strong>CDL-006 bioRxiv Preprint Preview</strong> (Figures 1-4 embedded as lossless vector SVGs)</span>
+    <span><strong>CDL-006 Preprint Preview</strong> (Figures 1-4 embedded as lossless vector SVGs)</span>
     <button class="print-btn" onclick="window.print()">Print / Save as PDF (Cmd+P)</button>
   </div>
   <article class="page-container">
-    <div class="preprint-badge">bioRxiv Preprint Manuscript &bull; Independent Methodological Audit</div>
+    <div class="preprint-badge">Zenodo Preprint Manuscript &bull; Independent Methodological Audit</div>
     <h1>{html.escape(title)}</h1>
     <div class="meta-block">
       {meta_html}
