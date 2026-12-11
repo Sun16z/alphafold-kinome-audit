@@ -1,6 +1,6 @@
 # Kinase self-assignment and context-dependent PDHK-family ranking in AlphaFold Kinome
 
-**Justin Sun**
+**Chi Hsien Hsieh**
 Independent Researcher (ORCID: `0009-0008-2077-3920`)
 *Target Preprint Server:* bioRxiv (Bioinformatics / Systems Biology)
 *Repository:* `Sun16z/alphafold-kinome-audit` (`CDL-006`, `v2.2`)
@@ -161,7 +161,7 @@ All portable analysis scripts (`run_exp020` through `run_exp043`, configured via
 
 ## Declarations
 
-- **Author Contributions:** J.S. conceived the methodological audit, designed all statistical controls and falsification tests, verified all primary datasets, experimental outputs, and literature citations, and wrote and approved the final manuscript.
+- **Author Contributions:** C.H.H. conceived the methodological audit, designed all statistical controls and falsification tests, verified all primary datasets, experimental outputs, and literature citations, and wrote and approved the final manuscript.
 - **Competing Interests:** The author declares no competing financial or non-financial interests.
 - **Funding:** This work received no external funding.
 - **AI-Assisted Workflow Disclosure:** In accordance with bioRxiv policy on AI-assisted research and writing, large language model assistants (Gemini and ChatGPT) were used to assist with Python analysis script drafting, automated release-gate verification, independent red-team error checking, and manuscript copy-editing. All hypotheses, statistical designs, primary data provenance checks, literature references, and scientific conclusions were independently directed, audited against locked JSON outputs and primary publications, and approved by the author, who takes full responsibility for the integrity and accuracy of the manuscript.

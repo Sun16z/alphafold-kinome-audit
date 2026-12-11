@@ -1,7 +1,7 @@
 # Kinase self-assignment and context-dependent PDHK-family ranking in AlphaFold Kinome
 
 **Code & Reproducibility Repository (`CDL-006`, `v2.2`)**
-**Author:** Justin Sun (Independent Researcher, ORCID: `0009-0008-2077-3920`)
+**Author:** Chi Hsien Hsieh (Independent Researcher, ORCID: `0009-0008-2077-3920`)
 **License:** MIT (analysis scripts and aggregate summary metrics). Source AlphaFold Kinome datasets are governed by EMBL-EBI / Google DeepMind `CC BY-NC 4.0` (non-commercial), `kinase-library==1.2.0` is governed by `CC BY-NC-SA 3.0 Unported`, and upstream OmniPath/UniProt/Kinase Library annotations retain their respective source licenses (including `CC BY-NC-SA` for PhosphoSitePlus entries). No raw per-site AFK score tables or redistributed OmniPath benchmark lists are included in this repository.
 
 ## Overview
