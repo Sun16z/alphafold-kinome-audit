@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this audit, please cite it as below."
+title: "Kinase self-assignment and context-dependent PDHK-family ranking in AlphaFold Kinome"
+authors:
+  - family-names: "Hsieh"
+    given-names: "Chi Hsien"
+    orcid: "https://orcid.org/0009-0008-2077-3920"
+version: "2.2"
+date-released: "2026-12-11"
+repository-code: "https://github.com/Sun16z/alphafold-kinome-audit"
+license: "MIT"
+keywords:
+  - "AlphaFold Kinome"
+  - "kinase"
+  - "phosphosite"
+  - "methodological audit"
