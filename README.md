@@ -4,6 +4,10 @@
 **Author:** Chi Hsien Hsieh (Independent Researcher, ORCID: `0009-0008-2077-3920`)
 **License:** MIT (analysis scripts and aggregate summary metrics). Source AlphaFold Kinome datasets are governed by EMBL-EBI / Google DeepMind `CC BY-NC 4.0` (non-commercial), `kinase-library==1.2.0` is governed by `CC BY-NC-SA 3.0 Unported`, and upstream OmniPath/UniProt/Kinase Library annotations retain their respective source licenses (including `CC BY-NC-SA` for PhosphoSitePlus entries). No raw per-site AFK score tables or redistributed OmniPath benchmark lists are included in this repository.
 
+**TL;DR:** Across six eukaryotes (548,045 Ser/Thr phosphosites, 1,303 kinases), AlphaFold Kinome ranked the substrate kinase itself first on **64.09%** of high-confidence human benchmark sites with an annotated external kinase; separating external candidates into a dual track raised external Top-1 recall from **19.06% to 41.44%**. A PDK1/PDPK1 alias-propagation pattern places mitochondrial Q15118 at ranks #2–#8 on canonical PDPK1 substrates while true PDPK1 (O15530) falls to #11–#57.
+
+![Six-species self-assignment and autophosphorylation summary](figures/Figure1_SixSpecies_and_Autophospho.svg)
+
 ## Overview
 
 This repository provides an independent, proteome-wide methodological audit of the December 10, 2026 **AlphaFold Kinome (AFK)** release (Basu et al., 2026, Google DeepMind & The Francis Crick Institute, hosted via EMBL-EBI; official held-out human benchmark: `n=617` sites, `935` interactions, `MTKR=12.0` vs. Kinase Library `33.0` across `372` kinases and `31` on the `310`-kinase PSSM-covered subset) across all six eukaryotic species (`548,045` Ser/Thr phosphosites, `1,303` kinases, `154,683,151` pairwise predictions), keyed by `(UniProt accession, TaxID, residue, position)`.
@@ -136,3 +140,7 @@ python3 scripts/validate_release_v22.py
 - Tian Q et al. (2025). Branched-Chain alpha Keto-Acid Dehydrogenase Kinase-Mediated AKT Phosphorylation Promotes RCC Tumorigenesis and Drug Resistance. *Advanced Science* 12(40):e11081. doi:10.1002/advs.202411081. PMID:40789057. PMCID:PMC12561327.
 - White PJ et al. (2018). The BCKDH Kinase and Phosphatase Integrate BCAA and Lipid Metabolism via Regulation of ATP-Citrate Lyase. *Cell Metabolism* 27(6):1281-1293.e7. doi:10.1016/j.cmet.2018.04.015. PMID:29779826. PMCID:PMC5990471.
 - Xue P et al. (2017). BCKDK of BCAA Catabolism Cross-talking With the MAPK Pathway Promotes Tumorigenesis of Colorectal Cancer. *EBioMedicine* 20:50-60. doi:10.1016/j.ebiom.2017.05.001. PMID:28501528. PMCID:PMC5478211.
+
+## How to cite
+
+Chi Hsien Hsieh. *Kinase self-assignment and context-dependent PDHK-family ranking in AlphaFold Kinome* (`CDL-006`, `v2.2`). GitHub repository: https://github.com/Sun16z/alphafold-kinome-audit — see `CITATION.cff` for machine-readable metadata.
