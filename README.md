@@ -20,7 +20,7 @@ Please cite the version used in your study. Retain existing citations to v2.2 wh
 
 | Scope | Citation or permanent link |
 |---|---|
-| v2.3 · Revised preprint and accompanying code | [GitHub v2.3](https://github.com/Sun16z/alphafold-kinome-audit/releases/tag/v2.3) |
+| v2.3 · Revised preprint and accompanying code | [10.5281/zenodo.25870045](https://doi.org/10.5281/zenodo.25870045) · [GitHub v2.3](https://github.com/Sun16z/alphafold-kinome-audit/releases/tag/v2.3) |
 | v2.2 · Original preprint and code | [10.5281/zenodo.25093361](https://doi.org/10.5281/zenodo.25093361) · [GitHub v2.2](https://github.com/Sun16z/alphafold-kinome-audit/releases/tag/v2.2) |
 | All versions · Concept DOI | [10.5281/zenodo.25093360](https://doi.org/10.5281/zenodo.25093360) |
 
