@@ -1,14 +1,25 @@
 cff-version: 1.2.0
-message: "If you use this audit, please cite it as below."
+message: "Cite the specific version used. For v2.2 use DOI 10.5281/zenodo.25093361. For v2.3 see the versioned release."
 title: "Kinase self-assignment and context-dependent PDHK-family ranking in AlphaFold Kinome"
 authors:
   - family-names: "Hsieh"
     given-names: "Chi Hsien"
     orcid: "https://orcid.org/0009-0008-2077-3920"
-version: "2.2"
-date-released: "2026-12-11"
+version: "v2.3"
+date-released: "2027-01-01"
 repository-code: "https://github.com/Sun16z/alphafold-kinome-audit"
+url: "https://github.com/Sun16z/alphafold-kinome-audit/releases/tag/v2.3"
 license: "MIT"
+abstract: >-
+  This software and accompanying preprint audit the December 2026 AlphaFold
+  Kinome rankings across six species. In 362 human sites with high or very high
+  confidence and an annotated external regulator, the first entry recovered an
+  external annotation at 69 sites. The first external entry recovered 150.
+  This difference describes coverage under two reading rules applied to
+  the same scores. Version 2.3 separates the comparison of ranking rules
+  from the model comparison, adds complementary confidence strata and
+  accounts for proteins shared across groups in uncertainty estimates.
+  The analysis is retrospective and does not establish clinical utility.
 keywords:
   - "AlphaFold Kinome"
   - "kinase"

@@ -1,0 +1,9 @@
+CDL-006 v2.3 | Local QA
+15 EXP summaries compared | 0 unexplained changes
+17 input digests and 4 KL digests verified
+Recount matches clean replay at byte level
+Counts reconcile by confidence and region
+AUROC estimates and bounds agree with manuscript
+4 valid SVG files embedded in HTML
+12 PDF pages checked for text bounds, principal numbers and headers
+No claim of independent biological validation.

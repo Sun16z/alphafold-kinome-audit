@@ -1,0 +1,408 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CDL-006 v2.3 | Kinase self-assignment and context-dependent PDHK-family ranking in AlphaFold Kinome</title><style>@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{background:#e2e9e9;color:#192e3d}
+body{margin:0;font:11.8pt/1.46 Georgia,serif}
+section{position:relative;margin:18px auto;width:210mm;height:297mm;padding:14mm 19mm 15mm;background:white;break-after:page}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;color:#426071;font:700 9pt/1.25 Arial;letter-spacing:.075em}
+header{border-bottom:1.5pt solid #006e70;padding-bottom:3mm;margin-bottom:6mm}
+header b{color:#006e70}
+footer{position:absolute;bottom:11mm;right:19mm;left:19mm;border-top:.7pt solid #b1c5cc;padding-top:3mm;font-weight:400;letter-spacing:.02em}
+h1,h2,h3{color:#102f44;font-family:Arial;line-height:1.14;letter-spacing:-.022em;break-after:avoid}
+h1{text-wrap:balance;font-size:23pt;margin:0 0 4mm}
+h2{font-size:19pt;margin:6mm 0 4mm}h2:first-child{margin-top:0}
+h3{color:#006362;font-size:13pt;margin:5mm 0 2mm}
+p{margin:0 0 3mm}strong{color:#12374b}a{color:#006970;text-decoration-color:#8bb7b4}
+table{font:10pt/1.28 Arial;width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:4mm 0}
+th{background:#15394c;color:#fff}th,td{padding:2.4mm 2.1mm;border-bottom:.3pt solid #ccdadf}
+tbody tr:nth-child(even){background:#eff5f5}td:not(:first-child)[style*="right"]{white-space:nowrap}
+figure{margin:4mm 0 2mm;padding:3mm 0 1mm;border-top:1px solid #bdced1}svg{display:block;width:100%}
+figure+p,table+p:has(>em:only-child),section:first-child h1+p,section:first-child h1+p+p{font:10pt/1.35 Arial;color:#405a69}
+figure+p em,table+p>em:only-child{font-style:normal}
+blockquote{border-left:3px solid #007678;background:#edf5f5;padding:3mm 4mm;margin:4mm 0;font:10pt/1.4 Arial}
+blockquote p{margin:0}ol{padding-left:6mm}li{padding-left:1mm;margin:0 0 2mm;font:10pt/1.32 Arial}
+section:first-child main,section:nth-child(2) main,section:last-child main{font-size:11.15pt}
+@media print{html{background:white}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{margin:0}}
+@media screen and (max-width:800px){section{width:100%;height:auto;padding:20px;margin:5px 0}footer{position:static;margin-top:28px}table{display:block;overflow-x:auto}h1{font-size:21pt}}
+</style><body><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>ABSTRACT</b></header><main><h1>Kinase self-assignment and context-dependent PDHK-family ranking in AlphaFold Kinome</h1>
+<p><strong>Chi Hsien Hsieh</strong> · Independent Researcher · <a href="https://orcid.org/0009-0008-2077-3920">ORCID 0009-0008-2077-3920</a></p>
+<p><em>CDL-006 · Version 2.3 · Revised preprint · 1 January 2027</em></p>
+<h2>Abstract</h2>
+<p>AlphaFold Kinome (AFK) ranks possible kinases for a phosphorylation site. When the substrate is a kinase, the list can include the substrate itself. We asked how often the first entry recovers an annotated external regulator. We audited the December 2026 release across six species and evaluated this question at 362 high- or very-high-confidence human sites with external annotations. The substrate itself ranked first at 232 sites. The first entry matched an annotated external kinase at 69 sites (19.06%). Reading the first external entry recovered 150 sites (41.44%), an increase of 81 (22.38 percentage points, 95% protein-clustered interval 17.28 to 27.60). The endpoint guarantees a non-negative difference. The magnitude quantifies what a reader misses by stopping at rank one. The regional pattern of self-assignment reversed across confidence strata. In a separate analysis, PDHK-family members frequently co-ranked in kinase activation segments. These results describe rankings against incomplete reference annotations that may overlap training data. They do not establish a model defect, a biological error rate or predictive performance on unseen data.</p>
+<h2>1. Introduction</h2>
+<p>A ranked list can answer different questions. The highest-scoring kinase may be of interest in its own right. A reader seeking another regulator instead needs the first kinase distinct from the substrate. These choices diverge precisely when self ranks first.</p>
+<p>Basu et al. [1] model biochemical compatibility. Actual regulation also depends on cellular context. We examine the consequences of reading the released rankings under different definitions of a hit. Our second question concerns co-ranking of related candidates across structural regions. We keep these two analyses separate because their denominators and regional boundaries differ.</p>
+<blockquote>
+<p><strong>Scope.</strong> This revision reanalyses the data snapshot of CDL-006 v2.2 [2]. The original archive remains available under its own DOI. This manuscript reports a retrospective computational audit.</p>
+</blockquote></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>01 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>METHODS</b></header><main><h2>2. Methods</h2>
+<h3>2.1 Data and scope</h3>
+<p>We used the 10 December 2026 AFK public score tables for six eukaryotes [1]. The tables contain 548,045 serine/threonine sites and 154,683,151 site–kinase scores. The primary comparison uses human data only. We checked the 17 input files and four bundled Kinase Library assets against the archived SHA-256 manifest [2].</p>
+<p>Human reference matching used the reviewed substrate accession, residue and canonical position. The OmniPath reference included S/T phosphorylation records with curation effort ≥1 and an eligible kinase. The archived bidirectional nomenclature filter removed 48 forward and three reverse records under the PDK1/PDPK1 ambiguity rule [2,4]. This heuristic addresses a specific naming ambiguity and may also omit genuine noncanonical interactions. The resulting matched benchmark has 6,131 sites and 12,569 annotated pairs.</p>
+<h3>2.2 The denominator for each question</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Population</th>
+<th style="text-align: right;">Sites</th>
+<th style="text-align: left;">Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Human AFK release</td>
+<td style="text-align: right;">211,888</td>
+<td style="text-align: left;">Structural region analysis</td>
+</tr>
+<tr>
+<td style="text-align: left;">Human sites on AFK kinases</td>
+<td style="text-align: right;">10,029</td>
+<td style="text-align: left;">Substrate belongs to the 372-kinase panel</td>
+</tr>
+<tr>
+<td style="text-align: left;">External annotation set, all tiers</td>
+<td style="text-align: right;">620</td>
+<td style="text-align: left;">≥1 annotated external kinase, 191 proteins</td>
+</tr>
+<tr>
+<td style="text-align: left;">High / very high subset</td>
+<td style="text-align: right;">362</td>
+<td style="text-align: left;">Primary comparison, 152 proteins</td>
+</tr>
+<tr>
+<td style="text-align: left;">Other tiers combined</td>
+<td style="text-align: right;">258</td>
+<td style="text-align: left;">Complement of the primary subset</td>
+</tr>
+<tr>
+<td style="text-align: left;">Matched model comparison</td>
+<td style="text-align: right;">338</td>
+<td style="text-align: left;">High / very high, common panel of 310</td>
+</tr>
+</tbody>
+</table>
+<p>The last two rows describe different restrictions. The 338-site set is a subset of the 362. The 258-site set is disjoint from the 362. In v2.2 the external annotation set was called <em>Bucket B</em>. Sites with both self and external annotations remain eligible here.</p>
+<h3>2.3 Confidence and conditioning</h3>
+<p>We used the released confidence labels. High and very high correspond to ETD@10 ≥2.25 in the human analysis. ETD@10 summarizes the ten highest calibrated scores [1]. Conditioning on this quantity selects on information from the ranking itself. We therefore show the complement and pooled estimates alongside the high-confidence result.</p>
+<p>A missing annotation is not evidence that a candidate cannot act at the site. Recovery below refers to agreement with at least one external reference annotation. No patient outcomes or independent experimental measurements enter this analysis.</p></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>02 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>EXTERNAL COVERAGE</b></header><main><h2>3. Reading the human rankings</h2>
+<h3>3.1 What counts as a hit?</h3>
+<p>Let S be the substrate kinase and E the set of annotated external kinases at a site. Raw first reads the first entry of the complete ranking. External first reads the highest-ranked entry other than S. The split display, called <em>Dual-Track</em> in v2.2, presents S separately and preserves the relative order of every other candidate. Raw first two counts a hit if either of the first two entries belongs to E.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 187" role="img" aria-label="External reference coverage   /   high and very high confidence"><title>External reference coverage   /   high and very high confidence</title><text x="0" y="18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#425e6d" text-anchor="start">External reference coverage   /   high and very high confidence</text><line x1="131.0" y1="30" x2="131.0" y2="159" stroke="#cdd9db" stroke-width="1"/><text x="131.0" y="177" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">0%</text><line x1="200.8" y1="30" x2="200.8" y2="159" stroke="#cdd9db" stroke-width="1"/><text x="200.8" y="177" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">10%</text><line x1="270.6" y1="30" x2="270.6" y2="159" stroke="#cdd9db" stroke-width="1"/><text x="270.6" y="177" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">20%</text><line x1="340.4" y1="30" x2="340.4" y2="159" stroke="#cdd9db" stroke-width="1"/><text x="340.4" y="177" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">30%</text><line x1="410.2" y1="30" x2="410.2" y2="159" stroke="#cdd9db" stroke-width="1"/><text x="410.2" y="177" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">40%</text><line x1="480.0" y1="30" x2="480.0" y2="159" stroke="#cdd9db" stroke-width="1"/><text x="480.0" y="177" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">50%</text><text x="0" y="61.0" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Raw first</text><rect x="131" y="48.0" width="133.04419889502765" height="16" fill="#3b586e"/><text x="656" y="61.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#142f43" text-anchor="end">69 / 362    19.06%</text><text x="0" y="99.0" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">External first</text><rect x="131" y="86.0" width="289.22651933701655" height="16" fill="#006e70"/><text x="656" y="99.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#142f43" text-anchor="end">150 / 362    41.44%</text><text x="0" y="137.0" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Raw first two</text><rect x="131" y="124.0" width="320.0773480662984" height="16" fill="#3b586e"/><text x="656" y="137.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#142f43" text-anchor="end">166 / 362    45.86%</text></svg></figure>
+<p><em>Figure 1. Coverage of annotated external kinases at the same 362 sites. The first two rows each report one entry. The third row reports coverage of two entries. Counts refer to sites with at least one match.</em></p>
+<h3>3.2 What the difference measures</h3>
+<p>At 232 of 362 sites (64.09%) the first entry was S. Of these, 81 (34.91%) had an annotated external kinase at rank two. Those 81 sites account for the entire gain in external coverage. At the other 130 sites both one-entry rules select the same candidate. There were no ties for first place in the 620-site set.</p>
+<p>The external-first rule cannot lose a raw-first hit. An external match at rank one stays in place. A self match cannot satisfy the external endpoint. Thus the increase of 22.38 percentage points (pp) measures the consequence of the reading rule. A reader who already skips S gets exactly the same external choice.</p>
+<p>The first two raw entries necessarily contain the first external entry. They recover another 16 sites beyond external first (4.42 pp). They contain one external candidate at self-first sites and two at other sites. Counting two entries as one external choice would obscure that difference. We did not measure experimental costs or time savings.</p>
+<blockquote>
+<p><strong>One entry per site.</strong> Raw first matched 69 sites (19.06%). External first matched 150 (41.44%). Expanding the display to two raw entries covered 166 sites (45.86%).</p>
+</blockquote></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>03 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>CONFIDENCE STRATA</b></header><main><h2>4. Confidence changes the regional contrast</h2>
+<h3>4.1 External recovery across strata</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Confidence</th>
+<th style="text-align: right;">Sites</th>
+<th style="text-align: right;">Raw first</th>
+<th style="text-align: right;">External first</th>
+<th style="text-align: right;">Raw first two</th>
+<th style="text-align: right;">Difference, pp (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">High / very high</td>
+<td style="text-align: right;">362</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">+22.38 [17.28, 27.60]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Other tiers</td>
+<td style="text-align: right;">258</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">+11.24 [7.46, 15.42]</td>
+</tr>
+<tr>
+<td style="text-align: left;">All tiers</td>
+<td style="text-align: right;">620</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">224</td>
+<td style="text-align: right;">+17.74 [14.21, 21.45]</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 1. Entries are site counts. Difference compares external first with raw first. All tiers combine the two rows above. Confidence intervals (CIs) use the same protein multiplicity on both sides of each comparison.</em></p>
+<h3>4.2 Self first inside and outside catalytic domains</h3>
+<p>We used UniProt catalytic-domain boundaries for this analysis. The annotations covered 371 of 372 human kinases. “Outside” means outside the recorded intervals. It does not imply a particular physical state.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 178" role="img" aria-label="Self first   /   outside minus inside catalytic domains (percentage points)"><title>Self first   /   outside minus inside catalytic domains (percentage points)</title><text x="0" y="18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#425e6d" text-anchor="start">Self first   /   outside minus inside catalytic domains (percentage points)</text><line x1="172.0" y1="29" x2="172.0" y2="153" stroke="#d3dcdf" stroke-width="1.3"/><text x="172.0" y="170" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">-40</text><line x1="248.5" y1="29" x2="248.5" y2="153" stroke="#d3dcdf" stroke-width="1.3"/><text x="248.5" y="170" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">-20</text><line x1="325.0" y1="29" x2="325.0" y2="153" stroke="#78929b" stroke-width="1.3"/><text x="325.0" y="170" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">0</text><line x1="401.5" y1="29" x2="401.5" y2="153" stroke="#d3dcdf" stroke-width="1.3"/><text x="401.5" y="170" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">20</text><line x1="478.0" y1="29" x2="478.0" y2="153" stroke="#d3dcdf" stroke-width="1.3"/><text x="478.0" y="170" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">40</text><text x="0" y="57" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">High / very high</text><line x1="345.92275" y1="52" x2="454.3615" y2="52" stroke="#006e70" stroke-width="2.4"/><line x1="345.92275" y1="47" x2="345.92275" y2="57" stroke="#006e70" stroke-width="2"/><line x1="454.3615" y1="47" x2="454.3615" y2="57" stroke="#006e70" stroke-width="2"/><circle cx="400.8828233287131" cy="52" r="5.5" fill="#006e70"/><text x="655" y="57" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142f43" text-anchor="end">19.84  [5.47, 33.82]</text><text x="0" y="96" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Other tiers</text><line x1="185.6935" y1="91" x2="269.0785" y2="91" stroke="#a5462c" stroke-width="2.4"/><line x1="185.6935" y1="86" x2="185.6935" y2="96" stroke="#a5462c" stroke-width="2"/><line x1="269.0785" y1="86" x2="269.0785" y2="96" stroke="#a5462c" stroke-width="2"/><circle cx="227.40718478184002" cy="91" r="5.5" fill="#a5462c"/><text x="655" y="96" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142f43" text-anchor="end">-25.51  [-36.42, -14.62]</text><text x="0" y="135" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">All tiers</text><line x1="289.96299999999997" y1="130" x2="368.03125" y2="130" stroke="#006e70" stroke-width="2.4"/><line x1="289.96299999999997" y1="125" x2="289.96299999999997" y2="135" stroke="#006e70" stroke-width="2"/><line x1="368.03125" y1="125" x2="368.03125" y2="135" stroke="#006e70" stroke-width="2"/><circle cx="329.4498393691589" cy="130" r="5.5" fill="#006e70"/><text x="655" y="135" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142f43" text-anchor="end">1.16  [-9.16, 11.25]</text></svg></figure>
+<p><em>Figure 2. Difference in self-first rates, outside minus inside, in percentage points with 95% joint cluster intervals. Zero denotes equal rates. The pooled estimate lies close to zero despite opposite stratum-specific contrasts.</em></p>
+<p>In the high-confidence subset, self ranked first outside at 175/249 sites (70.28%) and inside at 57/113 (50.44%). In the other tiers these fractions were 122/179 (68.16%) and 74/79 (93.67%). Pooled rates were 297/428 (69.39%) and 131/192 (68.23%).</p>
+<p>The exploratory difference of contrasts was +45.35 pp [28.58, 61.35]. This is a conditional pattern in the annotated sample. Changes in substrate composition and selection on AFK scores are possible explanations. No general outside-domain effect follows.</p></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>04 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>COMMON PANEL</b></header><main><h2>5. Comparison on a common panel</h2>
+<h3>5.1 Holding the candidate set fixed</h3>
+<p>We compared AFK with the Kinase Library (KL) motif baseline [3] using the 310 kinases covered by both implementations. We recomputed AFK ranks on that panel. Both the substrate kinase and at least one annotated external kinase had to remain in the panel. This retained 338 high-confidence sites on 140 proteins and 577 sites on 174 proteins across all tiers.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Stratum and method</th>
+<th style="text-align: right;">Self first</th>
+<th style="text-align: right;">Raw first</th>
+<th style="text-align: right;">External first</th>
+<th style="text-align: right;">Raw first two</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">High / very high · AFK</td>
+<td style="text-align: right;">65.09%</td>
+<td style="text-align: right;">18.05%</td>
+<td style="text-align: right;">42.31%</td>
+<td style="text-align: right;">46.75%</td>
+</tr>
+<tr>
+<td style="text-align: left;">High / very high · KL product</td>
+<td style="text-align: right;">0.59%</td>
+<td style="text-align: right;">10.36%</td>
+<td style="text-align: right;">10.65%</td>
+<td style="text-align: right;">15.98%</td>
+</tr>
+<tr>
+<td style="text-align: left;">High / very high · KL percentile</td>
+<td style="text-align: right;">0.89%</td>
+<td style="text-align: right;">5.33%</td>
+<td style="text-align: right;">5.33%</td>
+<td style="text-align: right;">12.72%</td>
+</tr>
+<tr>
+<td style="text-align: left;">All tiers · AFK</td>
+<td style="text-align: right;">69.67%</td>
+<td style="text-align: right;">13.34%</td>
+<td style="text-align: right;">32.41%</td>
+<td style="text-align: right;">36.40%</td>
+</tr>
+<tr>
+<td style="text-align: left;">All tiers · KL product</td>
+<td style="text-align: right;">0.69%</td>
+<td style="text-align: right;">10.57%</td>
+<td style="text-align: right;">10.75%</td>
+<td style="text-align: right;">15.08%</td>
+</tr>
+<tr>
+<td style="text-align: left;">All tiers · KL percentile</td>
+<td style="text-align: right;">0.87%</td>
+<td style="text-align: right;">6.93%</td>
+<td style="text-align: right;">6.93%</td>
+<td style="text-align: right;">12.65%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 2. Self first records the identity of the highest-ranked kinase. The other columns report recovery of an annotated external kinase. Neither self-first percentage is an error rate. Source: EXP-043.</em></p>
+<h3>5.2 What can be compared</h3>
+<p>The 65.09% (220/338) and 64.09% (232/362) estimates describe different panels. Under the same external-first rule on the common panel, AFK exceeded KL product scores by 31.66 pp in the high-confidence sample and 21.66 pp across all tiers. These are between-method contrasts. The within-AFK contrast in Figure 1 compares reading rules and answers another question.</p>
+<p>The KL v1.2.0 product includes the central S/T favourability term and the nine flanking positions without phospho-priming. Percentiles use the supplied 82,735-site Ochoa background. We reproduced the archived implementation checks on ten exact-match examples. The extended 302-kinase sensitivity comparison and alternate 9,977-site background remain in EXP-040 and EXP-043.</p>
+<p>The high-confidence subset is selected using AFK scores. The all-tier comparison reduces that dependence but still relies on a curated reference. We make no performance claim here for non-kinase substrates or previously unseen pairs.</p></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>05 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>ANNOTATION CLASSES</b></header><main><h2>6. What a self-first score can distinguish</h2>
+<h3>6.1 Annotation evidence</h3>
+<p>For this secondary analysis, A denotes a strict UniProt autocatalysis annotation with experimental evidence code ECO:0000269 and B denotes an annotated external kinase. Among the 10,029 human sites on panel kinases, 149 were A only, 564 were B only, 56 had both and 9,260 had neither. The 56 overlapping sites demonstrate why labeling every self assignment as an error would be misleading.</p>
+<p>We compared A-only and B-only sites using the self score minus the largest external score. AUROC is the probability that a randomly chosen A-only site has a higher margin than a B-only site, with half credit for ties. These are annotation classes, not exhaustive biological labels.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">High / very high subset</th>
+<th style="text-align: right;">A only</th>
+<th style="text-align: right;">B only</th>
+<th style="text-align: right;">Shared proteins</th>
+<th style="text-align: right;">AUROC (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">All ranks · pooled</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">333</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.6128 [0.4871, 0.7114]</td>
+</tr>
+<tr>
+<td style="text-align: left;">All ranks · inside</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.7837 [0.7009, 0.8615]</td>
+</tr>
+<tr>
+<td style="text-align: left;">All ranks · outside</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.5509 [0.3067, 0.6943]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Self first · pooled</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.5001 [0.3677, 0.5883]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Self first · inside</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.5874 [0.4394, 0.7223]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Self first · outside</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.5217 [0.2214, 0.6433]</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 3. Shared proteins contribute different sites to both classes within the row. Each protein receives one sampling weight per replicate. The final row had 19,998 valid replicates out of 20,000.</em></p>
+<h3>6.2 The restriction matters</h3>
+<p>The pooled self-first AUROC of 0.5001 cannot be explained by comparing the unrestricted inside and outside rows. Restricting the sample to self-first cases also restricts the margin itself. Under that same restriction, both regional intervals include 0.5. The unrestricted inside estimate of 0.7837 is an observation about a broader population. These results leave uncertainty about discrimination within self-first cases.</p>
+<p>The inside-domain comparison uses 24 A-only sites before conditioning and 23 afterwards. By contrast, the B-only group falls from 99 to 47. The change in which sites are retained matters for interpreting the two AUROCs. Interval overlap alone is not a test of the difference between them.</p></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>06 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>REGIONAL RANKS</b></header><main><h2>7. Regional pattern of PDHK-family ranks</h2>
+<h3>7.1 Separate population and endpoint</h3>
+<p>We next considered all 211,888 human sites, irrespective of external annotation or confidence. For each site we counted the fraction of five family members (PDK1–4 and BCKDK) in the top ten. The regional mean is the sum of these hits divided by five times the number of sites. This outcome differs from self-first frequency in Figure 2.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 259" role="img" aria-label="Family member in top ten   /   regional mean and site count"><title>Family member in top ten   /   regional mean and site count</title><text x="0" y="18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#425e6d" text-anchor="start">Family member in top ten   /   regional mean and site count</text><line x1="198.0" y1="30" x2="198.0" y2="231" stroke="#cdd9db" stroke-width="1"/><text x="198.0" y="249" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">0%</text><line x1="256.0" y1="30" x2="256.0" y2="231" stroke="#cdd9db" stroke-width="1"/><text x="256.0" y="249" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">5%</text><line x1="314.0" y1="30" x2="314.0" y2="231" stroke="#cdd9db" stroke-width="1"/><text x="314.0" y="249" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">10%</text><line x1="372.0" y1="30" x2="372.0" y2="231" stroke="#cdd9db" stroke-width="1"/><text x="372.0" y="249" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">15%</text><line x1="430.0" y1="30" x2="430.0" y2="231" stroke="#cdd9db" stroke-width="1"/><text x="430.0" y="249" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">20%</text><line x1="488.0" y1="30" x2="488.0" y2="231" stroke="#cdd9db" stroke-width="1"/><text x="488.0" y="249" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">25%</text><text x="0" y="57.5" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Activation segment</text><rect x="198" y="44.5" width="277.124" height="16" fill="#006e70"/><text x="656" y="57.5" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#142f43" text-anchor="end">23.89%    n = 627</text><text x="0" y="88.5" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Kinase domain, other</text><rect x="198" y="75.5" width="79.92399999999999" height="16" fill="#3b586e"/><text x="656" y="88.5" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#142f43" text-anchor="end">6.89%    n = 824</text><text x="0" y="119.5" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Kinase domain, unresolved</text><rect x="198" y="106.5" width="95.12" height="16" fill="#3b586e"/><text x="656" y="119.5" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#142f43" text-anchor="end">8.20%    n = 305</text><text x="0" y="150.5" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Other annotated domains</text><rect x="198" y="137.5" width="53.94" height="16" fill="#3b586e"/><text x="656" y="150.5" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#142f43" text-anchor="end">4.65%    n = 770</text><text x="0" y="181.5" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Unannotated regions</text><rect x="198" y="168.5" width="8.235999999999999" height="16" fill="#3b586e"/><text x="656" y="181.5" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#142f43" text-anchor="end">0.71%    n = 7,503</text><text x="0" y="212.5" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Non-kinase substrates</text><rect x="198" y="199.5" width="4.988" height="16" fill="#3b586e"/><text x="656" y="212.5" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#142f43" text-anchor="end">0.43%    n = 201,859</text></svg></figure>
+<p><em>Figure 3. Mean top-ten membership across the five family members. Each region has its own site denominator. Unannotated regions are outside annotated domains on the same kinase panel. No disorder measurements enter this classification.</em></p>
+<h3>7.2 Denominators and paired comparisons</h3>
+<p>At 627 activation-segment sites the family contributed 749 top-ten entries out of 3,135 member–site combinations (23.89%). At least one family member occurred at 295 of 627 sites (47.05%). Those percentages answer different questions.</p>
+<p>Against unannotated regions on panel kinases, the full-sample difference was +23.18 pp [20.10, 26.34]. The groups comprised 219 and 328 proteins, with 204 shared. Restricting the analysis to the shared proteins left 599 and 4,869 sites and a difference of +22.87 pp [19.77, 25.80] in the archived paired analysis. The latter comparison uses a different population.</p>
+<p>Activation segments also differed from other positions in the same class of kinase domains by +17.00 pp [13.94, 20.19]. A difference in regional rankings alone cannot identify the biochemical cause.</p></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>07 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>CO-RANKING</b></header><main><h2>8. Family co-ranking</h2>
+<h3>8.1 Conditional frequency</h3>
+<p>Among sites where BCKDK ranked in the top ten, we asked whether at least one of the other four family members also ranked in the top ten. The denominator is 492 sites across the entire human release. Only 76 of those sites lie within a resolved activation segment.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Region</th>
+<th style="text-align: right;">Co-ranked</th>
+<th style="text-align: right;">Eligible sites</th>
+<th style="text-align: right;">Proteins</th>
+<th style="text-align: right;">Percentage (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Activation segment</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">96.05 [91.30, 100.00]</td>
+</tr>
+<tr>
+<td style="text-align: left;">Remaining sites</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">416</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">23.80 [18.65, 30.05]</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 4. The sites are disjoint. Thirteen proteins occur in both groups, giving 302 distinct proteins. “Remaining” includes all other sites in this conditional comparison.</em></p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 139" role="img" aria-label="At least one additional family member   /   percent of BCKDK top-ten sites"><title>At least one additional family member   /   percent of BCKDK top-ten sites</title><text x="0" y="18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#425e6d" text-anchor="start">At least one additional family member   /   percent of BCKDK top-ten sites</text><line x1="172.0" y1="29" x2="172.0" y2="114" stroke="#78929b" stroke-width="1.3"/><text x="172.0" y="131" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">0</text><line x1="248.5" y1="29" x2="248.5" y2="114" stroke="#d3dcdf" stroke-width="1.3"/><text x="248.5" y="131" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">25</text><line x1="325.0" y1="29" x2="325.0" y2="114" stroke="#d3dcdf" stroke-width="1.3"/><text x="325.0" y="131" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">50</text><line x1="401.5" y1="29" x2="401.5" y2="114" stroke="#d3dcdf" stroke-width="1.3"/><text x="401.5" y="131" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">75</text><line x1="478.0" y1="29" x2="478.0" y2="114" stroke="#d3dcdf" stroke-width="1.3"/><text x="478.0" y="131" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#425e6d" text-anchor="middle">100</text><text x="0" y="57" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Activation segment</text><line x1="451.378" y1="52" x2="478.0" y2="52" stroke="#006e70" stroke-width="2.4"/><line x1="451.378" y1="47" x2="451.378" y2="57" stroke="#006e70" stroke-width="2"/><line x1="478.0" y1="47" x2="478.0" y2="57" stroke="#006e70" stroke-width="2"/><circle cx="465.92105263157896" cy="52" r="5.5" fill="#006e70"/><text x="655" y="57" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142f43" text-anchor="end">96.05  [91.30, 100.00]</text><text x="0" y="96" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#142f43" text-anchor="start">Remaining sites</text><line x1="229.069" y1="91" x2="263.95300000000003" y2="91" stroke="#006e70" stroke-width="2.4"/><line x1="229.069" y1="86" x2="229.069" y2="96" stroke="#006e70" stroke-width="2"/><line x1="263.95300000000003" y1="86" x2="263.95300000000003" y2="96" stroke="#006e70" stroke-width="2"/><circle cx="244.8221153846154" cy="91" r="5.5" fill="#006e70"/><text x="655" y="96" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#142f43" text-anchor="end">23.80  [18.65, 30.05]</text></svg></figure>
+<p><em>Figure 4. Co-ranking conditional on BCKDK appearing in the first ten. Whiskers are percentile intervals from simultaneous protein resampling. The difference is 72.25 pp [64.53, 78.83] and the ratio is 4.04 [3.18, 5.17].</em></p>
+<h3>8.2 What a shared rank establishes</h3>
+<p>Multiple family members can occupy the same shortlist. Their co-occurrence does not establish that they displaced a biologically correct candidate. The audit does not distinguish structural similarity, training history, annotation density and genuine shared compatibility.</p>
+<p>Published work describes context-dependent BCKDK activity [5–7]. The previously catalogued examples vary in their ranks. Neither a high rank in an individual example nor the aggregate co-ranking rate resolves which kinase acts in a particular cell. The observed pattern describes a shortlist. It supplies no independent label of biological correctness.</p>
+<h3>8.3 Sensitivity to shared proteins</h3>
+<p>The earlier two-sample bootstrap gave an interval of 64.43 to 78.69 pp for the difference. Accounting for the 13 shared proteins and increasing the replicate count moves the bounds by +0.10 and +0.14 pp. The fraction in either region is unchanged. The two changes to resampling are evaluated together.</p></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>08 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>SECONDARY ANALYSES</b></header><main><h2>9. Secondary checks</h2>
+<h3>9.1 Breadth across species</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Species</th>
+<th style="text-align: right;">Sites</th>
+<th style="text-align: right;">Kinases</th>
+<th style="text-align: right;">Self first, high / very high</th>
+<th style="text-align: right;">Self first, all tiers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>H. sapiens</em></td>
+<td style="text-align: right;">211,888</td>
+<td style="text-align: right;">372</td>
+<td style="text-align: right;">63.85%</td>
+<td style="text-align: right;">59.39%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>M. musculus</em></td>
+<td style="text-align: right;">146,251</td>
+<td style="text-align: right;">338</td>
+<td style="text-align: right;">69.28%</td>
+<td style="text-align: right;">61.07%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>C. elegans</em></td>
+<td style="text-align: right;">23,369</td>
+<td style="text-align: right;">191</td>
+<td style="text-align: right;">58.21%</td>
+<td style="text-align: right;">56.36%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>D. melanogaster</em></td>
+<td style="text-align: right;">36,587</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">66.43%</td>
+<td style="text-align: right;">51.66%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>S. cerevisiae</em></td>
+<td style="text-align: right;">95,917</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">77.89%</td>
+<td style="text-align: right;">64.14%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>S. pombe</em></td>
+<td style="text-align: right;">34,033</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">87.30%</td>
+<td style="text-align: right;">73.99%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 5. Site counts cover all scored sites. Self-first rates use only sites whose substrate is in the corresponding kinase panel and tier. These are not external-annotation subsets. Source: EXP-028 and EXP-033.</em></p>
+<p>Candidate sets, training representation and confidence distributions vary across species. Cross-species rates do not establish comparative accuracy. In particular, the 63.85% for human kinase substrates has a broader denominator than the 64.09% in Section 3.</p>
+<h3>9.2 Score transformations and sensitivity</h3>
+<p>On the 6,131-site human reference, raw top-ten site recovery was 75.89%, compared with 61.26% for Z-scores, 58.18% for lift and 49.29% for within-kinase percentiles. The corresponding kinase-macro averages were 44.12%, 41.68%, 42.62% and 38.14% across 193 kinases with at least five sites. The two summaries weight frequent kinases differently. These are comparisons within this reference set, not a universal ordering of scoring methods.</p>
+<p>In a separate score sensitivity check, 49.84% of 2,167 high-confidence self-first sites fell below the human high-confidence cutoff after removing the self entry and recomputing the shortlist sum. The matched non-kinase control rate was 41.53% (EXP-035). Removing a leading score changes a sum by construction. Crossing the threshold cannot validate a biological claim.</p>
+<p>Worst-case versus strict tie handling produced no top-ten flips among the 12,569 reference pairs in EXP-039. The independent single-pass count found no first-place ties in the 620-site external annotation set.</p></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>09 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>INFERENCE</b></header><main><h2>10. Statistical methods</h2>
+<h3>Units, ranks and eligibility</h3>
+<p>Each site is one unit for recovery. Multiple matching annotations count once. We rank scores in descending order. The primary calculation uses one plus the number of strictly higher scores. The sensitivity analysis assigns the worst rank within ties. Family rates use all five member–site combinations per site, with dependence retained within each substrate protein.</p>
+<p>Catalytic domains in Figure 2 use the six UniProt domain categories in EXP-039. Activation segments in Figure 3 use the sequence rules in EXP-041, which resolved 294 of 355 conventional kinase proteins. Of these, 219 had scored sites in those segments. Positions in unresolved conventional domains remain in a separate class. Other annotated domains include 710 accessory-domain and 60 atypical catalytic-domain sites. These categories measure annotation status, without inferring flexibility or a mechanism.</p>
+<h3>Shared clusters and confidence intervals</h3>
+<p>The new intervals are percentile 95% intervals from 20,000 bootstrap replicates (NumPy default generator, seed 42 per contrast). We sample the union of substrate proteins with replacement. A sampled protein contributes all its observed sites to every group in which it occurs, with a common multiplicity. A protein absent from a group adds neither hits nor sites. Each rate is a ratio of totals. This preserves within-protein dependence without restricting the full analysis to shared proteins.</p>
+<p>For the regional interaction we sample the union across all four tier-by-region cells and subtract the other-tier contrast from the high-confidence contrast in each draw. For the co-ranking ratio, the two conditional proportions are recomputed in the same draw. AUROCs use equivalent multinomial cluster weights, half credit for tied margins and exclusion of draws missing either class. Table 3 gives valid counts. Only the restricted, outside-domain row lost any draws.</p>
+<p>The 204-protein paired analysis in Section 7 retains the original shared-protein design and its 2,000-replicate interval. It estimates a restricted-population contrast. The new full-sample analyses include proteins contributing to just one group.</p>
+<h3>Uncertainty and selection</h3>
+<p>The new conditioning checks are exploratory and were defined after viewing v2.2. Intervals are pointwise and do not adjust for multiple comparisons, annotation uncertainty, model fitting or selection of this dataset. The release is fixed. The bootstrap describes sensitivity to the composition of sampled proteins under an exchangeable-cluster approximation.</p></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>10 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>DISCUSSION</b></header><main><h2>11. Discussion</h2>
+<h3>A task-specific gain</h3>
+<p>AFK already places an annotated external kinase within the first two entries at 166 of the 362 primary sites. The split display identifies 150 matches in one external column. The gap between 69 and 150 quantifies how often stopping at the first entry overlooks an annotated external alternative. An analyst who already reads the first non-self entry receives no new information from separating the columns.</p>
+<p>Self assignment can be compatible with genuine autophosphorylation. The 232 self-first cases therefore cannot be counted as false positives. External annotations may be incomplete, and the reference sources may overlap AFK training data. No comparison here estimates generalization to an independent test set. In particular, neither a clinical outcome nor a patient-level response was evaluated.</p>
+<h3>A regional result that depends on the sample</h3>
+<p>The confidence-stratified reversal is important for interpretation. Combining the two strata almost erases the regional contrast. Restricting to higher scores alone can give a misleading impression of a general regional preference. The conditional results cannot distinguish score selection from differences in protein composition or other causes.</p>
+<h3>Family clustering and uncertainty</h3>
+<p>The PDHK-family comparison supports a difference in the frequency of co-ranking. It does not estimate whether a particular candidate should be removed or whether changing the display improves biological discovery. The preserved contrast under shared-protein resampling addresses one source of statistical dependence. It does not resolve training-set overlap, imperfect nomenclature, incomplete annotations or shared ancestry between proteins.</p>
+<h3>What changed in this revision</h3>
+<p>The same external annotation set, score release, rank order and main proportions reproduce. The revised estimates of uncertainty account for proteins shared by otherwise disjoint groups. New complementary-stratum counts expose a reversal. Restricting both regional AUROCs to self-first sites weakens the evidence for discrimination inside domains. The two structural questions now have separate figures and separate denominators.</p>
+<p><strong>Conclusion.</strong> Among externally annotated sites, the first entry and first external entry can yield materially different reference coverage. The observable contribution is the size of this gap in a defined dataset and its dependence on selection. The audit cannot establish incorrect training, a defect in AFK, or a gain in clinical utility.</p></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>11 &nbsp; / &nbsp; 12</b></footer></section><section><header>CDL-006 &nbsp; / &nbsp; v2.3 <b>RESEARCH RECORD</b></header><main><h2>12. Reproducibility and references</h2>
+<h3>Data and analysis record</h3>
+<p>The v2.2 archive [2] contains the versioned input manifest, evaluation scripts and aggregate outputs. Its original release check rebuilt figures and HTML from stored results. For v2.3 we additionally reran all 15 archived analysis programs and compared their JSON results with the archived summaries. Timing, local paths, software-version strings and two editorial notes were tracked separately. We also recounted human outcomes in a separate pass, retaining the archived reference filters and region definitions. Shared definitions limit the independence of this check.</p>
+<p>The revision package includes the comparison report, aggregate counts, shared-cluster analysis, source text and figures. Input data remain subject to their original licenses. The <a href="https://github.com/Sun16z/alphafold-kinome-audit/releases/tag/v2.3">versioned release</a> identifies this revision within the <a href="https://doi.org/10.5281/zenodo.25093360">Zenodo series</a>. This is a preprint.</p>
+<h3>Declarations</h3>
+<p><strong>Author and tools.</strong> The original author set the research scope, selected analyses and reviewed v2.2. Gemini, Claude and ChatGPT assisted with analysis, checks, code and writing. Codex assisted with the v2.3 reanalysis, figures and revision. The v2.2 declarations report no external funding or competing financial or non-financial interests.</p>
+<h3>References</h3>
+<ol>
+<li>Basu S et al. Structure-based prediction of kinase signalling across evolution. Google DeepMind and the Francis Crick Institute, 2026. <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">Paper and release</a>.</li>
+<li>Hsieh CH. CDL-006 v2.2. Independent 6-species methodological audit of AlphaFold Kinome. Zenodo, 2026. <a href="https://doi.org/10.5281/zenodo.25093361">10.5281/zenodo.25093361</a>. <a href="https://github.com/Sun16z/alphafold-kinome-audit/tree/faa63188958276c62b653aec788a4d1792ed1fe0">Source snapshot</a>.</li>
+<li>Johnson JL et al. An atlas of substrate specificities for the human serine/threonine kinome. Nature 613, 759–766 (2023). <a href="https://doi.org/10.1038/s41586-022-05575-3">10.1038/s41586-022-05575-3</a>.</li>
+<li>Kociper B et al. Ambiguity of protein abbreviation PDK1. bioRxiv, v2 (2026). <a href="https://doi.org/10.64898/2025.12.01.691077">10.64898/2025.12.01.691077</a>.</li>
+<li>White PJ et al. The BCKDH kinase and phosphatase integrate BCAA and lipid metabolism via regulation of ATP-citrate lyase. Cell Metab 27, 1281–1293.e7 (2018). <a href="https://doi.org/10.1016/j.cmet.2018.04.015">10.1016/j.cmet.2018.04.015</a>.</li>
+<li>Xue P et al. BCKDK of BCAA catabolism cross-talking with the MAPK pathway promotes tumorigenesis of colorectal cancer. EBioMedicine 20, 50–60 (2017). <a href="https://doi.org/10.1016/j.ebiom.2017.05.001">10.1016/j.ebiom.2017.05.001</a>.</li>
+<li>Tian Q et al. Branched-chain alpha keto-acid dehydrogenase kinase-mediated AKT phosphorylation promotes RCC tumorigenesis and drug resistance. Adv Sci 12, e11081 (2025). <a href="https://doi.org/10.1002/advs.202411081">10.1002/advs.202411081</a>.</li>
+</ol></main><footer>Hsieh &nbsp; · &nbsp; AlphaFold Kinome ranking audit <b>12 &nbsp; / &nbsp; 12</b></footer></section></body></html>

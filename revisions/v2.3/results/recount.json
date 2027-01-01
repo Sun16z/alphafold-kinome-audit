@@ -1,0 +1,483 @@
+{
+  "seed": 42,
+  "replicates": 20000,
+  "human_rows": 211888,
+  "family_any_hits": 295,
+  "B": {
+    "all": {
+      "all": {
+        "n": 620,
+        "proteins": 191,
+        "self_first": 428,
+        "raw": 90,
+        "external": 200,
+        "top2": 224,
+        "ties": 0
+      },
+      "in": {
+        "n": 192,
+        "proteins": 130,
+        "self_first": 131,
+        "raw": 42,
+        "external": 79,
+        "top2": 86,
+        "ties": 0
+      },
+      "out": {
+        "n": 428,
+        "proteins": 140,
+        "self_first": 297,
+        "raw": 48,
+        "external": 121,
+        "top2": 138,
+        "ties": 0
+      },
+      "external_minus_raw_ci_pp": [
+        14.21,
+        21.45
+      ]
+    },
+    "high": {
+      "all": {
+        "n": 362,
+        "proteins": 152,
+        "self_first": 232,
+        "raw": 69,
+        "external": 150,
+        "top2": 166,
+        "ties": 0
+      },
+      "in": {
+        "n": 113,
+        "proteins": 80,
+        "self_first": 57,
+        "raw": 38,
+        "external": 62,
+        "top2": 69,
+        "ties": 0
+      },
+      "out": {
+        "n": 249,
+        "proteins": 109,
+        "self_first": 175,
+        "raw": 31,
+        "external": 88,
+        "top2": 97,
+        "ties": 0
+      },
+      "external_minus_raw_ci_pp": [
+        17.28,
+        27.6
+      ]
+    },
+    "other": {
+      "all": {
+        "n": 258,
+        "proteins": 131,
+        "self_first": 196,
+        "raw": 21,
+        "external": 50,
+        "top2": 58,
+        "ties": 0
+      },
+      "in": {
+        "n": 79,
+        "proteins": 69,
+        "self_first": 74,
+        "raw": 4,
+        "external": 17,
+        "top2": 17,
+        "ties": 0
+      },
+      "out": {
+        "n": 179,
+        "proteins": 96,
+        "self_first": 122,
+        "raw": 17,
+        "external": 33,
+        "top2": 41,
+        "ties": 0
+      },
+      "external_minus_raw_ci_pp": [
+        7.46,
+        15.42
+      ]
+    }
+  },
+  "area": {
+    "all": {
+      "shared": 79,
+      "proteins": [
+        140,
+        130
+      ],
+      "union": 191,
+      "counts": [
+        [
+          297,
+          428
+        ],
+        [
+          131,
+          192
+        ]
+      ],
+      "difference_ci_pp": [
+        -9.16,
+        11.25
+      ],
+      "group_ci_pct": [
+        [
+          61.71,
+          76.56
+        ],
+        [
+          60.7,
+          75.52
+        ]
+      ],
+      "ratio_ci": [
+        0.87,
+        1.18
+      ]
+    },
+    "high": {
+      "shared": 37,
+      "proteins": [
+        109,
+        80
+      ],
+      "union": 152,
+      "counts": [
+        [
+          175,
+          249
+        ],
+        [
+          57,
+          113
+        ]
+      ],
+      "difference_ci_pp": [
+        5.47,
+        33.82
+      ],
+      "group_ci_pct": [
+        [
+          60.66,
+          78.7
+        ],
+        [
+          39.64,
+          60.95
+        ]
+      ],
+      "ratio_ci": [
+        1.09,
+        1.82
+      ]
+    },
+    "other": {
+      "shared": 34,
+      "proteins": [
+        96,
+        69
+      ],
+      "union": 131,
+      "counts": [
+        [
+          122,
+          179
+        ],
+        [
+          74,
+          79
+        ]
+      ],
+      "difference_ci_pp": [
+        -36.42,
+        -14.62
+      ],
+      "group_ci_pct": [
+        [
+          58.29,
+          77.6
+        ],
+        [
+          87.95,
+          98.63
+        ]
+      ],
+      "ratio_ci": [
+        0.62,
+        0.84
+      ]
+    }
+  },
+  "co": {
+    "shared": 13,
+    "proteins": [
+      63,
+      252
+    ],
+    "union": 302,
+    "counts": [
+      [
+        73,
+        76
+      ],
+      [
+        99,
+        416
+      ]
+    ],
+    "difference_ci_pp": [
+      64.53,
+      78.83
+    ],
+    "group_ci_pct": [
+      [
+        91.3,
+        100.0
+      ],
+      [
+        18.65,
+        30.05
+      ]
+    ],
+    "ratio_ci": [
+      3.18,
+      5.17
+    ]
+  },
+  "family": {
+    "unannotated_region": {
+      "shared": 204,
+      "proteins": [
+        219,
+        328
+      ],
+      "union": 343,
+      "counts": [
+        [
+          749,
+          3135
+        ],
+        [
+          266,
+          37515
+        ]
+      ],
+      "difference_ci_pp": [
+        20.1,
+        26.34
+      ],
+      "group_ci_pct": [
+        [
+          20.8,
+          27.04
+        ],
+        [
+          0.49,
+          0.99
+        ]
+      ],
+      "ratio_ci": [
+        23.75,
+        49.84
+      ]
+    },
+    "pk_domain_other": {
+      "shared": 181,
+      "proteins": [
+        219,
+        218
+      ],
+      "union": 256,
+      "counts": [
+        [
+          749,
+          3135
+        ],
+        [
+          284,
+          4120
+        ]
+      ],
+      "difference_ci_pp": [
+        13.94,
+        20.19
+      ],
+      "group_ci_pct": [
+        [
+          20.85,
+          27.1
+        ],
+        [
+          5.7,
+          8.13
+        ]
+      ],
+      "ratio_ci": [
+        2.86,
+        4.26
+      ]
+    },
+    "pk_domain_act_unresolved": {
+      "shared": 0,
+      "proteins": [
+        219,
+        46
+      ],
+      "union": 265,
+      "counts": [
+        [
+          749,
+          3135
+        ],
+        [
+          125,
+          1525
+        ]
+      ],
+      "difference_ci_pp": [
+        10.52,
+        19.93
+      ],
+      "group_ci_pct": [
+        [
+          20.78,
+          27.03
+        ],
+        [
+          5.42,
+          12.44
+        ]
+      ],
+      "ratio_ci": [
+        1.88,
+        4.49
+      ]
+    },
+    "other_domain": {
+      "shared": 76,
+      "proteins": [
+        219,
+        119
+      ],
+      "union": 262,
+      "counts": [
+        [
+          749,
+          3135
+        ],
+        [
+          179,
+          3850
+        ]
+      ],
+      "difference_ci_pp": [
+        15.92,
+        22.62
+      ],
+      "group_ci_pct": [
+        [
+          20.78,
+          27.16
+        ],
+        [
+          3.29,
+          6.29
+        ]
+      ],
+      "ratio_ci": [
+        3.74,
+        7.3
+      ]
+    }
+  },
+  "auc": {
+    "all_self": {
+      "n": [
+        47,
+        210
+      ],
+      "shared": 10,
+      "auroc": 0.5001,
+      "valid": 20000,
+      "ci": [
+        0.3677,
+        0.5883
+      ]
+    },
+    "all": {
+      "n": [
+        56,
+        333
+      ],
+      "shared": 14,
+      "auroc": 0.6128,
+      "valid": 20000,
+      "ci": [
+        0.4871,
+        0.7114
+      ]
+    },
+    "in_self": {
+      "n": [
+        23,
+        47
+      ],
+      "shared": 1,
+      "auroc": 0.5874,
+      "valid": 20000,
+      "ci": [
+        0.4394,
+        0.7223
+      ]
+    },
+    "in": {
+      "n": [
+        24,
+        99
+      ],
+      "shared": 2,
+      "auroc": 0.7837,
+      "valid": 20000,
+      "ci": [
+        0.7009,
+        0.8615
+      ]
+    },
+    "out_self": {
+      "n": [
+        24,
+        163
+      ],
+      "shared": 5,
+      "auroc": 0.5217,
+      "valid": 19998,
+      "ci": [
+        0.2214,
+        0.6433
+      ]
+    },
+    "out": {
+      "n": [
+        32,
+        234
+      ],
+      "shared": 6,
+      "auroc": 0.5509,
+      "valid": 20000,
+      "ci": [
+        0.3067,
+        0.6943
+      ]
+    }
+  },
+  "interaction_ci_pp": [
+    28.58,
+    61.35
+  ]
+}

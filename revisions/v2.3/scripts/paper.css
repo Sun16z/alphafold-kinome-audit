@@ -1,0 +1,26 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{background:#e2e9e9;color:#192e3d}
+body{margin:0;font:11.8pt/1.46 Georgia,serif}
+section{position:relative;margin:18px auto;width:210mm;height:297mm;padding:14mm 19mm 15mm;background:white;break-after:page}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;color:#426071;font:700 9pt/1.25 Arial;letter-spacing:.075em}
+header{border-bottom:1.5pt solid #006e70;padding-bottom:3mm;margin-bottom:6mm}
+header b{color:#006e70}
+footer{position:absolute;bottom:11mm;right:19mm;left:19mm;border-top:.7pt solid #b1c5cc;padding-top:3mm;font-weight:400;letter-spacing:.02em}
+h1,h2,h3{color:#102f44;font-family:Arial;line-height:1.14;letter-spacing:-.022em;break-after:avoid}
+h1{text-wrap:balance;font-size:23pt;margin:0 0 4mm}
+h2{font-size:19pt;margin:6mm 0 4mm}h2:first-child{margin-top:0}
+h3{color:#006362;font-size:13pt;margin:5mm 0 2mm}
+p{margin:0 0 3mm}strong{color:#12374b}a{color:#006970;text-decoration-color:#8bb7b4}
+table{font:10pt/1.28 Arial;width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:4mm 0}
+th{background:#15394c;color:#fff}th,td{padding:2.4mm 2.1mm;border-bottom:.3pt solid #ccdadf}
+tbody tr:nth-child(even){background:#eff5f5}td:not(:first-child)[style*="right"]{white-space:nowrap}
+figure{margin:4mm 0 2mm;padding:3mm 0 1mm;border-top:1px solid #bdced1}svg{display:block;width:100%}
+figure+p,table+p:has(>em:only-child),section:first-child h1+p,section:first-child h1+p+p{font:10pt/1.35 Arial;color:#405a69}
+figure+p em,table+p>em:only-child{font-style:normal}
+blockquote{border-left:3px solid #007678;background:#edf5f5;padding:3mm 4mm;margin:4mm 0;font:10pt/1.4 Arial}
+blockquote p{margin:0}ol{padding-left:6mm}li{padding-left:1mm;margin:0 0 2mm;font:10pt/1.32 Arial}
+section:first-child main,section:nth-child(2) main,section:last-child main{font-size:11.15pt}
+@media print{html{background:white}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{margin:0}}
+@media screen and (max-width:800px){section{width:100%;height:auto;padding:20px;margin:5px 0}footer{position:static;margin-top:28px}table{display:block;overflow-x:auto}h1{font-size:21pt}}
